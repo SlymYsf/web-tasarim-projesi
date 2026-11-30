@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakamlarla {{marka}}</title>
+<meta name="description" content="Rakamlarla {{marka}}: sipariş, müşteri, üretim ve hizmet kalitesi istatistikleri.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/js/custom/site.js"></script>
+</head>
+<body class="site-body" data-shell="site" data-page="rakamlarla" data-title="Rakamlarla {{marka}}" data-lead="Ürettiğimiz, gönderdiğimiz ve paylaştığımız her şeyin sayılarla özeti — sipariş ve müşteri yönetim sistemimizin kayıtlarından.">
+
+<main id="icerik" class="site-main" tabindex="-1">
+
+  <!-- İSTER: "Sayılarla KOÜ" tarzında istatistik sayfası.
+       Veriler KOÜ'den alınmadı; src/data/istatistikler.json (CRM kayıtlarından türetilmiş kurgu). -->
+
+  <section class="site-section" aria-label="Sayılarla özet">
+    <div class="site-container">
+      <p class="veri-notu"><span aria-hidden="true">🗂️</span> Veriler, sipariş ve müşteri yönetim sistemimizin (CRM) kayıtlarından alınmıştır · Son güncelleme: <time datetime="2026-11-30">30 Kasım 2026</time></p>
+      <div data-sayaclar>
+        <noscript><p>İstatistikleri görmek için tarayıcınızda JavaScript'in açık olması gerekir.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section site-section--alt" aria-labelledby="h-grafikler">
+    <div class="site-container">
+      <span class="ust-etiket">Grafiklerle</span>
+      <h2 class="site-section__title" id="h-grafikler">Beş yılın hikâyesi</h2>
+      <p class="site-section__lead">Grafiklerin üzerine gelerek ayrıntıları görebilir, her grafiğin altındaki bağlantıyla verileri tablo olarak açabilirsiniz.</p>
+
+      <div class="grafik-izgara">
+        <figure class="grafik grafik--genis" data-grafik="yillikSiparis"></figure>
+        <figure class="grafik" data-grafik="kategori"></figure>
+        <figure class="grafik" data-grafik="kanal"></figure>
+        <figure class="grafik grafik--genis" data-grafik="aylikCiro"></figure>
+        <figure class="grafik grafik--genis" data-grafik="iller"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section" aria-labelledby="h-eylem">
+    <div class="site-container">
+      <div class="eylem-bandi">
+        <div>
+          <h2 id="h-eylem">Bu rakamların arkasında el emeği var</h2>
+          <p>Her sipariş tek tek hazırlanıyor. Hedeflerimizi ve onlara nasıl ulaşacağımızı Misyon-Vizyon sayfamızda anlattık.</p>
+        </div>
+        <div class="eylem-bandi__butonlar">
+          <a class="btn btn-acik" href="misyon-vizyon.html">2027 hedeflerimiz</a>
+          <a class="btn btn-cizgi" href="hakkimizda.html">Hikâyemiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

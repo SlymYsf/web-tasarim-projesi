@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{marka}} — El emeği, ev yapımı ürünler</title>
+<meta name="description" content="{{marka}} — evde, elde, özenle üretilen el yapımı, hediyelik ve ev-yaşam ürünleri.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/js/custom/site.js"></script>
+</head>
+<body class="site-body" data-shell="site" data-page="anasayfa" data-hero="none">
+
+<main id="icerik" class="site-main" tabindex="-1">
+
+  <h1 class="sr-only">{{marka}} — evde, elde, özenle üretilen ürünler</h1>
+
+  <!-- İSTER: en az 3 ürün, otomatik ilerleyen, tıklanabilir slider → ürün detay -->
+  <section class="hero-slider" data-slider aria-label="Öne çıkan ürünler">
+    <noscript>
+      <div class="site-container" style="padding:48px 24px">
+        <p>Öne çıkan ürünlerimizi görmek için <a href="urunlerimiz/index.html">Ürünlerimiz</a> sayfasına göz atın.</p>
+      </div>
+    </noscript>
+  </section>
+
+  <!-- Avantaj bandı -->
+  <section class="avantaj-bandi" aria-label="Neden biz?">
+    <ul class="site-container avantajlar">
+      <li><span class="avantaj__ikon" aria-hidden="true">🧶</span><span><strong>Elde üretim</strong><small>Küçük partiler, tek tek kontrol</small></span></li>
+      <li><span class="avantaj__ikon" aria-hidden="true">🚚</span><span><strong>750 TL üzeri kargo bedava</strong><small>Kocaeli içi ertesi gün</small></span></li>
+      <li><span class="avantaj__ikon" aria-hidden="true">🎁</span><span><strong>Kişiye özel hediye</strong><small>El yazısı kartla gönderim</small></span></li>
+      <li><span class="avantaj__ikon" aria-hidden="true">↩️</span><span><strong>14 gün iade</strong><small>Sorusuz, koşulsuz</small></span></li>
+    </ul>
+  </section>
+
+  <!-- İSTER: en az 5 duyuru, tıklanınca modal, "Daha Fazla" → tüm duyurular -->
+  <section class="site-section" aria-labelledby="h-duyurular">
+    <div class="site-container">
+      <div class="bolum-baslik">
+        <div>
+          <h2 class="site-section__title" id="h-duyurular">Duyurular &amp; Fırsatlar</h2>
+          <p class="site-section__lead">Kampanyalar, yeni ürünler ve atölyeden haberler. Ayrıntılar için bir duyuruya tıklayın.</p>
+        </div>
+      </div>
+      <div data-duyurular data-limit="5"></div>
+      <p class="bolum-alt">
+        <a class="btn btn-primary btn-lg" href="duyurular.html">Daha Fazla <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Öne çıkan ürünler -->
+  <section class="site-section site-section--alt" aria-labelledby="h-onecikan">
+    <div class="site-container">
+      <div class="bolum-baslik">
+        <div>
+          <h2 class="site-section__title" id="h-onecikan">Öne çıkan ürünler</h2>
+          <p class="site-section__lead">Bu ay en çok sevilen el emeği ürünlerimiz.</p>
+        </div>
+        <a class="bolum-baslik__link" href="urunlerimiz/index.html">Tüm ürünler <span aria-hidden="true">→</span></a>
+      </div>
+      <div data-urunler data-one-cikan></div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

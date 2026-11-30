@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satış &amp; Müşteri İlişkileri | {{marka}}</title>
+<meta name="description" content="{{marka}} satış ve müşteri ilişkileri birimi: sipariş, soru, öneri ve şikayet süreçleri.">
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/js/custom/site.js"></script>
+</head>
+<body class="site-body" data-shell="site" data-page="satis-musteri-iliskileri" data-lead="Siparişinizi ilk karşılayan, sorularınızı yanıtlayan ve öneri ile şikayetlerinizi sonuna kadar takip eden birim.">
+
+<main id="icerik" class="site-main" tabindex="-1">
+
+  <section class="site-section">
+    <div class="site-container birim-duzen">
+      <div>
+        <div class="metin">
+          <span class="ust-etiket">Birim hakkında</span>
+          <h2 class="site-section__title">Size en yakın birimimiz</h2>
+          <p>Bizden bir şey istediğinizde, sorduğunuzda ya da bir sorun yaşadığınızda karşınızda bu birim olur. Siparişlerinizi kontrol eder, kişiye özel ürünlerde ayrıntıları sizinle netleştirir, teslimattan sonra da memnuniyetinizi sorarız.</p>
+          <p>İletişim sayfamızdaki <strong>şikayet ve öneri formu</strong> doğrudan bu birimin temsilcisine e-posta olarak ulaşır. Her talebe bir numara verilir ve kapanana kadar takip edilir.</p>
+        </div>
+
+        <h2 class="site-section__title" style="margin-top:36px">Görevlerimiz</h2>
+        <ul class="kart-izgara" style="margin-top:16px">
+          <li class="bilgi-kart"><span class="bilgi-kart__ikon" aria-hidden="true">🧾</span><h3>Sipariş kontrolü</h3><p>Gelen her siparişin adres, ödeme ve not bilgilerini kontrol ederiz.</p></li>
+          <li class="bilgi-kart"><span class="bilgi-kart__ikon" aria-hidden="true">✍️</span><h3>Kişiselleştirme</h3><p>Harf kolye, hediye kutusu gibi ürünlerde ayrıntıları sizinle netleştiririz.</p></li>
+          <li class="bilgi-kart"><span class="bilgi-kart__ikon" aria-hidden="true">📨</span><h3>Talep takibi</h3><p>Soru, öneri ve şikayetleri kayıt altına alır, en geç {{yanitSuresi}} içinde yanıtlarız.</p></li>
+          <li class="bilgi-kart"><span class="bilgi-kart__ikon" aria-hidden="true">⭐</span><h3>Memnuniyet</h3><p>Teslimattan sonra deneyiminizi sorar, geri bildiriminizi üretime iletiriz.</p></li>
+        </ul>
+
+        <h2 class="site-section__title" style="margin-top:36px">Bir talep nasıl çözülür?</h2>
+        <ol class="adimlar" style="margin-top:16px">
+          <li><strong>Talep alınır</strong><span>Form, e-posta ya da telefonla gelen talebe numara verilir.</span></li>
+          <li><strong>İncelenir</strong><span>Sipariş ve kargo kayıtlarına bakılır, gerekirse fotoğraf istenir.</span></li>
+          <li><strong>Çözüm önerilir</strong><span>Değişim, iade, onarım ya da bilgilendirme — size seçenek sunulur.</span></li>
+          <li><strong>Kapatılır</strong><span>Sonuçtan memnun kaldığınızı teyit ettikten sonra talep kapanır.</span></li>
+        </ol>
+
+        <h2 class="site-section__title" style="margin-top:36px">Sık sorulan sorular</h2>
+        <div class="sss" style="margin-top:16px">
+          <details><summary>Siparişimi verdikten sonra değiştirebilir miyim?</summary><div><p>Siparişiniz "Hazırlanıyor" durumuna geçmediyse evet. Bize sipariş numaranızla yazmanız yeterli; adres, adet ya da kişiselleştirme notunu güncelleriz.</p></div></details>
+          <details><summary>Şikayetime ne kadar sürede dönüş yapılır?</summary><div><p>Tüm taleplere en geç {{yanitSuresi}} içinde, formda yazdığınız e-posta adresine dönüş yapılır. Çalışma saatlerinde telefonla da ulaşabilirsiniz.</p></div></details>
+          <details><summary>Toplu ya da kurumsal sipariş alıyor musunuz?</summary><div><p>Evet; düğün, doğum ve kurumsal hediyeler için 10 adet ve üzeri siparişlerde özel fiyat ve teslim takvimi hazırlıyoruz. Üretim kapasitemiz sınırlı olduğu için en az üç hafta önceden yazmanızı rica ederiz.</p></div></details>
+          <details><summary>Fatura alabilir miyim?</summary><div><p>Tüm siparişler e-fatura ile gönderilir. Hediye gönderimlerinde fatura alıcıya değil, size e-posta ile iletilir.</p></div></details>
+        </div>
+      </div>
+
+      <aside aria-label="Birim künyesi">
+        <div class="kunye">
+          <h2>Birim künyesi</h2>
+          <dl>
+            <div><dt>Sorumlu</dt><dd>Deniz — Müşteri ilişkileri</dd></div>
+            <div><dt>Talep e-postası</dt><dd><a href="mailto:{{temsilciEposta}}">{{temsilciEposta}}</a></dd></div>
+            <div><dt>Telefon</dt><dd><a href="{{telefonHref}}">{{telefon}}</a></dd></div>
+            <div><dt>Çalışma saatleri</dt><dd>{{saatler}}</dd></div>
+            <div><dt>Yanıt süresi</dt><dd>En geç {{yanitSuresi}}</dd></div>
+          </dl>
+        </div>
+        <a class="btn btn-primary btn-lg" href="../iletisim.html" style="justify-content:center">Şikayet / öneri gönder</a>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

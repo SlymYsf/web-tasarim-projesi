@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İletişim | {{marka}}</title>
+<meta name="description" content="{{marka}} iletişim bilgileri, konum ve şikayet/öneri formu.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<script type="module" src="/src/js/custom/site.js"></script>
+</head>
+<body class="site-body" data-shell="site" data-page="iletisim" data-lead="Sorularınız, önerileriniz ya da sadece bir merhaba için bize ulaşın.">
+
+<main id="icerik" class="site-main" tabindex="-1">
+
+  <!-- İletişim bilgileri (değerler site-config.js'ten gelir) -->
+  <section class="site-section iletisim-ust" aria-label="İletişim bilgileri">
+    <div class="site-container">
+      <ul class="iletisim-kartlar">
+        <li class="iletisim-kart">
+          <span class="iletisim-kart__ikon" aria-hidden="true">📍</span>
+          <h2>Adres</h2>
+          <address>{{adres}}</address>
+        </li>
+        <li class="iletisim-kart">
+          <span class="iletisim-kart__ikon" aria-hidden="true">📞</span>
+          <h2>Telefon</h2>
+          <p><a href="{{telefonHref}}">{{telefon}}</a></p>
+        </li>
+        <li class="iletisim-kart">
+          <span class="iletisim-kart__ikon" aria-hidden="true">✉️</span>
+          <h2>E-posta</h2>
+          <p><a href="mailto:{{eposta}}">{{eposta}}</a></p>
+        </li>
+        <li class="iletisim-kart">
+          <span class="iletisim-kart__ikon" aria-hidden="true">🕘</span>
+          <h2>Çalışma saatleri</h2>
+          <p>{{saatler}}</p>
+        </li>
+      </ul>
+
+      <!-- İSTER: firmanın konumu Google Haritalar üzerinde işaretli -->
+      <div class="harita" data-harita>
+        <noscript><p>Haritayı görmek için JavaScript'i açın ya da <a href="https://www.google.com/maps">Google Haritalar</a>'da adresimizi arayın.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- İSTER: başlık + içerik alanlı şikayet/öneri formu → müşteri ilişkileri temsilcisine e-posta -->
+  <section class="site-section site-section--alt" aria-labelledby="h-form">
+    <div class="site-container iletisim-form-duzen">
+
+      <div class="iletisim-form-kutu">
+        <h2 class="site-section__title" id="h-form">Şikayet ve öneri formu</h2>
+        <p class="site-section__lead">Formu doldurduğunuzda mesajınız <strong>müşteri ilişkileri temsilcimize</strong> e-posta olarak iletilir. <span class="zorunlu-aciklama"><span aria-hidden="true">*</span> işaretli alanlar zorunludur.</span></p>
+
+        <!-- Gönderimde hata varsa burada özetlenir (ekran okuyucu duyurur) -->
+        <div class="hata-ozeti" data-hata-ozeti role="alert" tabindex="-1" hidden></div>
+
+        <form class="iletisim-form" data-iletisim-formu data-demo-submit="false" novalidate aria-labelledby="h-form">
+          <div class="form-satir">
+            <div class="alan" data-alan="ad">
+              <label for="f-ad">Ad soyad <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input id="f-ad" name="ad" type="text" autocomplete="name" required aria-required="true" aria-describedby="hata-ad" maxlength="80">
+              <p class="alan__hata" id="hata-ad"></p>
+            </div>
+            <div class="alan" data-alan="eposta">
+              <label for="f-eposta">E-posta <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input id="f-eposta" name="eposta" type="email" inputmode="email" autocomplete="email" required aria-required="true" aria-describedby="ipucu-eposta hata-eposta" maxlength="120">
+              <p class="alan__ipucu" id="ipucu-eposta">Temsilcimiz yanıtını bu adrese gönderir.</p>
+              <p class="alan__hata" id="hata-eposta"></p>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="alan" data-alan="telefon">
+              <label for="f-telefon">Telefon <span class="istege-bagli">(isteğe bağlı)</span></label>
+              <input id="f-telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="hata-telefon" maxlength="20">
+              <p class="alan__hata" id="hata-telefon"></p>
+            </div>
+            <div class="alan" data-alan="siparis">
+              <label for="f-siparis">Sipariş no <span class="istege-bagli">(varsa)</span></label>
+              <input id="f-siparis" name="siparis" type="text" aria-describedby="ipucu-siparis" maxlength="30" placeholder="ör. EA-10482">
+              <p class="alan__ipucu" id="ipucu-siparis">Sipariş onay e-postanızda yazar.</p>
+            </div>
+          </div>
+
+          <fieldset class="alan alan--secim" data-alan="tur" aria-describedby="hata-tur">
+            <legend>Talep türü <span class="zorunlu" aria-hidden="true">*</span></legend>
+            <div class="secenekler">
+              <label class="secenek"><input id="f-tur-sikayet" type="radio" name="tur" value="sikayet" required><span>Şikayet</span></label>
+              <label class="secenek"><input type="radio" name="tur" value="oneri"><span>Öneri</span></label>
+              <label class="secenek"><input type="radio" name="tur" value="soru"><span>Soru</span></label>
+            </div>
+            <p class="alan__hata" id="hata-tur"></p>
+          </fieldset>
+
+          <div class="alan" data-alan="baslik">
+            <label for="f-baslik">Başlık <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input id="f-baslik" name="baslik" type="text" required aria-required="true" aria-describedby="hata-baslik" maxlength="120" placeholder="ör. Siparişimdeki kupa kırık geldi">
+            <p class="alan__hata" id="hata-baslik"></p>
+          </div>
+
+          <div class="alan" data-alan="icerik">
+            <label for="f-icerik">Mesajınız <span class="zorunlu" aria-hidden="true">*</span></label>
+            <textarea id="f-icerik" name="icerik" rows="6" required aria-required="true" aria-describedby="ipucu-icerik sayac-icerik hata-icerik" maxlength="2000"></textarea>
+            <div class="alan__alt">
+              <p class="alan__ipucu" id="ipucu-icerik">En az 20 karakter. Mümkünse tarih ve ürün adını da yazın.</p>
+              <p class="alan__sayac" id="sayac-icerik">0 / 2000</p>
+            </div>
+            <p class="alan__hata" id="hata-icerik"></p>
+          </div>
+
+          <div class="alan alan--onay" data-alan="kvkk">
+            <label class="onay">
+              <input id="f-kvkk" name="kvkk" type="checkbox" required aria-required="true" aria-describedby="hata-kvkk">
+              <span>Kişisel verilerimin yalnızca bu talebin yanıtlanması amacıyla işlenmesini kabul ediyorum. <span class="zorunlu" aria-hidden="true">*</span></span>
+            </label>
+            <p class="alan__hata" id="hata-kvkk"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg iletisim-form__gonder">Gönder</button>
+        </form>
+
+        <!-- Başarılı gönderimde temsilciye gidecek e-postanın önizlemesi -->
+        <div class="talep-sonuc-kutu" data-talep-sonuc aria-live="polite" hidden></div>
+      </div>
+
+      <aside class="iletisim-yan" aria-labelledby="h-surec">
+        <h2 id="h-surec">Talebiniz nasıl işlenir?</h2>
+        <ol class="surec">
+          <li><strong>Formu gönderirsiniz.</strong> Bilgileriniz doğrulanır ve size bir talep numarası verilir.</li>
+          <li><strong>E-posta temsilciye gider.</strong> Talebiniz müşteri ilişkileri temsilcimize (<a href="mailto:{{temsilciEposta}}">{{temsilciEposta}}</a>) e-posta olarak iletilir.</li>
+          <li><strong>Temsilci inceler.</strong> Gerekirse sipariş ve kargo kayıtlarınıza bakar, üretim atölyesiyle görüşür.</li>
+          <li><strong>Size dönüş yapılır.</strong> En geç {{yanitSuresi}} içinde, yazdığınız e-posta adresine.</li>
+        </ol>
+        <p class="iletisim-yan__not">Acil durumlar için çalışma saatlerinde <a href="{{telefonHref}}">{{telefon}}</a> numarasından bize ulaşabilirsiniz.</p>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
