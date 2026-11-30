@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Lavanta kokulu soya mumu</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0e3"/><stop offset="1" stop-color="#d5dcc0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="0" y="480" width="800" height="120" fill="#c4cda9" opacity=".6"/>
+  <ellipse cx="380" cy="488" rx="150" ry="20" fill="#5d6646" opacity=".25"/>
+  <circle cx="380" cy="190" r="140" fill="url(#glow)"/>
+  <!-- alev -->
+  <path d="M380 145c22 30 26 55 0 78-26-23-22-48 0-78z" fill="#ffb238"/>
+  <path d="M380 172c11 16 12 30 0 42-12-12-11-26 0-42z" fill="#fff3c9"/>
+  <rect x="377" y="218" width="6" height="22" rx="3" fill="#3b2f22"/>
+  <!-- kavanoz -->
+  <rect x="265" y="230" width="230" height="255" rx="26" fill="#f6efe1" opacity=".55"/>
+  <rect x="275" y="285" width="210" height="190" rx="18" fill="#f4ead6"/>
+  <ellipse cx="380" cy="287" rx="105" ry="12" fill="#e9dcc2"/>
+  <rect x="265" y="230" width="230" height="255" rx="26" fill="url(#glass)" stroke="#fff" stroke-width="4" opacity=".9"/>
+  <rect x="300" y="350" width="160" height="70" rx="10" fill="#8f7bb0"/>
+  <text x="380" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#fff" letter-spacing="2">LAVANTA</text>
+  <!-- lavanta dalları -->
+  <g stroke="#5f7a45" stroke-width="5" stroke-linecap="round">
+    <path d="M560 485 590 250"/><path d="M590 485 640 280"/><path d="M620 485 600 300"/>
+  </g>
+  <g fill="#8a6fc0">
+    <ellipse cx="592" cy="258" rx="9" ry="14"/><ellipse cx="588" cy="282" rx="9" ry="13"/><ellipse cx="596" cy="300" rx="8" ry="12"/><ellipse cx="584" cy="318" rx="8" ry="12"/>
+    <ellipse cx="640" cy="288" rx="9" ry="14"/><ellipse cx="633" cy="312" rx="9" ry="13"/><ellipse cx="642" cy="332" rx="8" ry="12"/>
+    <ellipse cx="601" cy="308" rx="8" ry="13"/><ellipse cx="606" cy="330" rx="8" ry="12"/><ellipse cx="598" cy="350" rx="7" ry="11"/>
+  </g>
+</svg>

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "seramik-kupa-toprak",
+    "ad": "El Yapımı Seramik Kupa — Toprak",
+    "kategori": "el-yapimi",
+    "fiyat": 349.9,
+    "eskiFiyat": 399.9,
+    "stok": 14,
+    "puan": 4.8,
+    "yorumSayisi": 36,
+    "kisa": "Çarkta tek tek şekillendirilen, toprak tonlarında sırlı 350 ml kupa. İkisi birbirinin aynısı olmaz.",
+    "aciklama": [
+      "Her kupa atölyemizdeki çarkta elle şekillendirilir, kurutulur ve iki kez fırınlanır. Ağız kısmındaki krem sır, fırında kendiliğinden akarak her parçada farklı bir desen bırakır.",
+      "Kalın cidarı sayesinde içeceğinizi uzun süre sıcak tutar. Kulpu, dört parmakla rahatça kavranacak genişlikte tasarlandı."
+    ],
+    "ozellikler": [
+      [
+        "Malzeme",
+        "Stoneware seramik, kurşunsuz gıdaya uygun sır"
+      ],
+      [
+        "Hacim",
+        "350 ml"
+      ],
+      [
+        "Ölçü",
+        "Yükseklik 9 cm · Çap 8,5 cm"
+      ],
+      [
+        "Ağırlık",
+        "≈ 380 g"
+      ],
+      [
+        "Bakım",
+        "Bulaşık makinesine uygundur; mikrodalgada kullanmayın"
+      ],
+      [
+        "Hazırlık süresi",
+        "Stokta: 1–2 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/seramik-kupa.svg",
+        "alt": "Terrakota renkli, ağız kısmında krem sır akıntısı olan, buharı tüten el yapımı seramik kupa"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": {
+      "etiket": "Yeni koleksiyon",
+      "baslik": "Toprağın sıcaklığı, sabah kahvenizde",
+      "metin": "Çarkta tek tek şekillendirilen seramik kupalarımız; her biri kendine özgü sır deseniyle."
+    },
+    "oneCikan": true
+  },
+  {
+    "id": "soya-mumu-lavanta",
+    "ad": "Doğal Soya Mumu — Lavanta",
+    "kategori": "ev-yasam",
+    "fiyat": 279.9,
+    "eskiFiyat": 349.9,
+    "stok": 22,
+    "puan": 4.9,
+    "yorumSayisi": 58,
+    "kisa": "Yüzde yüz soya mumu ve gerçek lavanta yağıyla, cam kavanozda dökülen 45 saat yanma süreli mum.",
+    "aciklama": [
+      "Mumlarımızı küçük partiler hâlinde, parafin içermeyen soya mumu ve saf lavanta uçucu yağıyla döküyoruz. Pamuk fitil, isli ve kokulu duman bırakmadan temiz yanar.",
+      "Kavanoz bittiğinde yıkayıp saksı ya da kalemlik olarak yeniden kullanabilirsiniz."
+    ],
+    "ozellikler": [
+      [
+        "Malzeme",
+        "%100 soya mumu, pamuk fitil, lavanta uçucu yağı"
+      ],
+      [
+        "Net ağırlık",
+        "220 g"
+      ],
+      [
+        "Yanma süresi",
+        "≈ 45 saat"
+      ],
+      [
+        "Kap",
+        "Yeniden kullanılabilir cam kavanoz, bambu kapak"
+      ],
+      [
+        "Kullanım",
+        "İlk yakışta yüzey tamamen eriyene kadar (≈ 2 saat) yanık bırakın"
+      ],
+      [
+        "Hazırlık süresi",
+        "Stokta: 1 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/soya-mumu.svg",
+        "alt": "Cam kavanoz içinde yanan krem rengi soya mumu, yanında lavanta dalları"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": {
+      "etiket": "Kasım sonu · %20 indirim",
+      "baslik": "Evinize lavanta kokusu, 45 saat boyunca",
+      "metin": "Parafinsiz soya mumu, pamuk fitil, saf lavanta yağı. Kavanozu bittiğinde saksı olur."
+    },
+    "oneCikan": true
+  },
+  {
+    "id": "hediye-kutusu-dogum-gunu",
+    "ad": "Doğum Günü Hediye Kutusu",
+    "kategori": "hediyelik",
+    "fiyat": 749.9,
+    "eskiFiyat": null,
+    "stok": 8,
+    "puan": 4.9,
+    "yorumSayisi": 21,
+    "kisa": "Mini mum, el yapımı sabun, örgü bardak altlığı ve elle yazılmış kartla hazırlanan, kişiye özel hediye kutusu.",
+    "aciklama": [
+      "Kutunun içeriğini sevdiğiniz kişinin zevkine göre birlikte seçiyoruz: mum kokusu, sabun çeşidi ve bardak altlığının rengi sipariş notunuza göre hazırlanır.",
+      "Kartınızdaki mesajı el yazısıyla yazıyor, kutuyu kurdeleyle bağlayıp doğrudan alıcıya gönderiyoruz. Paketin içinde fiyat bilgisi bulunmaz."
+    ],
+    "ozellikler": [
+      [
+        "İçerik",
+        "Mini soya mumu (80 g), el yapımı sabun, örgü bardak altlığı, el yazısı kart"
+      ],
+      [
+        "Kişiselleştirme",
+        "Koku, renk ve kart mesajı sipariş notuyla seçilir"
+      ],
+      [
+        "Kutu ölçüsü",
+        "22 × 16 × 9 cm"
+      ],
+      [
+        "Gönderim",
+        "Doğrudan alıcıya, fiyatsız fatura ile"
+      ],
+      [
+        "Hazırlık süresi",
+        "2–3 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/hediye-kutusu.svg",
+        "alt": "Turuncu hediye kutusu, mor kurdele ve fiyonkla bağlanmış, yanında küçük bir kart"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": {
+      "etiket": "Kişiye özel",
+      "baslik": "İçini birlikte seçelim, kapısına biz götürelim",
+      "metin": "Mum, sabun, örgü altlık ve el yazısı kart — sevdiklerinize göre hazırlanan hediye kutusu."
+    },
+    "oneCikan": true
+  },
+  {
+    "id": "orgu-bere-hardal",
+    "ad": "El Örgüsü Ponponlu Bere — Hardal",
+    "kategori": "el-yapimi",
+    "fiyat": 429.9,
+    "eskiFiyat": null,
+    "stok": 6,
+    "puan": 4.7,
+    "yorumSayisi": 19,
+    "kisa": "Yumuşak merinos karışımı yünden, şişle örülen kalın ribanalı, ponponlu kış beresi.",
+    "aciklama": [
+      "Her bere yaklaşık 6 saatte elde örülür. Kalın ribana kısmı katlanarak kulakları tamamen kapatır.",
+      "Ponpon, yıkamadan önce çıkarılabilmesi için düğmeyle takılır."
+    ],
+    "ozellikler": [
+      [
+        "Malzeme",
+        "%50 merinos yünü, %50 akrilik"
+      ],
+      [
+        "Beden",
+        "Standart (54–60 cm baş çevresi)"
+      ],
+      [
+        "Renk",
+        "Hardal (başka renkler için sipariş notu)"
+      ],
+      [
+        "Bakım",
+        "30 °C'de elde yıkayın, sermeden kurutun"
+      ],
+      [
+        "Hazırlık süresi",
+        "Stokta: 1–2 iş günü · Özel renk: 5 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/orgu-bere.svg",
+        "alt": "Hardal sarısı, kalın ribanalı, tepesinde krem ponponu olan el örgüsü bere"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": null,
+    "oneCikan": true
+  },
+  {
+    "id": "isim-kolye-gumus",
+    "ad": "Kişiye Özel Harf Kolye",
+    "kategori": "hediyelik",
+    "fiyat": 589.9,
+    "eskiFiyat": null,
+    "stok": 11,
+    "puan": 4.8,
+    "yorumSayisi": 27,
+    "kisa": "925 ayar gümüş üzerine altın kaplama, istediğiniz harfin elle işlendiği madalyon kolye.",
+    "aciklama": [
+      "Madalyonun üzerindeki harf, çekiçle tek tek vurularak işlenir; bu yüzden her harfin derinliği ve konumu küçük farklılıklar taşır.",
+      "Kolye, kadife kesesi ve 'bu kolye elde işlendi' kartıyla gönderilir. Siparişte ücretsiz hediye paketi seçebilirsiniz."
+    ],
+    "ozellikler": [
+      [
+        "Malzeme",
+        "925 ayar gümüş, 14 ayar altın kaplama"
+      ],
+      [
+        "Madalyon",
+        "Çap 14 mm"
+      ],
+      [
+        "Zincir",
+        "45 cm, 5 cm uzatma halkalı"
+      ],
+      [
+        "Kişiselleştirme",
+        "Tek harf (A–Z, Türkçe karakterler dahil)"
+      ],
+      [
+        "Hazırlık süresi",
+        "3 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/harf-kolye.svg",
+        "alt": "İnce altın zincire takılı, üzerinde E harfi işlenmiş yuvarlak madalyon kolye"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": null,
+    "oneCikan": false
+  },
+  {
+    "id": "makrome-duvar-susu",
+    "ad": "Makrome Duvar Süsü — Doğal",
+    "kategori": "ev-yasam",
+    "fiyat": 519.9,
+    "eskiFiyat": 579.9,
+    "stok": 4,
+    "puan": 4.6,
+    "yorumSayisi": 12,
+    "kisa": "Doğal pamuk iple, ahşap çubuk üzerine elle düğümlenen 60 cm boyunda bohem duvar süsü.",
+    "aciklama": [
+      "Yaklaşık 40 metre pamuk ip, kare ve spiral düğümlerle elde işlenir. Alt kısımdaki saçaklar tarakla açılarak yumuşak bir doku kazanır.",
+      "Hafif yapısı sayesinde tek bir çiviyle asılabilir; kiralık evlerde de rahatça kullanılabilir."
+    ],
+    "ozellikler": [
+      [
+        "Malzeme",
+        "%100 doğal pamuk ip, kayın ağacı çubuk"
+      ],
+      [
+        "Ölçü",
+        "Genişlik 40 cm · Boy 60 cm"
+      ],
+      [
+        "Asma",
+        "Tek çivi ya da yapışkan askı"
+      ],
+      [
+        "Bakım",
+        "Tozunu hafifçe silkeleyin; yıkamayın"
+      ],
+      [
+        "Hazırlık süresi",
+        "Stokta: 2 iş günü"
+      ]
+    ],
+    "gorseller": [
+      {
+        "src": "urunler/makrome.svg",
+        "alt": "Ahşap çubuğa bağlı, elmas desenli düğümleri ve saçaklı uçları olan krem rengi makrome duvar süsü"
+      },
+      {
+        "src": "urunler/paketleme.svg",
+        "alt": "Ürünün kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paketi"
+      },
+      {
+        "src": "urunler/atolye.svg",
+        "alt": "Ürünlerin üretildiği atölye masası: yün yumakları, makas ve seramik kaplar"
+      }
+    ],
+    "slider": null,
+    "oneCikan": false
+  }
+]

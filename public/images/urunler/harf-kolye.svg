@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Kişiye özel harf kolye</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1ecf8"/><stop offset="1" stop-color="#d9ccef"/></linearGradient>
+    <radialGradient id="gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#d6ac4c"/><stop offset="1" stop-color="#a8812c"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- kadife kese -->
+  <path d="M560 470c-10-90 10-140 70-150 60 10 80 60 70 150z" fill="#6a2fb8" opacity=".85"/>
+  <path d="M590 330c25 10 55 10 80 0" stroke="#d6ac4c" stroke-width="5" fill="none"/>
+  <!-- zincir -->
+  <path d="M150 90c40 220 180 300 250 300s210-80 250-300" fill="none" stroke="#c9a046" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M150 90c40 220 180 300 250 300s210-80 250-300" fill="none" stroke="#e8c877" stroke-width="2" opacity=".7"/>
+  <!-- madalyon -->
+  <rect x="392" y="380" width="16" height="26" rx="6" fill="none" stroke="#c9a046" stroke-width="5"/>
+  <circle cx="400" cy="470" r="72" fill="url(#gold)"/>
+  <circle cx="400" cy="470" r="62" fill="none" stroke="#fff3c4" stroke-width="3" opacity=".6"/>
+  <text x="400" y="500" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700" fill="#8a6620" opacity=".85">E</text>
+  <path d="M352 432c14-16 34-24 52-24" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45" fill="none"/>
+</svg>

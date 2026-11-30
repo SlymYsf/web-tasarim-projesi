@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">El örgüsü ponponlu bere</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eff1"/><stop offset="1" stop-color="#c9dbe1"/></linearGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a836"/><stop offset="1" stop-color="#c98a1c"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="0" y="480" width="800" height="120" fill="#b5cbd3" opacity=".6"/>
+  <ellipse cx="400" cy="486" rx="210" ry="22" fill="#3d5560" opacity=".2"/>
+  <!-- ponpon -->
+  <g fill="#f5ecdc">
+    <circle cx="400" cy="140" r="52"/><circle cx="360" cy="128" r="22"/><circle cx="440" cy="128" r="22"/><circle cx="372" cy="100" r="20"/><circle cx="428" cy="100" r="20"/><circle cx="400" cy="92" r="22"/><circle cx="352" cy="158" r="18"/><circle cx="448" cy="158" r="18"/>
+  </g>
+  <g stroke="#d9cbb1" stroke-width="3" stroke-linecap="round"><path d="M388 120l-6-10M414 132l8-8M396 158l-4 10M372 142l-10 2M430 152l10 4"/></g>
+  <!-- kubbe -->
+  <path d="M220 380c0-120 80-200 180-200s180 80 180 200z" fill="url(#hat)"/>
+  <g stroke="#b7791a" stroke-width="5" fill="none" opacity=".7">
+    <path d="M260 380c0-90 50-160 140-185"/><path d="M310 380c0-80 30-150 90-185"/><path d="M360 380c0-70 15-140 40-185"/><path d="M440 380c0-70-15-140-40-185"/><path d="M490 380c0-80-30-150-90-185"/><path d="M540 380c0-90-50-160-140-185"/>
+  </g>
+  <!-- ribana -->
+  <rect x="200" y="370" width="400" height="100" rx="22" fill="#d39628"/>
+  <g stroke="#a86f12" stroke-width="7" stroke-linecap="round" opacity=".75">
+    <path d="M230 385v70M262 385v70M294 385v70M326 385v70M358 385v70M390 385v70M422 385v70M454 385v70M486 385v70M518 385v70M550 385v70M576 385v70"/>
+  </g>
+  <rect x="455" y="400" width="54" height="34" rx="4" fill="#fff7ea"/>
+  <path d="M466 417h32" stroke="#c98a1c" stroke-width="4" stroke-linecap="round"/>
+</svg>

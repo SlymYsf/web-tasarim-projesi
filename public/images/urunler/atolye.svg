@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Ev atölyesi çalışma masası</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ece2"/><stop offset="1" stop-color="#e7dccd"/></linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8875a"/><stop offset="1" stop-color="#946640"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- pencere ışığı -->
+  <path d="M520 0h200l-80 360H440z" fill="#fff" opacity=".35"/>
+  <!-- raf -->
+  <rect x="80" y="150" width="300" height="14" rx="4" fill="#a87a4e"/>
+  <path d="M110 150c0-40 20-60 40-60s40 20 40 60z" fill="#7f9a6a"/>
+  <rect x="120" y="110" width="60" height="40" rx="6" fill="#c06a40"/>
+  <rect x="230" y="96" width="34" height="54" rx="4" fill="#e9dcc2"/><rect x="270" y="110" width="30" height="40" rx="4" fill="#8f7bb0"/><rect x="306" y="102" width="26" height="48" rx="4" fill="#d39628"/>
+  <!-- masa -->
+  <rect x="0" y="400" width="800" height="200" fill="url(#desk)"/>
+  <rect x="0" y="400" width="800" height="12" fill="#cf9f70"/>
+  <!-- yün yumakları -->
+  <circle cx="200" cy="360" r="52" fill="#d39628"/>
+  <g stroke="#b07a18" stroke-width="5" fill="none"><path d="M160 330c30 10 60 40 70 75"/><path d="M155 360c35 0 70 20 85 45"/><path d="M175 312c20 20 45 60 45 95"/></g>
+  <circle cx="295" cy="372" r="40" fill="#e58a65"/>
+  <g stroke="#c5683f" stroke-width="5" fill="none"><path d="M262 360c25 5 50 25 60 45"/><path d="M275 338c20 18 35 45 35 70"/></g>
+  <path d="M330 390c60 10 80-10 120 5" stroke="#d39628" stroke-width="4" fill="none"/>
+  <!-- makas -->
+  <g transform="rotate(-20 520 420)">
+    <circle cx="470" cy="430" r="18" fill="none" stroke="#7723db" stroke-width="8"/><circle cx="510" cy="440" r="18" fill="none" stroke="#7723db" stroke-width="8"/>
+    <path d="M485 420l110-50M500 425l110-30" stroke="#9aa0a6" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- kupa ve fırça -->
+  <path d="M600 300h90l-8 100h-74z" fill="#c06a40"/>
+  <ellipse cx="645" cy="300" rx="45" ry="8" fill="#f3e4cf"/>
+  <path d="M630 300l-20-90M655 300l15-100M645 300v-85" stroke="#8b6a45" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#2f2a25"><ellipse cx="610" cy="206" rx="6" ry="12"/><ellipse cx="670" cy="196" rx="6" ry="12"/><ellipse cx="645" cy="210" rx="6" ry="12"/></g>
+</svg>

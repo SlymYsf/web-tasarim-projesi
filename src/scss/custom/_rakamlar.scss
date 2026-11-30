@@ -1,0 +1,107 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  RAKAMLARLA — sayaç kartları ve grafik kutuları
+// ─────────────────────────────────────────────────────────────────────────────
+
+.veri-notu {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--site-surface-2);
+  border: 1px solid var(--site-border);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.sayac-grup + .sayac-grup { margin-top: 36px; }
+.sayac-grup__baslik {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+.sayac-izgara {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sayac {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 22px 20px 20px;
+  border-radius: 18px;
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+}
+.sayac::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand, var(--primary)), var(--accent));
+}
+.sayac:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 16px 32px -22px rgba(0, 0, 0, 0.4); }
+.sayac__deger {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sayac__etiket { font-weight: 700; font-size: 15px; color: var(--primary); }
+.sayac__aciklama { font-size: 13.5px; color: var(--text-muted); }
+@media (max-width: 960px) { .sayac-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .sayac { padding: 18px 16px 16px; } }
+
+// Grafikler
+.grafik-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.grafik {
+  margin: 0;
+  padding: 22px 22px 16px;
+  border-radius: 20px;
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  min-width: 0;
+}
+.grafik--genis { grid-column: 1 / -1; }
+.grafik__baslik h3 { font-size: 18px; font-weight: 800; color: var(--text); margin: 0 0 4px; }
+.grafik__baslik p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.grafik__tuval { width: 100%; height: 320px; }
+.grafik--genis .grafik__tuval { height: 340px; }
+.grafik-tablo { margin-top: 8px; }
+.grafik-tablo summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 4px 0;
+}
+.grafik-tablo summary::marker { color: var(--primary); }
+.grafik-tablo[open] summary { margin-bottom: 10px; }
+.grafik-tablo .bilgi-tablo { min-width: 0; font-size: 14px; }
+@media (max-width: 760px) {
+  .grafik-izgara { grid-template-columns: minmax(0, 1fr); }
+  .grafik { padding: 18px 14px 12px; }
+  .grafik__tuval,
+  .grafik--genis .grafik__tuval { height: 280px; }
+}

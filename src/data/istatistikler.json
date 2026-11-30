@@ -1,0 +1,68 @@
+{
+  "guncelleme": "2026-11-30",
+  "kaynak": "Sipariş ve müşteri yönetim sistemimizin (CRM) kayıtları",
+  "gruplar": [
+    {
+      "baslik": "Satış & Müşteri",
+      "ikon": "🛍️",
+      "sayaclar": [
+        { "deger": 2480, "etiket": "Toplam sipariş", "aciklama": "2021'den bu yana" },
+        { "deger": 1236, "etiket": "Müşteri", "aciklama": "en az bir sipariş veren" },
+        { "deger": 61, "etiket": "İl", "aciklama": "gönderim yapılan" },
+        { "deger": 38, "on": "%", "etiket": "Tekrar sipariş oranı", "aciklama": "ikinci kez alışveriş yapan müşteri" }
+      ]
+    },
+    {
+      "baslik": "Üretim",
+      "ikon": "🏺",
+      "sayaclar": [
+        { "deger": 864, "etiket": "Seramik kupa", "aciklama": "48 fırın × 18 kupa" },
+        { "deger": 3120, "etiket": "Soya mumu", "aciklama": "78 parti × 40 mum" },
+        { "deger": 412, "etiket": "El örgüsü bere", "aciklama": "her biri ≈ 6 saat" },
+        { "deger": 6, "etiket": "Ürün", "aciklama": "3 kategoride, katalogda" }
+      ]
+    },
+    {
+      "baslik": "Hizmet Kalitesi",
+      "ikon": "⭐",
+      "sayaclar": [
+        { "deger": 4.8, "ondalik": 1, "son": " / 5", "etiket": "Ortalama puan", "aciklama": "ürün değerlendirmeleri" },
+        { "deger": 93, "on": "%", "etiket": "Zamanında kargo", "aciklama": "2027 hedefi: %95" },
+        { "deger": 5.2, "ondalik": 1, "son": " saat", "etiket": "Ort. yanıt süresi", "aciklama": "müşteri taleplerine" },
+        { "deger": 92, "on": "%", "etiket": "Plastiksiz paket", "aciklama": "2027 hedefi: %100" }
+      ]
+    }
+  ],
+  "grafikler": {
+    "yillikSiparis": {
+      "baslik": "Yıllara göre sipariş sayısı",
+      "aciklama": "Sütunlar o yılın siparişlerini, çizgi toplam (kümülatif) sipariş sayısını gösterir. 2026 verisi 30 Kasım'a kadardır.",
+      "etiketler": ["2021", "2022", "2023", "2024", "2025", "2026"],
+      "seriler": [{ "ad": "Yıllık sipariş", "veri": [86, 214, 330, 392, 878, 580] }]
+    },
+    "kategori": {
+      "baslik": "Kategorilere göre satış payı",
+      "aciklama": "Satılan ürün adedinin kategorilere dağılımı (yüzde).",
+      "etiketler": ["El Yapımı", "Ev & Yaşam", "Hediyelik"],
+      "seriler": [{ "ad": "Pay (%)", "veri": [41, 37, 22] }]
+    },
+    "kanal": {
+      "baslik": "Satış kanalları",
+      "aciklama": "2026 siparişlerinin geldiği kanallar (yüzde). Web sitemiz Ekim'de yayına girdi.",
+      "etiketler": ["Instagram", "Pazaryeri", "Web sitesi"],
+      "seriler": [{ "ad": "Pay (%)", "veri": [46, 38, 16] }]
+    },
+    "aylikCiro": {
+      "baslik": "2026 aylık ciro",
+      "aciklama": "Aylara göre toplam satış tutarı (TL, KDV dahil). Kasım verisi 30 Kasım'a kadardır.",
+      "etiketler": ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas"],
+      "seriler": [{ "ad": "Ciro (TL)", "veri": [18400, 21900, 19600, 16200, 22800, 14900, 11300, 12600, 17800, 26400, 38900] }]
+    },
+    "iller": {
+      "baslik": "En çok sipariş gelen iller",
+      "aciklama": "Toplam siparişlerin illere göre dağılımı (ilk 6 il, sipariş sayısı).",
+      "etiketler": ["Kocaeli", "İstanbul", "Ankara", "İzmir", "Bursa", "Sakarya"],
+      "seriler": [{ "ad": "Sipariş", "veri": [612, 548, 214, 187, 142, 118] }]
+    }
+  }
+}

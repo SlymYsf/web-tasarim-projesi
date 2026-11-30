@@ -1,0 +1,107 @@
+[
+  {
+    "id": "yilbasi-son-siparis",
+    "tarih": "2026-11-20",
+    "tur": "duyuru",
+    "baslik": "Yılbaşı siparişleri için son tarih: 20 Aralık",
+    "ozet": "Yılbaşından önce teslim almak istediğiniz siparişleri en geç 20 Aralık'a kadar vermenizi rica ediyoruz.",
+    "icerik": [
+      "Tüm ürünlerimizi elde ve küçük partiler hâlinde ürettiğimiz için yılbaşı haftasında kapasitemiz sınırlı kalıyor. 31 Aralık'tan önce teslim almak istediğiniz siparişleri en geç 20 Aralık 2026 tarihine kadar vermenizi öneriyoruz.",
+      "20 Aralık'tan sonra verilen siparişler sırayla hazırlanacak ve kargo yoğunluğuna bağlı olarak Ocak'ın ilk haftasında teslim edilebilecek. Kişiye özel ürünlerde (harf kolye, hediye kutusu) son tarih 15 Aralık'tır.",
+      "Ayrıntılı üretim ve kargo takvimini ekteki belgede bulabilirsiniz."
+    ],
+    "gorsel": null,
+    "ekler": [
+      { "tur": "word", "ad": "Yılbaşı üretim ve kargo takvimi.docx", "boyut": "46 KB" }
+    ]
+  },
+  {
+    "id": "site-yayinda",
+    "tarih": "2026-10-05",
+    "tur": "duyuru",
+    "baslik": "{{marka}} web sitemiz yayında!",
+    "ozet": "Instagram'dan verdiğiniz siparişleri artık sitemiz üzerinden de takip edebilirsiniz.",
+    "icerik": [
+      "Üç yıldır Instagram üzerinden yürüttüğümüz siparişleri artık tek bir yerde topluyoruz. Sitemizde tüm ürünlerimizi, güncel fiyatları ve stok durumunu görebilir, öneri ve şikayetlerinizi iletişim formundan doğrudan müşteri ilişkileri ekibimize iletebilirsiniz.",
+      "Geri bildirimleriniz bizim için çok değerli; sitede gözünüze takılan her şeyi bize yazmanızı rica ederiz."
+    ],
+    "gorsel": null,
+    "ekler": []
+  },
+  {
+    "id": "kasim-mum-indirimi",
+    "tarih": "2026-11-27",
+    "tur": "kampanya",
+    "baslik": "Kasım sonu indirimi: tüm mumlarda %20",
+    "ozet": "30 Kasım'a kadar tüm soya mumlarında yüzde 20 indirim. Kupon kodu gerekmez, indirim sepette uygulanır.",
+    "icerik": [
+      "Kışa sıcak bir başlangıç için tüm soya mumlarımızda 27–30 Kasım 2026 tarihleri arasında %20 indirim uyguluyoruz. İndirim sepette otomatik olarak uygulanır, kupon kodu girmenize gerek yoktur.",
+      "Kampanya stoklarla sınırlıdır ve diğer indirimlerle birleştirilemez. Kampanya koşullarının tamamı ekteki PDF'te yer almaktadır."
+    ],
+    "gorsel": { "src": "urunler/soya-mumu.svg", "alt": "Cam kavanoz içinde yanan lavanta kokulu soya mumu" },
+    "ekler": [
+      { "tur": "pdf", "ad": "Kampanya koşulları.pdf", "boyut": "128 KB" },
+      { "tur": "resim", "ad": "Kampanya afişi.png", "boyut": "640 KB" }
+    ]
+  },
+  {
+    "id": "makrome-atolye-gunu",
+    "tarih": "2026-10-18",
+    "tur": "etkinlik",
+    "baslik": "Atölye günü: makrome yapımı (Kocaeli)",
+    "ozet": "2 Kasım Pazar günü İzmit'te 8 kişilik makrome atölyesi düzenliyoruz. Malzemeler bizden.",
+    "icerik": [
+      "Kendi makrome duvar süsünüzü yapacağınız 3 saatlik bir atölye düzenliyoruz. Temel düğümlerden başlayıp gün sonunda evinize götürebileceğiniz bir eser tamamlayacaksınız.",
+      "Tarih: 2 Kasım 2026, Pazar · 13:00–16:00 · Kontenjan: 8 kişi. Tüm malzemeler ve ikramlar katılım ücretine dahildir. Katılım formunu doldurup bize e-postayla göndermeniz yeterli."
+    ],
+    "gorsel": { "src": "urunler/makrome.svg", "alt": "Ahşap çubuğa bağlı, elmas desenli makrome duvar süsü" },
+    "ekler": [
+      { "tur": "pdf", "ad": "Atölye programı.pdf", "boyut": "212 KB" },
+      { "tur": "word", "ad": "Katılım formu.docx", "boyut": "38 KB" },
+      { "tur": "resim", "ad": "Geçen atölyeden kareler.jpg", "boyut": "1,2 MB" }
+    ]
+  },
+  {
+    "id": "seramik-koleksiyon",
+    "tarih": "2026-11-14",
+    "tur": "yeni-urun",
+    "baslik": "Yeni koleksiyon: toprak tonlarında seramik kupalar",
+    "ozet": "Çarkta tek tek şekillendirilen yeni seramik kupa serimiz satışta. İlk hafta 399,90 yerine 349,90 TL.",
+    "icerik": [
+      "Aylardır üzerinde çalıştığımız seramik kupa serimiz nihayet hazır. Her kupa çarkta elle şekillendirilip iki kez fırınlandı; ağız kısmındaki krem sır fırında kendiliğinden akarak her parçada farklı bir desen bıraktı.",
+      "Lansmana özel olarak kupalar ilk hafta 349,90 TL'den satışta. Stoklarımız sınırlı, çünkü bir fırın dolusu yalnızca 18 kupa çıkıyor."
+    ],
+    "gorsel": { "src": "urunler/seramik-kupa.svg", "alt": "Terrakota renkli, krem sırlı el yapımı seramik kupa" },
+    "ekler": [
+      { "tur": "resim", "ad": "Koleksiyon katalog görseli.jpg", "boyut": "860 KB" }
+    ]
+  },
+  {
+    "id": "ucretsiz-kargo-750",
+    "tarih": "2026-10-30",
+    "tur": "firsat",
+    "baslik": "Kargo anlaşmamız yenilendi: 750 TL üzeri ücretsiz",
+    "ozet": "Yeni kargo anlaşmamızla 750 TL ve üzeri tüm siparişlerde kargo ücretsiz; Kocaeli içi teslimat ertesi gün.",
+    "icerik": [
+      "Anlaşmalı kargo firmamızla sözleşmemizi yeniledik. 1 Kasım 2026'dan itibaren 750 TL ve üzeri tüm siparişlerde kargo ücreti bizden. Bu tutarın altındaki siparişlerde kargo ücreti 64,90 TL'dir.",
+      "Kocaeli içindeki siparişler ertesi iş günü, diğer illere ise 2–3 iş günü içinde teslim edilir. Güncel kargo ücret tablosu ekteki belgededir."
+    ],
+    "gorsel": { "src": "urunler/paketleme.svg", "alt": "Kraft kutu, ipek kâğıt ve teşekkür kartıyla hazırlanmış paket" },
+    "ekler": [
+      { "tur": "pdf", "ad": "Kargo ücret tablosu.pdf", "boyut": "96 KB" }
+    ]
+  },
+  {
+    "id": "kolye-hediye-paketi",
+    "tarih": "2026-11-06",
+    "tur": "firsat",
+    "baslik": "Harf kolyelerde ücretsiz hediye paketi",
+    "ozet": "Kasım boyunca kişiye özel harf kolye siparişlerinde kadife kese ve hediye kutusu ücretsiz.",
+    "icerik": [
+      "Kasım ayı boyunca verilen tüm kişiye özel harf kolye siparişlerinde, normalde 59,90 TL olan kadife kese ve hediye kutusu paketini ücretsiz ekliyoruz.",
+      "Sipariş notuna kart mesajınızı yazarsanız elle yazılmış bir kartla birlikte gönderiyoruz."
+    ],
+    "gorsel": { "src": "urunler/harf-kolye.svg", "alt": "Üzerinde E harfi işlenmiş altın madalyon kolye" },
+    "ekler": []
+  }
+]
