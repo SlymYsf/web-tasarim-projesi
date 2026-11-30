@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gösterge paneli | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: günün siparişleri, ciro, kargo ve stok durumu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="panel">
+
+<main class="main">
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">30 Kasım 2026, Pazartesi · göstermelik veri</div>
+        <h1 class="page-title">Günaydın Elif 👋</h1>
+      </div>
+      <div class="panel-hizli">
+        <a class="btn btn-outline" href="duyuru-form.html">Duyuru ekle</a>
+        <a class="btn btn-primary" href="urun-form.html">Ürün ekle</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Özet kartları (veriden hesaplanır) -->
+  <div class="row col-4" data-panel-ozet aria-label="Günün özeti"></div>
+
+  <div class="row col-8-4">
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">2026 aylık ciro</h2><div class="card-subtitle">Ocak–Kasım · vitrindeki "Rakamlarla" sayfasıyla aynı veri</div></div></div>
+      <div class="card-body"><div class="panel-grafik" data-panel-grafik="ciro" role="img" aria-label="2026 aylık ciro çizgi grafiği; en yüksek ay Kasım (38.900 TL)."></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Satış kanalları</h2><div class="card-subtitle">2026 siparişleri</div></div></div>
+      <div class="card-body"><div class="panel-grafik" data-panel-grafik="kanal" role="img" aria-label="Satış kanalları halka grafiği: Instagram %46, Pazaryeri %38, Web sitesi %16."></div></div>
+    </div>
+  </div>
+
+  <div class="row col-8-4">
+    <div class="card">
+      <div class="card-header">
+        <div><h2 class="card-title">Son siparişler</h2><div class="card-subtitle">Tutarlar fiyat × adet + kargo kuralından hesaplanır</div></div>
+        <a class="btn btn-outline btn-sm" href="siparisler.html">Tümü</a>
+      </div>
+      <div class="card-body p-0" data-panel-siparisler></div>
+    </div>
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Düşük stok uyarısı</h2><div class="card-subtitle">Stok ≤ 6 olan ürünler</div></div></div>
+        <div class="card-body" data-panel-stok></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><h2 class="card-title">Açık talepler</h2><div class="card-subtitle">Vitrindeki şikayet/öneri formundan</div></div>
+          <a class="btn btn-outline btn-sm" href="mesajlar.html">Tümü</a>
+        </div>
+        <div class="card-body" data-panel-talepler></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+</body>
+</html>

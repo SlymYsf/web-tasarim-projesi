@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ürün ekle / düzenle | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="Vitrindeki ürün detay sayfasını ve slider'ı besleyen ürün formu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="urun-form">
+
+<main class="main">
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">Katalog</div>
+        <h1 class="page-title">Yeni ürün</h1>
+      </div>
+      <a class="btn btn-outline" href="#" data-vitrin-link hidden target="_blank" rel="noopener">Vitrinde görüntüle<span class="sr-only"> (yeni sekmede açılır)</span></a>
+    </div>
+  </div>
+
+  <div class="panel-hata-ozeti" data-hata-ozeti="urun" role="alert" tabindex="-1" hidden></div>
+
+  <form data-panel-form="urun" data-demo-submit="false" novalidate aria-label="Ürün formu">
+    <div class="row col-8-4">
+
+      <div class="panel-yan">
+        <!-- Temel bilgiler -->
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Temel bilgiler</h2><div class="card-subtitle">Ürün kartı ve ürün detay sayfası</div></div></div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label" for="u-ad">Ürün adı <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="u-ad" name="ad" required aria-required="true" minlength="3" maxlength="90" placeholder="ör. El Yapımı Seramik Kupa — Toprak">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="u-kategori">Kategori <span class="required" aria-hidden="true">*</span></label>
+                <select class="form-control" id="u-kategori" name="kategori" required aria-required="true" aria-describedby="u-kategori-yardim"><option value="">Seçin…</option></select>
+                <div class="form-help" id="u-kategori-yardim">Liste vitrin menüsündeki "Ürünlerimiz" alt menüsünden gelir.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="u-stok">Stok (adet) <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="u-stok" name="stok" type="number" inputmode="numeric" min="0" max="9999" step="1" required aria-required="true" aria-describedby="u-stok-yardim">
+                <div class="form-help" id="u-stok-yardim">6 ve altı panelde "düşük stok" uyarısı verir.</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="u-fiyat">Satış fiyatı (TL) <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="u-fiyat" name="fiyat" type="number" inputmode="decimal" min="1" max="100000" step="0.01" required aria-required="true" data-kucuktur="eskiFiyat" data-etiket="Satış fiyatı">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="u-eski">İndirim öncesi fiyat (TL)</label>
+                <input class="form-control" id="u-eski" name="eskiFiyat" type="number" inputmode="decimal" min="1" max="100000" step="0.01" aria-describedby="u-eski-yardim" data-etiket="indirim öncesi fiyattan">
+                <div class="form-help" id="u-eski-yardim">Doluysa vitrinde üstü çizili gösterilir ve indirim yüzdesi hesaplanır.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="u-kisa">Kısa açıklama <span class="required" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="u-kisa" name="kisa" rows="2" required aria-required="true" minlength="20" maxlength="200" data-sayac="u-kisa-sayac" aria-describedby="u-kisa-yardim u-kisa-sayac"></textarea>
+              <div class="form-yardim-satir"><div class="form-help" id="u-kisa-yardim">Ürün detayında fiyatın altında görünür.</div><div class="form-help" id="u-kisa-sayac"></div></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="u-aciklama">Ürün açıklaması <span class="required" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="u-aciklama" name="aciklama" rows="6" required aria-required="true" minlength="40" maxlength="3000" aria-describedby="u-aciklama-yardim"></textarea>
+              <div class="form-help" id="u-aciklama-yardim">Paragrafları boş bir satırla ayırın.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Özellikler -->
+        <div class="card">
+          <div class="card-header">
+            <div><h2 class="card-title">Özellikler</h2><div class="card-subtitle">Ürün detayındaki "Özellikler" tablosu (malzeme, ölçü, bakım…)</div></div>
+            <button type="button" class="btn btn-outline btn-sm" data-ozellik-ekle>+ Özellik ekle</button>
+          </div>
+          <div class="card-body"><ul class="ozellik-liste" data-ozellikler></ul></div>
+        </div>
+      </div>
+
+      <div class="panel-yan">
+        <!-- Görseller -->
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Görseller</h2><div class="card-subtitle">İlki ana görsel olur; galeride sırayla görünür</div></div></div>
+          <div class="card-body">
+            <div class="mevcut-gorseller" data-mevcut-gorseller hidden>
+              <div class="form-label">Mevcut görseller</div>
+              <ul></ul>
+              <div class="form-help">Yeni görsel yüklerseniz bunların yerine geçer.</div>
+            </div>
+            <div class="form-group">
+              <span class="form-label" id="u-gorsel-etiket">Ürün görselleri <span class="required" aria-hidden="true">*</span></span>
+              <label class="dropzone dropzone--kucuk" for="u-gorseller">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>
+                <span class="hint">Görsel seçin ya da sürükleyin</span>
+                <span class="sub">JPG, PNG, WEBP, SVG · en fazla 5 MB · birden fazla</span>
+                <input class="sr-only" type="file" id="u-gorseller" name="gorseller" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,image/*" multiple required data-turler="resim" data-max-mb="5" aria-labelledby="u-gorsel-etiket" data-etiket="Ürün görselleri">
+              </label>
+              <ul class="dosya-liste" data-dosya-liste="u-gorseller" aria-live="polite"></ul>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="u-alt">Ana görsel açıklaması (alt metin) <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="u-alt" name="gorselAlt" required aria-required="true" minlength="10" maxlength="160" aria-describedby="u-alt-yardim">
+              <div class="form-help" id="u-alt-yardim">Ekran okuyucular için görseli tarif edin (renk, biçim, malzeme).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vitrin ayarları -->
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Vitrinde gösterim</h2></div></div>
+          <div class="card-body">
+            <label class="form-check"><input type="checkbox" name="oneCikan"> <span>Ana sayfada "Öne çıkan ürünler"de göster</span></label>
+            <label class="form-check" style="margin-top:10px"><input type="checkbox" name="slider" aria-controls="u-slider-alanlari"> <span>Ana sayfa slider'ında göster</span></label>
+            <fieldset class="panel-fieldset" id="u-slider-alanlari" data-slider-alanlari hidden>
+              <legend>Slider metinleri</legend>
+              <div class="form-group">
+                <label class="form-label" for="u-sl-etiket">Etiket <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="u-sl-etiket" name="slEtiket" required aria-required="true" maxlength="40" placeholder="ör. Yeni koleksiyon">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="u-sl-baslik">Slayt başlığı <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="u-sl-baslik" name="slBaslik" required aria-required="true" minlength="10" maxlength="70">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="u-sl-metin">Slayt metni <span class="required" aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="u-sl-metin" name="slMetin" rows="3" required aria-required="true" minlength="20" maxlength="160"></textarea>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">Bu form vitrinde neyi besler?</h2></div></div>
+          <div class="card-body">
+            <ul class="besleme-liste">
+              <li><strong>Ad, fiyat, görsel</strong> → ürün kartları (ana sayfa, kategori sayfaları)</li>
+              <li><strong>Tüm alanlar</strong> → ürün detay sayfası: özellikler, açıklama, <strong>ücret</strong>, görseller</li>
+              <li><strong>Slider metinleri</strong> → ana sayfadaki otomatik slider</li>
+              <li><strong>Stok</strong> → "Son X adet" uyarısı ve panelde düşük stok</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-eylemler form-eylemler--yapiskan">
+      <button type="reset" class="btn btn-outline">Temizle</button>
+      <button type="submit" class="btn btn-primary">Ürünü kaydet</button>
+    </div>
+  </form>
+
+  <section class="card form-sonuc" data-form-sonuc="urun" hidden aria-labelledby="u-sonuc-baslik">
+    <div class="card-body">
+      <h2 class="form-sonuc__baslik" id="u-sonuc-baslik" data-sonuc-baslik tabindex="-1">✓ Ürün kaydı oluşturuldu</h2>
+      <p>Göstermelik site — kayıt sunucuya gönderilmedi. Gerçek sistemde aşağıdaki kayıt <code data-sonuc-dosya></code> dosyasına yazılır; vitrindeki ürün kartları, ürün detay sayfası ve (işaretliyse) slider bu kayıttan beslenir.</p>
+      <pre class="form-sonuc__json" data-sonuc-json tabindex="0" aria-label="Oluşturulan kayıt (JSON)"></pre>
+    </div>
+  </section>
+
+</div>
+</main>
+
+</body>
+</html>

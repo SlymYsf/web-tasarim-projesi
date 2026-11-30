@@ -1,0 +1,89 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  SATICI PANELİ STİLLERİ
+//
+//  Panelin görünümü ŞABLONUNDUR (kartlar, tablolar, formlar, kenar menü);
+//  burada yalnızca kurumsal renkler şablon değişkenlerinin üzerine yazılır ve
+//  şablonda olmayan birkaç küçük yardımcı eklenir. Renkler vitrinle aynı
+//  turuncu aileden — beyaz yazıyla ≥ 4.5:1.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@use './admin-bilesenler';
+
+body[data-panel='crm'] {
+  --primary: #bd4700;
+  --primary-dk: #9a3a00;
+  --primary-lt: rgba(255, 96, 0, 0.08);
+  --brand: #ff6000;
+  --accent: #7723db;
+  --sidebar-active: rgba(255, 96, 0, 0.14);
+}
+[data-theme='dark'] body[data-panel='crm'] {
+  --primary: #ff7a26;
+  --primary-dk: #ff9452;
+  --primary-lt: rgba(255, 122, 38, 0.14);
+  --accent: #b98af5;
+}
+[data-theme='dark'] body[data-panel='crm'] .btn-primary { color: #1b120d; }
+
+// Marka işareti şablonun yeşil kutusu yerine canlı turuncu
+body[data-panel='crm'] .sidebar-brand .brand-icon { background: var(--brand); color: #fff; font-size: 13px; letter-spacing: 0.3px; }
+body[data-panel='crm'] .sidebar-brand:hover { text-decoration: none; }
+
+// ── Kontrast düzeltmeleri (WCAG AA ≥ 4.5:1) ─────────────────────────────────
+// Ölçüldü: şablonun açık temadaki --text-muted'ı (#7e8896) beyazda 3.59, gri
+// zeminde 3.35; menü grup etiketleri (yarı saydam) 2.21; yeşil "Teslim edildi"
+// rozeti 2.74; koyu temada mavi/kırmızı rozetler 3.16/3.39 kalıyordu.
+body[data-panel='crm'] {
+  --text-muted: #5f6b7a; // beyazda 5.4, gri zeminde 5.0
+}
+body[data-panel='crm'] .sidebar .nav-label { color: #8a9bb0; } // koyu menüde 5.6
+// Rozetlerde yalnızca yazı koyulaşır, renkli nokta canlı kalır
+body[data-panel='crm'] {
+  .status-green { color: #15803d; }
+  .status-yellow { color: #a14a05; }
+  .status-blue { color: #1d4ed8; }
+  .status-red { color: #b91c1c; }
+}
+[data-theme='dark'] body[data-panel='crm'] {
+  --text-muted: #9aa3b2;
+  .status-green { color: #4ade80; }
+  .status-yellow { color: #fbbf24; }
+  .status-blue { color: #8ab4ff; }
+  .status-red { color: #ff8a80; }
+}
+
+// ── Şablon hatası düzeltmesi: 768–769px arası boşluk ───────────────────────
+// Şablon mobil kuralını `max-width: 768px`, masaüstünü `min-width: 769px`
+// yazmış; JS (shell.js → isDesktop) da 769'u esas alıyor. Ekran ölçekleme
+// (%107, %125…) ya da yakınlaştırmada genişlik 768,5px gibi kesirli olunca
+// İKİ KURAL DA eşleşmiyor: CSS menüyü masaüstü gibi gösterirken JS mobil
+// çekmece moduna geçiyor. Aradaki dilimi mobil kurallarla kapatıyoruz.
+@media (min-width: 768.01px) and (max-width: 768.99px) {
+  body[data-panel='crm'] {
+    .sidebar { transform: translateX(-100%); transition: transform 220ms ease; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-inline-start: 0; }
+    .topbar { inset-inline-start: 0; padding: 0 12px; }
+    .topbar .breadcrumb { display: none; }
+    .page-wrapper { padding: 12px; }
+  }
+}
+
+// Ekran okuyucuya özel metin (şablonda yok)
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Klavye odağı her zaman görünür
+body[data-panel='crm'] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

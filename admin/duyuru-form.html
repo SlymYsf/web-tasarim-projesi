@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duyuru ekle | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="Vitrine duyuru, kampanya ya da fırsat ekleme formu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="duyuru-form">
+
+<main class="main">
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">Vitrin içeriği</div>
+        <h1 class="page-title">Yeni duyuru</h1>
+      </div>
+      <a class="btn btn-outline" href="../vitrin/duyurular.html" target="_blank" rel="noopener">Vitrindeki duyurular<span class="sr-only"> (yeni sekmede açılır)</span></a>
+    </div>
+  </div>
+
+  <div class="row col-8-4">
+
+    <!-- İSTER: duyuru eklenirken başlık, içerik, PDF, Word belgesi ve resim eklenebilmeli -->
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Duyuru bilgileri</h2><div class="card-subtitle">Zorunlu alanlar <span class="required" aria-hidden="true">*</span> ile işaretlidir</div></div></div>
+      <div class="card-body">
+        <div class="panel-hata-ozeti" data-hata-ozeti="duyuru" role="alert" tabindex="-1" hidden></div>
+
+        <form data-panel-form="duyuru" data-demo-submit="false" novalidate aria-label="Duyuru ekleme formu">
+          <div class="form-group">
+            <label class="form-label" for="d-baslik">Başlık <span class="required" aria-hidden="true">*</span></label>
+            <input class="form-control" id="d-baslik" name="baslik" required aria-required="true" minlength="5" maxlength="120" data-sayac="d-baslik-sayac" aria-describedby="d-baslik-yardim d-baslik-sayac" placeholder="ör. Yılbaşı siparişleri için son tarih">
+            <div class="form-yardim-satir"><div class="form-help" id="d-baslik-yardim">Kartlarda ve modal başlığında görünür.</div><div class="form-help" id="d-baslik-sayac" aria-live="off"></div></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="d-tur">Tür <span class="required" aria-hidden="true">*</span></label>
+              <select class="form-control" id="d-tur" name="tur" required aria-required="true">
+                <option value="">Seçin…</option>
+                <option value="duyuru">Duyuru</option>
+                <option value="kampanya">Kampanya</option>
+                <option value="firsat">Fırsat</option>
+                <option value="yeni-urun">Yeni ürün</option>
+                <option value="etkinlik">Etkinlik</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="d-tarih">Yayın tarihi <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="d-tarih" name="tarih" type="date" required aria-required="true" value="2026-11-30" aria-describedby="d-tarih-yardim">
+              <div class="form-help" id="d-tarih-yardim">Vitrinde en yeni tarih en üstte listelenir.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="d-ozet">Kısa özet <span class="required" aria-hidden="true">*</span></label>
+            <textarea class="form-control" id="d-ozet" name="ozet" rows="2" required aria-required="true" minlength="20" maxlength="200" data-sayac="d-ozet-sayac" aria-describedby="d-ozet-yardim d-ozet-sayac"></textarea>
+            <div class="form-yardim-satir"><div class="form-help" id="d-ozet-yardim">Ana sayfadaki duyuru kartında görünür (2 satır).</div><div class="form-help" id="d-ozet-sayac"></div></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="d-icerik">İçerik <span class="required" aria-hidden="true">*</span></label>
+            <textarea class="form-control" id="d-icerik" name="icerik" rows="7" required aria-required="true" minlength="40" maxlength="3000" data-sayac="d-icerik-sayac" aria-describedby="d-icerik-yardim d-icerik-sayac"></textarea>
+            <div class="form-yardim-satir"><div class="form-help" id="d-icerik-yardim">Modal penceresinde görünür. Paragrafları boş bir satırla ayırın.</div><div class="form-help" id="d-icerik-sayac"></div></div>
+          </div>
+
+          <fieldset class="panel-fieldset">
+            <legend>Görsel ve ekler</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <span class="form-label" id="d-kapak-etiket">Kapak görseli</span>
+                <label class="dropzone dropzone--kucuk" for="d-kapak">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>
+                  <span class="hint">Görsel seçin ya da sürükleyin</span>
+                  <span class="sub">JPG, PNG, WEBP, SVG · en fazla 5 MB</span>
+                  <input class="sr-only" type="file" id="d-kapak" name="kapak" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,image/*" data-turler="resim" data-max-mb="5" aria-labelledby="d-kapak-etiket" data-etiket="Kapak görseli">
+                </label>
+                <ul class="dosya-liste" data-dosya-liste="d-kapak" aria-live="polite"></ul>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="d-kapak-alt">Kapak görseli açıklaması (alt metin)</label>
+                <input class="form-control" id="d-kapak-alt" name="kapakAlt" maxlength="160" aria-describedby="d-kapak-alt-yardim" placeholder="ör. Cam kavanozda yanan lavanta mumu">
+                <div class="form-help" id="d-kapak-alt-yardim">Görme engelli ziyaretçiler için ekran okuyucu bu metni okur.</div>
+              </div>
+            </div>
+
+            <div class="ek-alanlari">
+              <div class="form-group">
+                <span class="form-label" id="d-pdf-etiket">PDF ekleri</span>
+                <label class="dropzone dropzone--kucuk" for="d-pdf">
+                  <span class="dosya__tur dosya__tur--pdf" aria-hidden="true">PDF</span>
+                  <span class="hint">PDF seçin ya da sürükleyin</span>
+                  <span class="sub">.pdf · en fazla 10 MB · birden fazla</span>
+                  <input class="sr-only" type="file" id="d-pdf" name="pdf" accept=".pdf,application/pdf" multiple data-turler="pdf" data-max-mb="10" aria-labelledby="d-pdf-etiket" data-etiket="PDF ekleri">
+                </label>
+                <ul class="dosya-liste" data-dosya-liste="d-pdf" aria-live="polite"></ul>
+              </div>
+              <div class="form-group">
+                <span class="form-label" id="d-word-etiket">Word belgeleri</span>
+                <label class="dropzone dropzone--kucuk" for="d-word">
+                  <span class="dosya__tur dosya__tur--word" aria-hidden="true">DOC</span>
+                  <span class="hint">Word belgesi seçin ya da sürükleyin</span>
+                  <span class="sub">.doc, .docx · en fazla 10 MB · birden fazla</span>
+                  <input class="sr-only" type="file" id="d-word" name="word" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple data-turler="word" data-max-mb="10" aria-labelledby="d-word-etiket" data-etiket="Word belgeleri">
+                </label>
+                <ul class="dosya-liste" data-dosya-liste="d-word" aria-live="polite"></ul>
+              </div>
+              <div class="form-group">
+                <span class="form-label" id="d-resim-etiket">Ek görseller</span>
+                <label class="dropzone dropzone--kucuk" for="d-resim">
+                  <span class="dosya__tur dosya__tur--resim" aria-hidden="true">IMG</span>
+                  <span class="hint">Görsel seçin ya da sürükleyin</span>
+                  <span class="sub">JPG, PNG, WEBP · en fazla 5 MB · birden fazla</span>
+                  <input class="sr-only" type="file" id="d-resim" name="resim" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,image/*" multiple data-turler="resim" data-max-mb="5" aria-labelledby="d-resim-etiket" data-etiket="Ek görseller">
+                </label>
+                <ul class="dosya-liste" data-dosya-liste="d-resim" aria-live="polite"></ul>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-eylemler">
+            <button type="reset" class="btn btn-outline">Temizle</button>
+            <button type="submit" class="btn btn-primary">Duyuruyu yayınla</button>
+          </div>
+        </form>
+
+        <section class="form-sonuc" data-form-sonuc="duyuru" hidden aria-labelledby="d-sonuc-baslik">
+          <h2 class="form-sonuc__baslik" id="d-sonuc-baslik" data-sonuc-baslik tabindex="-1">✓ Duyuru kaydı oluşturuldu</h2>
+          <p>Bu site göstermeliktir; kayıt sunucuya gönderilmedi. Gerçek sistemde aşağıdaki kayıt <code data-sonuc-dosya></code> dosyasına eklenir ve vitrinde <strong>ana sayfadaki duyuru kartlarında</strong>, <strong>Duyurular sayfasında</strong> ve <strong>duyuru modalında</strong> görünür. Dosyalar depolamaya yüklenip yalnızca ad, tür ve boyut bilgisi kayda yazılır.</p>
+          <pre class="form-sonuc__json" data-sonuc-json tabindex="0" aria-label="Oluşturulan kayıt (JSON)"></pre>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Bu form vitrinde neyi besler?</h2></div></div>
+        <div class="card-body">
+          <ul class="besleme-liste">
+            <li><strong>Başlık, tür, tarih, özet</strong> → ana sayfadaki "Duyurular &amp; Fırsatlar" kartı (en yeni 5)</li>
+            <li><strong>İçerik, kapak görseli</strong> → kart tıklanınca açılan modal pencere</li>
+            <li><strong>PDF, Word, görsel ekleri</strong> → modaldaki "Ek dosyalar" listesi</li>
+            <li><strong>Tarih</strong> → Duyurular sayfasında yeniden eskiye sıralama</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Yayındaki duyurular</h2><div class="card-subtitle">Yeniden eskiye</div></div></div>
+        <div class="card-body" data-duyuru-listesi-panel></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</main>
+
+</body>
+</html>

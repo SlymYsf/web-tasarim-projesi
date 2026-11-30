@@ -1,0 +1,113 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  PANEL YARDIMCI BİLEŞENLERİ — şablonda karşılığı olmayan küçük parçalar.
+//  Kart, tablo, form, dropzone, status gibi ana bileşenler ŞABLONUNDUR.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Şablonun .card-title'ı <div>; biz anlamlı başlık için <h2> kullanıyoruz
+h2.card-title { margin: 0; font-size: inherit; line-height: inherit; }
+
+.panel-hizli { display: flex; flex-wrap: wrap; gap: 8px; }
+.panel-yan { display: grid; gap: var(--space-4, 16px); align-content: start; min-width: 0; }
+.panel-grafik { width: 100%; height: 280px; }
+
+.tablo-alt { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.cell-avatar { background: var(--primary); color: #fff; }
+[data-theme='dark'] .cell-avatar { color: #1b120d; }
+
+// Şablonda mor durum rozeti yok (kargoda)
+.status-purple { color: var(--accent, #7723db); }
+.status-purple::before { background: var(--accent, #7723db); }
+
+.panel-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.panel-liste li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.panel-liste img { border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color); }
+.panel-liste .cell-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.panel-tarih { min-width: 52px; padding: 6px; border-radius: 8px; background: var(--primary-lt); color: var(--primary); font-size: 12px; font-weight: 700; text-align: center; }
+
+.besleme-liste { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
+.besleme-liste strong { color: var(--text); }
+
+// ── Formlar ─────────────────────────────────────────────────────────────────
+.form-yardim-satir { display: flex; justify-content: space-between; gap: 12px; }
+.form-yardim-satir .form-help:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.panel-fieldset { border: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px); padding: 14px 16px 2px; margin: 0 0 16px; min-width: 0; }
+.panel-fieldset legend { padding: 0 6px; font-weight: 600; font-size: 13px; color: var(--text); }
+
+.ek-alanlari { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+@media (max-width: 1100px) { .ek-alanlari { grid-template-columns: minmax(0, 1fr); } }
+
+.dropzone--kucuk { min-height: 0; padding: 18px 14px; gap: 2px; }
+.dropzone--kucuk svg { width: 26px; height: 26px; margin-bottom: 4px; }
+.dropzone--kucuk .hint { font-weight: 600; font-size: 13px; }
+.dropzone--kucuk .sub { font-size: 11.5px; }
+// Gizli dosya girişi klavyeyle odaklanınca kutu belirgin olsun
+.dropzone:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-lt); outline: 2px solid var(--primary); outline-offset: 2px; }
+.dropzone.is-invalid { border-color: var(--red); }
+
+.dosya-liste { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.dosya-liste:empty { display: none; }
+.dosya { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 12.5px; }
+.dosya__ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.dosya__boyut { color: var(--text-muted); white-space: nowrap; }
+.dosya__onizleme { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+.dosya__tur { display: inline-grid; place-items: center; min-width: 40px; padding: 3px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800; color: #fff; background: #4b5563; }
+.dosya__tur--pdf { background: #b91c1c; }
+.dosya__tur--word { background: #1d4ed8; }
+.dosya__tur--resim { background: #15803d; }
+.dropzone .dosya__tur { margin-bottom: 6px; }
+
+.ozellik-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ozellik-satir { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto; gap: 8px; }
+@media (max-width: 560px) { .ozellik-satir { grid-template-columns: minmax(0, 1fr) auto; } .ozellik-satir input:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+
+.mevcut-gorseller { margin-bottom: 14px; }
+.mevcut-gorseller ul { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mevcut-gorseller img { border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover; }
+
+.form-eylemler { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.form-eylemler--yapiskan {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: 0 -8px 24px -16px rgba(0, 0, 0, 0.3);
+}
+
+.panel-hata-ozeti {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--red);
+  border-radius: 10px;
+  background: rgba(214, 57, 57, 0.06);
+  color: var(--text);
+  font-size: 13px;
+}
+.panel-hata-ozeti:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+.panel-hata-ozeti ul { margin: 6px 0 0; padding-left: 18px; }
+.panel-hata-ozeti a { color: var(--text); text-decoration: underline; }
+
+.form-sonuc { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border-color); }
+.card.form-sonuc { padding-top: 0; border-top: 1px solid var(--border-color); }
+.form-sonuc__baslik { font-size: 16px; margin: 0 0 6px; color: var(--green); }
+.form-sonuc__baslik:focus { outline: none; }
+.form-sonuc p { font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 10px; }
+.form-sonuc__json {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--bg-surface-secondary);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

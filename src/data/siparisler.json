@@ -1,0 +1,17 @@
+[
+  { "no": "EA-10496", "tarih": "2026-11-30T10:42", "musteri": "Selin Aydın", "il": "İstanbul", "kanal": "Web sitesi", "durum": "yeni", "kalemler": [{ "urun": "soya-mumu-lavanta", "adet": 2 }] },
+  { "no": "EA-10495", "tarih": "2026-11-30T10:05", "musteri": "Burak Demir", "il": "Kocaeli", "kanal": "Instagram", "durum": "yeni", "kalemler": [{ "urun": "seramik-kupa-toprak", "adet": 2 }, { "urun": "soya-mumu-lavanta", "adet": 1 }] },
+  { "no": "EA-10494", "tarih": "2026-11-30T09:31", "musteri": "Zeynep Kaya", "il": "Ankara", "kanal": "Pazaryeri", "durum": "yeni", "kalemler": [{ "urun": "hediye-kutusu-dogum-gunu", "adet": 1 }] },
+  { "no": "EA-10493", "tarih": "2026-11-30T08:58", "musteri": "Ece Yıldız", "il": "İzmir", "kanal": "Instagram", "durum": "yeni", "kalemler": [{ "urun": "isim-kolye-gumus", "adet": 1 }] },
+  { "no": "EA-10492", "tarih": "2026-11-30T08:12", "musteri": "Mehmet Öz", "il": "Kocaeli", "kanal": "Web sitesi", "durum": "yeni", "kalemler": [{ "urun": "orgu-bere-hardal", "adet": 1 }] },
+  { "no": "EA-10491", "tarih": "2026-11-30T07:40", "musteri": "Deniz Arslan", "il": "Bursa", "kanal": "Pazaryeri", "durum": "yeni", "kalemler": [{ "urun": "soya-mumu-lavanta", "adet": 3 }] },
+  { "no": "EA-10490", "tarih": "2026-11-30T07:02", "musteri": "Ayla Çetin", "il": "Sakarya", "kanal": "Instagram", "durum": "yeni", "kalemler": [{ "urun": "makrome-duvar-susu", "adet": 1 }, { "urun": "seramik-kupa-toprak", "adet": 1 }] },
+  { "no": "EA-10489", "tarih": "2026-11-29T18:20", "musteri": "Can Polat", "il": "İstanbul", "kanal": "Pazaryeri", "durum": "hazirlaniyor", "kalemler": [{ "urun": "seramik-kupa-toprak", "adet": 4 }] },
+  { "no": "EA-10488", "tarih": "2026-11-29T15:47", "musteri": "Gizem Koç", "il": "Kocaeli", "kanal": "Instagram", "durum": "hazirlaniyor", "kalemler": [{ "urun": "hediye-kutusu-dogum-gunu", "adet": 1 }, { "urun": "isim-kolye-gumus", "adet": 1 }] },
+  { "no": "EA-10487", "tarih": "2026-11-29T11:05", "musteri": "Oğuz Şahin", "il": "Ankara", "kanal": "Web sitesi", "durum": "hazirlaniyor", "kalemler": [{ "urun": "orgu-bere-hardal", "adet": 2 }] },
+  { "no": "EA-10486", "tarih": "2026-11-28T16:33", "musteri": "Merve Yılmaz", "il": "İstanbul", "kanal": "Instagram", "durum": "kargoda", "kalemler": [{ "urun": "soya-mumu-lavanta", "adet": 2 }, { "urun": "makrome-duvar-susu", "adet": 1 }] },
+  { "no": "EA-10485", "tarih": "2026-11-28T10:14", "musteri": "Emre Kurt", "il": "Kocaeli", "kanal": "Pazaryeri", "durum": "kargoda", "kalemler": [{ "urun": "seramik-kupa-toprak", "adet": 1 }] },
+  { "no": "EA-10484", "tarih": "2026-11-27T13:52", "musteri": "Selin Aydın", "il": "İstanbul", "kanal": "Instagram", "durum": "teslim", "kalemler": [{ "urun": "isim-kolye-gumus", "adet": 1 }] },
+  { "no": "EA-10483", "tarih": "2026-11-26T09:21", "musteri": "Hakan Erdem", "il": "İzmir", "kanal": "Web sitesi", "durum": "teslim", "kalemler": [{ "urun": "hediye-kutusu-dogum-gunu", "adet": 2 }] },
+  { "no": "EA-10482", "tarih": "2026-11-25T14:08", "musteri": "Zeynep Örnek", "il": "Kocaeli", "kanal": "Instagram", "durum": "iade", "kalemler": [{ "urun": "seramik-kupa-toprak", "adet": 1 }] }
+]
