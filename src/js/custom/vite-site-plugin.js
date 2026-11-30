@@ -52,6 +52,7 @@ const htmlEsc = (s) =>
 const YER_TUTUCULAR = {
   marka: htmlEsc(SITE.brand),
   markaKisa: htmlEsc(SITE.brandShort),
+  panelKullanici: htmlEsc(PANEL.kullanici.ad),
   adres: htmlEsc(SITE.contact.address),
   telefon: htmlEsc(SITE.contact.phone),
   telefonHref: htmlEsc(SITE.contact.phoneHref),

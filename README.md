@@ -7,7 +7,7 @@ gördüğü **mağaza vitrini** ve satıcının işini yönettiği **satıcı pa
 **Canlı site:** https://slymysf.github.io/web-tasarim-projesi/
 **Satıcı paneli:** vitrinin üst menüsündeki **Giriş yap** düğmesi ya da
 https://slymysf.github.io/web-tasarim-projesi/admin/giris.html —
-kullanıcı adı **`Admin`**, şifre **`1234`** (göstermelik giriş, aşağıya bakın).
+kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağıya bakın).
 
 | | |
 |---|---|
@@ -139,7 +139,7 @@ otomatik olarak yayınlanır (`.github/workflows/deploy-pages.yml`).
 - Sitedeki işletme, kişiler, adres, siparişler ve istatistikler **kurgusaldır**;
   ders projesi için hazırlanmış göstermelik verilerdir.
 - Proje sunucu tarafı kod içermez; formlar yalnızca tarayıcıda çalışır.
-- Panel girişi (`Admin` / `1234`) yalnızca akışı göstermek içindir; gerçek bir
+- Panel girişi (`Süleyman` / `1234`) yalnızca akışı göstermek içindir; gerçek bir
   sistemde şifre sunucuda doğrulanır ve oturum güvenli bir çerezle tutulur.
 
 ## Lisans

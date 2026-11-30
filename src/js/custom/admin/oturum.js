@@ -29,9 +29,11 @@ export const oturum = () => oku('sessionStorage') || oku('localStorage');
 
 /** Demo hesapla eşleşirse oturum açar ve true döner. */
 export function girisYap(kullanici, sifre, hatirla) {
-  // Türkçe küçültmede "I" → "ı" olur ("ADMIN" → "admın"); noktasız ı'yı i
-  // sayarak hem "ADMIN" hem "ELİF" gibi yazımlar doğru eşleşir.
-  const kucuk = (s) => String(s || '').trim().toLocaleLowerCase('tr').replace(/ı/g, 'i');
+  // Karşılaştırma büyük/küçük harfe ve Türkçe karaktere duyarsızdır:
+  // "Süleyman", "SÜLEYMAN", "suleyman" aynı sayılır. Türkçe küçültmede
+  // "I" → "ı" olduğu için ı da i'ye çevrilir ("ADMIN" → "admın" tuzağı).
+  const kucuk = (s) => String(s || '').trim().toLocaleLowerCase('tr')
+    .replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c]);
   const k = kucuk(kullanici);
   if (k !== kucuk(PANEL.demoHesap.kullanici) || sifre !== PANEL.demoHesap.sifre) {
     return false;
