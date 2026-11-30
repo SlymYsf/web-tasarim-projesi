@@ -10,29 +10,8 @@
 import ist from '../../../data/istatistikler.json';
 import {
   urunler, siparisler, talepler, BUGUN, DUSUK_STOK, fiyat, tarihSaat, esc,
-  urunBul, durumRozeti, TALEP_TURU, kisaltma
+  urunBul, durumRozeti, TALEP_TURU, kisaltma, statKart
 } from './veri.js';
-
-const ikon = {
-  siparis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h8.2a2 2 0 002-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>',
-  ciro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4v16M7 9l10-4M7 14l10-4M5 20h14"/></svg>',
-  kargo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
-  stok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'
-};
-
-function statKart({ etiket, deger, alt, ikonAd, renk, uyari }) {
-  return `
-    <div class="card">
-      <div class="stat">
-        <div class="stat-icon ${renk}">${ikon[ikonAd]}</div>
-        <div class="stat-content">
-          <div class="stat-label">${esc(etiket)}</div>
-          <div class="stat-value-row"><span class="stat-value">${deger}</span>${uyari ? `<span class="status status-red">${esc(uyari)}</span>` : ''}</div>
-          <div class="stat-subtext">${alt}</div>
-        </div>
-      </div>
-    </div>`;
-}
 
 export function initPanel() {
   const bugun = siparisler.filter((s) => s.tarih.startsWith(BUGUN));
@@ -58,7 +37,7 @@ export function initPanel() {
         <tbody>
           ${siparisler.slice(0, 6).map((s) => `
             <tr>
-              <td class="cell-mono">${esc(s.no)}<div class="tablo-alt">${esc(tarihSaat(s.tarih))}</div></td>
+              <td class="cell-mono"><a class="siparis-no" href="siparisler.html#${encodeURIComponent(s.no)}">${esc(s.no)}</a><div class="tablo-alt">${esc(tarihSaat(s.tarih))}</div></td>
               <td><div class="cell-customer"><div class="cell-avatar" aria-hidden="true">${esc(kisaltma(s.musteri))}</div><span class="cell-strong">${esc(s.musteri)}</span></div><div class="tablo-alt">${esc(s.il)}</div></td>
               <td>${s.kalemler.map((k) => `${k.adet} × ${esc(urunBul(k.urun)?.ad || k.urun)}`).join('<br>')}</td>
               <td>${esc(s.kanal)}</td>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siparişler | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: sipariş listesi, durum akışı ve sipariş ayrıntıları.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,34 +15,106 @@
 <body data-shell="crm" data-page="siparisler">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-siparisler>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Satış</div>
+        <div class="page-pretitle">Satış · göstermelik veri</div>
         <h1 class="page-title">Siparişler</h1>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-outline" data-siparis-csv>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v10M5 8l3 3 3-3M2 14h12"/></svg>
+          CSV indir
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Sipariş listesi: arama, duruma ve kanala göre filtre</li>
-          <li>Durum akışı: Yeni → Hazırlanıyor → Kargoda → Teslim edildi → İade</li>
-          <li>Sipariş detayı: kalemler, tutar, kargo, müşteri notu</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+  <!-- Özet kartları (veriden hesaplanır, durum değişince güncellenir) -->
+  <div class="row col-4" data-siparis-ozet aria-label="Sipariş özeti"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Tüm siparişler</h2>
+        <div class="card-subtitle" data-siparis-sayi aria-live="polite"></div>
       </div>
+    </div>
+
+    <!-- Filtreler -->
+    <div class="siparis-filtre" role="search" aria-label="Siparişleri filtrele">
+      <fieldset class="siparis-filtre__durum">
+        <legend class="sr-only">Duruma göre</legend>
+        <div class="segmented" data-siparis-durumlar></div>
+      </fieldset>
+      <div class="siparis-filtre__alanlar">
+        <div class="search-box">
+          <svg class="s-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <input type="search" data-siparis-ara placeholder="No, müşteri, il veya ürün ara…" aria-label="Sipariş ara: numara, müşteri, il veya ürün">
+        </div>
+        <select class="form-control" data-siparis-kanal aria-label="Satış kanalına göre">
+          <option value="">Tüm kanallar</option>
+          <option>Instagram</option>
+          <option>Pazaryeri</option>
+          <option>Web sitesi</option>
+        </select>
+        <select class="form-control" data-siparis-sira aria-label="Sıralama">
+          <option value="yeni">En yeni önce</option>
+          <option value="eski">En eski önce</option>
+          <option value="tutar">Tutar (yüksekten)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Sipariş tablosu (yatay kaydırılabilir)">
+        <table class="table siparis-tablo">
+          <caption class="sr-only">Siparişler; ayrıntı için sipariş numarasına tıklayın</caption>
+          <thead>
+            <tr>
+              <th scope="col">Sipariş</th>
+              <th scope="col">Müşteri</th>
+              <th scope="col">Ürünler</th>
+              <th scope="col">Kanal</th>
+              <th scope="col" class="sag">Tutar</th>
+              <th scope="col">Durum</th>
+              <th scope="col"><span class="sr-only">İşlem</span></th>
+            </tr>
+          </thead>
+          <tbody data-siparis-satirlar></tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-siparis-bos hidden>
+        <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+        <div class="empty-state-title">Bu filtrelere uyan sipariş yok</div>
+        <div class="empty-state-text">Aramayı kısaltmayı ya da başka bir durum seçmeyi deneyin.</div>
+        <div class="empty-state-actions"><button type="button" class="btn btn-outline btn-sm" data-siparis-temizle>Filtreleri temizle</button></div>
+      </div>
+    </div>
+    <div class="card-footer tablo-alt siparis-dipnot">
+      Durum değişiklikleri bu sayfada canlı uygulanır ama kaydedilmez (sunucu yok); sayfa yenilenince göstermelik veriye dönülür.
     </div>
   </div>
 
 </div>
 </main>
+
+<!-- Sipariş ayrıntısı: şablonun "drawer" bileşeni -->
+<div class="drawer-backdrop" data-siparis-perde></div>
+<aside class="drawer siparis-cekmece" data-siparis-cekmece role="dialog" aria-modal="true" aria-labelledby="siparis-cekmece-baslik" hidden>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="siparis-cekmece-baslik">Sipariş</h2>
+    <button type="button" class="drawer-close" data-siparis-kapat aria-label="Ayrıntıyı kapat"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  </div>
+  <div class="drawer-body" data-siparis-ayrinti></div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-outline" data-siparis-onceki>← Önceki</button>
+    <button type="button" class="btn btn-outline" data-siparis-sonraki>Sonraki →</button>
+    <button type="button" class="btn btn-primary" data-siparis-kapat>Kapat</button>
+  </div>
+</aside>
 
 </body>
 </html>

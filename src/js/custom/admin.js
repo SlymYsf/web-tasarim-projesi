@@ -39,6 +39,9 @@ new MutationObserver((kayitlar) => {
 if (document.querySelector('[data-panel-ozet]')) {
   import('./admin/panel.js').then((m) => m.initPanel());
 }
+if (document.querySelector('[data-siparisler]')) {
+  import('./admin/siparisler.js').then((m) => m.initSiparisler());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

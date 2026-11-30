@@ -149,3 +149,84 @@ p.auth-subtitle { margin-top: 4px; }
 .demo-hesap code { font-size: 13px; font-weight: 700; color: var(--text); }
 .giris-not { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-secondary); }
 @media (max-width: 480px) { .tb-cikis span { display: none; } }
+
+// ── Siparişler modülü ───────────────────────────────────────────────────────
+// Şablondan: .segmented, .search-box, .table, .status, .drawer, .order-timeline,
+// .order-info-row, .activity-list, .empty-state. Burada yalnızca yerleşim var.
+.siparis-filtre {
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--border-color-light);
+}
+.siparis-filtre__durum { border: 0; margin: 0; padding: 0; min-width: 0; max-width: 100%; }
+.siparis-filtre__durum .segmented { flex-wrap: wrap; }
+.siparis-filtre__durum .segmented label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
+.siparis-sayac { display: inline-block; min-width: 18px; margin-left: 2px; padding: 0 5px; border-radius: 9px; background: var(--border-color-light); color: var(--text); font-size: 11px; text-align: center; }
+.siparis-filtre__alanlar { display: flex; flex-wrap: wrap; gap: 8px; }
+.siparis-filtre__alanlar .search-box { width: 260px; max-width: 100%; }
+.siparis-filtre__alanlar select.form-control { width: auto; height: 32px; padding-block: 0; }
+@media (max-width: 640px) {
+  .siparis-filtre__alanlar, .siparis-filtre__alanlar .search-box { width: 100%; }
+  .siparis-filtre__alanlar select.form-control { flex: 1 1 140px; }
+}
+
+.siparis-tablo td { vertical-align: top; }
+.siparis-tablo tbody tr { cursor: pointer; }
+.siparis-tablo tbody tr:hover > td { background: var(--bg-surface-secondary); }
+.siparis-tablo tbody tr.is-acik > td { background: var(--primary-lt); }
+.sag { text-align: right !important; white-space: nowrap; }
+.siparis-no {
+  padding: 0; border: 0; background: none; font: inherit; font-family: var(--font-mono, monospace);
+  font-weight: 600; color: var(--primary); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.siparis-no:hover { text-decoration-thickness: 2px; }
+.siparis-dipnot { margin: 0; }
+
+// Çekmece (şablonun .drawer'ı; sipariş ayrıntısı için biraz daha geniş)
+html.cekmece-acik { overflow: hidden; }
+.siparis-cekmece { width: min(560px, 100vw); }
+.siparis-cekmece .drawer-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.siparis-cekmece .drawer-footer .btn-primary { margin-left: auto; }
+.siparis-cekmece .drawer-footer { justify-content: flex-start; }
+@media (prefers-reduced-motion: reduce) {
+  .siparis-cekmece, .drawer-backdrop { transition: none; }
+}
+.siparis-tarih { margin: 0 0 14px; }
+.siparis-akis { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0 0 18px; padding: 0; }
+.siparis-blok { padding: 14px 0; border-top: 1px solid var(--border-color-light); }
+.siparis-blok p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+.siparis-blok__baslik { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--text); }
+.siparis-blok__baslik:focus { outline: none; }
+.siparis-blok__baslik:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.siparis-blok--eylem { margin: 0 -16px; padding: 14px 16px; background: var(--primary-lt); border-top: 0; border-radius: 10px; margin-bottom: 4px; }
+.siparis-form { display: grid; gap: 8px; justify-items: start; }
+.siparis-form > .form-control, .siparis-form .form-row { width: 100%; }
+.siparis-form__satir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.siparis-form .form-group { margin: 0; }
+@media (max-width: 480px) { .siparis-form__satir { grid-template-columns: minmax(0, 1fr); } }
+.siparis-iade summary { cursor: pointer; font-weight: 600; font-size: 13px; color: var(--primary); margin-bottom: 10px; }
+.siparis-uyari {
+  margin: 0 0 16px; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); background: var(--red-lt);
+  font-size: 13px; color: var(--text);
+}
+.siparis-uyari > strong { display: block; margin-bottom: 4px; }
+.siparis-uyari a.value { color: var(--primary); text-decoration: underline; }
+.siparis-kalemler { margin: 0; }
+.siparis-kalemler th, .siparis-kalemler td { padding-inline: 0 !important; }
+.siparis-kalemler td + td, .siparis-kalemler th + th { padding-left: 10px !important; }
+.siparis-kalemler img { border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); }
+.siparis-kalemler tfoot th { text-align: left; font-weight: 500; color: var(--text-secondary); }
+.siparis-kalemler tfoot td, .siparis-kalemler tfoot th { border: 0; padding-block: 3px !important; }
+.siparis-kalemler tfoot .siparis-toplam > * { padding-top: 8px !important; border-top: 1px solid var(--border-color-light); font-weight: 700; color: var(--text); font-size: 14px; }
+.siparis-not { margin: 0; padding: 10px 12px; border-left: 3px solid var(--brand, var(--primary)); background: var(--bg-surface-secondary); border-radius: 0 8px 8px 0; font-size: 13px; color: var(--text); }
+.siparis-musteri { margin-bottom: 8px; }
+.siparis-musteri .cell-avatar, .siparis-notlar .cell-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.siparis-blok [data-musteri-ara] { margin-top: 8px; }
+.siparis-notlar { margin: 0 0 8px; padding: 0; }
+.siparis-tablo { min-width: 860px; }
+.siparis-no, .siparis-tablo td:nth-child(4) { white-space: nowrap; }
+.siparis-tablo td:nth-child(3) { min-width: 220px; }
+// Tablo içindeki .sr-only (position:absolute) kaydırma kutusundan taşıp sayfayı
+// yana genişletmesin: kutu konumlandırma kapsayıcısı olur.
+[data-siparisler] .table-responsive { position: relative; }
+.siparis-kalemler tfoot th, .siparis-kalemler tfoot td { background: none; text-transform: none; letter-spacing: normal; font-size: 13px; }

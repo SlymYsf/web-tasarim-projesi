@@ -60,8 +60,16 @@ kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağ
   yayındaki vitrin sayfasından okunur.
 - Formlar sunucuya istek göndermez; vitrinin veri dosyalarıyla **aynı yapıda**
   bir kayıt üretip gösterir ("bu alan vitrinde şurayı besler").
-- Siparişler, müşteriler, kargo, iade, mesajlar, ürün listesi, kampanya,
-  finans ve raporlar modülleri geliştirme aşamasındadır.
+- **Siparişler:** duruma göre sekmeler (sayılarıyla), Türkçe karaktere duyarsız
+  arama, kanal filtresi, sıralama, özet kartları ve Excel uyumlu **CSV
+  dışa aktarma**. Sipariş ayrıntısı yan panelde açılır: durum akışı
+  (Yeni → Hazırlanıyor → Kargoda → Teslim edildi → İade/değişim), ürünler ve
+  tutar dökümü, müşteri notu, kargo firması ve takip numarası, ekip notları.
+  "Hazırlamaya başla", "Kargoya ver", "Teslim edildi" ve "İade kaydı aç"
+  adımları sayfada canlı uygulanır (sayaçlar ve menü rozeti güncellenir);
+  sunucu olmadığı için kaydedilmez. Doğrudan bağlantı: `siparisler.html#EA-10496`.
+- Müşteriler, kargo, iade, mesajlar, ürün listesi, kampanya, finans ve
+  raporlar modülleri geliştirme aşamasındadır.
 
 ### Genel
 

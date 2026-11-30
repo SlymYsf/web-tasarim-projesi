@@ -47,6 +47,63 @@ export const DURUMLAR = {
 };
 export const durumRozeti = (d) => `<span class="status ${DURUMLAR[d]?.sinif || ''}">${esc(DURUMLAR[d]?.ad || d)}</span>`;
 
+/** Normal akış (iade bu akışın dışında, teslimden sonra açılır). */
+export const DURUM_AKISI = ['yeni', 'hazirlaniyor', 'kargoda', 'teslim'];
+
+/** Ödeme yöntemi satış kanalından gelir (veride ayrıca saklanmaz). */
+export const ODEME = {
+  'Web sitesi': 'Kredi kartı',
+  Instagram: 'Havale / EFT',
+  Pazaryeri: 'Pazaryeri üzerinden'
+};
+
+/** Kurgusal kargo firmaları (gerçek firma adı kullanılmaz). */
+export const KARGO_FIRMALARI = ['Anka Kargo', 'Marmara Kargo'];
+
+export const IADE_SEBEPLERI = [
+  'Kargoda hasar (kırık ürün)',
+  'Yanlış ürün gönderildi',
+  'Beden / ölçü uymadı',
+  'Ürün beklentiyi karşılamadı',
+  'Fikir değişikliği (14 gün içinde)'
+];
+
+// Teslim süreleri — vitrindeki "Kargo & Lojistik" sayfasıyla aynı kural.
+const MARMARA = ['İstanbul', 'Bursa', 'Sakarya', 'Yalova', 'Tekirdağ', 'Edirne', 'Kırklareli', 'Çanakkale', 'Balıkesir', 'Bilecik'];
+export const teslimSuresi = (il) =>
+  il === 'Kocaeli' ? 'ertesi iş günü' : MARMARA.includes(il) ? '1–2 iş günü' : '2–3 iş günü';
+
+export const tarihUzun = (iso) =>
+  new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+
+/** Aramada büyük/küçük harf ve Türkçe karakter farkını yok sayar. */
+export const sadelestir = (s) => String(s || '').toLocaleLowerCase('tr')
+  .replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c]);
+
 export const TALEP_TURU = { sikayet: 'Şikayet', oneri: 'Öneri', soru: 'Soru' };
 
 export const kisaltma = (ad) => ad.split(' ').map((p) => p[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
+
+// ── Görünüm yardımcıları (şablonun .stat kartı) ─────────────────────────────
+export const ikon = {
+  siparis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h8.2a2 2 0 002-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>',
+  ciro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4v16M7 9l10-4M7 14l10-4M5 20h14"/></svg>',
+  kargo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+  acik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  sepet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.5 11a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+  stok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'
+};
+
+export function statKart({ etiket, deger, alt, ikonAd, renk, uyari }) {
+  return `
+    <div class="card">
+      <div class="stat">
+        <div class="stat-icon ${renk}">${ikon[ikonAd]}</div>
+        <div class="stat-content">
+          <div class="stat-label">${esc(etiket)}</div>
+          <div class="stat-value-row"><span class="stat-value">${deger}</span>${uyari ? `<span class="status status-red">${esc(uyari)}</span>` : ''}</div>
+          <div class="stat-subtext">${alt}</div>
+        </div>
+      </div>
+    </div>`;
+}
