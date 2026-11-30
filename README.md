@@ -5,7 +5,9 @@ gördüğü **mağaza vitrini** ve satıcının işini yönettiği **satıcı pa
 İkisi aynı veriyi paylaşan tek bir sistemin parçalarıdır.
 
 **Canlı site:** https://slymysf.github.io/web-tasarim-projesi/
-**Satıcı paneli:** https://slymysf.github.io/web-tasarim-projesi/admin/index.html
+**Satıcı paneli:** vitrinin üst menüsündeki **Giriş yap** düğmesi ya da
+https://slymysf.github.io/web-tasarim-projesi/admin/giris.html —
+kullanıcı adı **`Admin`**, şifre **`1234`** (göstermelik giriş, aşağıya bakın).
 
 | | |
 |---|---|
@@ -41,6 +43,12 @@ gördüğü **mağaza vitrini** ve satıcının işini yönettiği **satıcı pa
 
 ### Satıcı paneli (`admin/`)
 
+- **Giriş:** şablonun giriş sayfası tasarımıyla Türkçe giriş ekranı; şifreyi
+  göster/gizle, "Beni hatırla", hatalı girişte uyarı. Oturum açılmadan panelin
+  hiçbir sayfası görüntülenmez; girişten sonra gidilmek istenen sayfaya dönülür.
+  Üst barda "Çıkış yap" düğmesi bulunur. **Bu giriş göstermeliktir:** proje
+  sunucu kodu içermediği için kullanıcı adı ve şifre frontend'de tutulur ve
+  panel gerçekten korunmaz; amaç giriş → kullanım → çıkış akışını göstermektir.
 - **Gösterge paneli:** günün siparişleri ve cirosu, kargoya hazırlanacaklar,
   düşük stok uyarısı, aylık ciro ve satış kanalı grafikleri, son siparişler,
   vitrinden gelen talepler. Tüm sayılar veriden hesaplanır.
@@ -131,6 +139,8 @@ otomatik olarak yayınlanır (`.github/workflows/deploy-pages.yml`).
 - Sitedeki işletme, kişiler, adres, siparişler ve istatistikler **kurgusaldır**;
   ders projesi için hazırlanmış göstermelik verilerdir.
 - Proje sunucu tarafı kod içermez; formlar yalnızca tarayıcıda çalışır.
+- Panel girişi (`Admin` / `1234`) yalnızca akışı göstermek içindir; gerçek bir
+  sistemde şifre sunucuda doğrulanır ve oturum güvenli bir çerezle tutulur.
 
 ## Lisans
 

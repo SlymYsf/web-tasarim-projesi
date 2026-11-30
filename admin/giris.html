@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giriş | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneline giriş (göstermelik).">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm-giris" data-page="giris">
+
+<!-- Şablonun giriş sayfası düzeni (auth-page / auth-card), Türkçeleştirildi.
+     GÖSTERMELİK: sunucu olmadığı için gerçek bir kimlik doğrulama yoktur. -->
+<main class="auth-page" id="icerik">
+  <div class="auth-card">
+    <a class="auth-brand" href="../vitrin/index.html" aria-label="{{marka}} — vitrine dön" style="text-decoration:none">
+      <div class="brand-icon" aria-hidden="true">{{markaKisa}}</div>
+      <div class="brand-name">{{marka}} <small style="font-weight:400;color:var(--text-muted);font-size:13px;margin-left:2px">Panel</small></div>
+    </a>
+
+    <h1 class="auth-title">Satıcı paneline giriş</h1>
+    <p class="auth-subtitle">Siparişlerinizi, ürünlerinizi ve vitrin içeriğini yönetmek için giriş yapın.</p>
+
+    <div class="giris-mesaj" data-giris-mesaj role="status" hidden></div>
+    <div class="panel-hata-ozeti" data-giris-hata role="alert" tabindex="-1" hidden></div>
+
+    <form data-giris-formu data-demo-submit="false" novalidate aria-label="Giriş formu">
+      <div class="form-group">
+        <label class="form-label" for="g-kullanici">Kullanıcı adı</label>
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 14a5.5 5.5 0 0111 0"/></svg>
+          <input type="text" id="g-kullanici" name="kullanici" class="form-control" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-required="true" placeholder="Kullanıcı adınız">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="g-sifre">Şifre</label>
+        <div class="input-group sifre-alani">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>
+          <input type="password" id="g-sifre" name="sifre" class="form-control" autocomplete="current-password" required aria-required="true" placeholder="••••••••">
+          <button type="button" class="sifre-goster" data-sifre-goster aria-controls="g-sifre" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+        </div>
+      </div>
+
+      <div class="auth-actions">
+        <label class="form-check">
+          <input type="checkbox" name="hatirla"> Beni hatırla
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;height:40px">Giriş yap</button>
+    </form>
+
+    <!-- Demo hesap: sunumda tek tıkla giriş -->
+    <section class="demo-hesap" aria-labelledby="demo-baslik">
+      <h2 id="demo-baslik">Demo hesap</h2>
+      <dl>
+        <div><dt>Kullanıcı adı</dt><dd><code data-demo-kullanici></code></dd></div>
+        <div><dt>Şifre</dt><dd><code data-demo-sifre></code></dd></div>
+      </dl>
+      <button type="button" class="btn btn-outline btn-sm" data-demo-doldur>Bilgileri doldur</button>
+    </section>
+
+    <p class="giris-not">
+      <strong>Not:</strong> Bu giriş <strong>göstermeliktir</strong>. Proje sunucu tarafı kod içermediği için
+      gerçek bir kimlik doğrulama yapılmaz ve panel gerçekten korunmaz; amaç panelin giriş → kullanım → çıkış
+      akışını göstermektir.
+    </p>
+
+    <div class="auth-footer">
+      <a href="../vitrin/index.html">← Vitrine dön</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

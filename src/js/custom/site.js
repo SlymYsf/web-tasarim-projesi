@@ -15,6 +15,7 @@
 import '../../main-v4.js';
 import '../../scss/custom/site.scss';
 import { sayfaUrl } from './data.js';
+import { PANEL } from './admin-config.js';
 
 const DESKTOP = window.matchMedia('(min-width: 1180px)');
 
@@ -135,6 +136,22 @@ function initTheme(button) {
 }
 
 initSiteHeader();
+
+// ── Header'daki "Giriş yap" → oturum açıksa "Panele git" ────────────────────
+//  Satıcı paneli girişi göstermeliktir (bkz. admin/oturum.js); oturum işareti
+//  tarayıcıda tutulur. Burada yalnızca okunur.
+(function girisDugmesi() {
+  const a = document.querySelector('[data-site-giris]');
+  if (!a) {return;}
+  let acik = false;
+  try {
+    acik = !!(window.sessionStorage.getItem(PANEL.oturumAnahtari) || window.localStorage.getItem(PANEL.oturumAnahtari));
+  } catch { /* depolama kapalı — "Giriş yap" kalır */ }
+  if (acik) {
+    a.href = a.dataset.panelHref;
+    a.querySelector('[data-site-giris-metin]').textContent = 'Panele git';
+  }
+})();
 
 // ── Sayfa bileşenleri ───────────────────────────────────────────────────────
 //  Şablonun kuralıyla aynı: bir bileşenin kodu, yalnızca sayfada onun yerleşim

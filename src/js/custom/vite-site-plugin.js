@@ -17,6 +17,7 @@ import { resolve, join, relative, sep } from 'node:path';
 import { renderHeader, renderFooter, renderPageHero } from './site-render.js';
 import { SITE, FONTS } from './site-config.js';
 import { adminKenarMenu, adminUstBar, adminAltBilgi } from './admin-render.js';
+import { PANEL } from './admin-config.js';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 
@@ -50,6 +51,7 @@ const htmlEsc = (s) =>
 // Sayfalarda {{ad}} biçiminde kullanılabilecek değerler (tek kaynak: site-config.js)
 const YER_TUTUCULAR = {
   marka: htmlEsc(SITE.brand),
+  markaKisa: htmlEsc(SITE.brandShort),
   adres: htmlEsc(SITE.contact.address),
   telefon: htmlEsc(SITE.contact.phone),
   telefonHref: htmlEsc(SITE.contact.phoneHref),
@@ -178,7 +180,8 @@ export function adminShellPlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(source, ctx) {
-        if (!/data-shell\s*=\s*"crm"/.test(source)) {return source;}
+        const girisSayfasi = /data-shell\s*=\s*"crm-giris"/.test(source);
+        if (!girisSayfasi && !/data-shell\s*=\s*"crm"/.test(source)) {return source;}
         const html = source.replace(/\{\{(\w+)\}\}/g, (tam, ad) => {
           if (!(ad in YER_TUTUCULAR)) {
             throw new Error(`Bilinmeyen yer tutucu ${tam} → ${ctx?.path || ''}`);
@@ -187,11 +190,22 @@ export function adminShellPlugin() {
         });
         const bodyTag = /<body\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/i.exec(html);
         if (!bodyTag) {return source;}
+
+        // Giriş sayfası: kenar menü yok; yalnızca yer tutucular ve panel renkleri.
+        if (girisSayfasi) {
+          return html.replace(bodyTag[0], bodyTag[0].replace(/data-shell\s*=\s*"crm-giris"/, 'data-panel="crm"'));
+        }
+
+        // GÖSTERMELİK KAPI: oturum yoksa sayfa çizilmeden giriş sayfasına git
+        // (dönüş adresiyle). Güvenlik sağlamaz — bkz. admin/oturum.js.
+        const kapi = `<script>(function(){try{var k=${JSON.stringify(PANEL.oturumAnahtari)};if(!(sessionStorage.getItem(k)||localStorage.getItem(k))){document.documentElement.style.visibility='hidden';var s=location.pathname.split('/').pop()||'index.html';location.replace('giris.html?donus='+encodeURIComponent(s+location.search+location.hash));}}catch(e){}})();</script>`;
+        const htmlKapili = html.replace(/<head>/i, `<head>\n${kapi}`);
+        const bodyTag2 = /<body\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/i.exec(htmlKapili);
         const aktif = attr(bodyTag[1], 'page');
         const sonHalka = attr(bodyTag[1], 'crumb');
 
-        const body = bodyTag[0].replace(/data-shell\s*=\s*"crm"/, 'data-shell="admin" data-panel="crm"');
-        let out = html.replace(bodyTag[0], body);
+        const body = bodyTag2[0].replace(/data-shell\s*=\s*"crm"/, 'data-shell="admin" data-panel="crm"');
+        let out = htmlKapili.replace(bodyTag2[0], body);
         out = out.replace(
           /<main\b([^>]*)class="main"([^>]*)>/i,
           `<a class="skip-link" href="#icerik">İçeriğe geç</a>\n${adminKenarMenu(aktif)}\n${adminUstBar(aktif, sonHalka)}\n<main id="icerik" tabindex="-1"$1class="main"$2>`

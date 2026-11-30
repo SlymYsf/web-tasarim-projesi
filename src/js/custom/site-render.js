@@ -104,6 +104,9 @@ ${items}
       </ul>
     </nav>
     <div class="site-header__actions">
+      <a class="site-giris" href="${rel}../admin/giris.html" data-site-giris data-panel-href="${rel}../admin/index.html">
+        ${ICONS.user}<span data-site-giris-metin>Giriş yap</span>
+      </a>
       <button type="button" class="site-icon-btn" data-site-theme aria-label="Koyu / açık tema">
         <span class="icon-sun">${ICONS.sun}</span><span class="icon-moon">${ICONS.moon}</span>
       </button>
@@ -190,7 +193,7 @@ export function renderFooter({ rel = '' } = {}) {
 
   <div class="site-footer__bottom">
     <div class="site-container site-footer__bottom-inner">
-      <p>© ${year} ${esc(SITE.brand)}. Tüm hakları saklıdır. · <a href="${rel}../admin/index.html">Satıcı paneli</a></p>
+      <p>© ${year} ${esc(SITE.brand)}. Tüm hakları saklıdır.</p>
       <p class="site-footer__designer">${ICONS.user}<span>Web tasarım: <strong>${esc(designer.name)}</strong> (${esc(designer.studentNo)}) · ${esc(designer.school)} · ${esc(designer.course)}</span></p>
     </div>
   </div>

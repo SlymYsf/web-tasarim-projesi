@@ -111,3 +111,41 @@ h2.card-title { margin: 0; font-size: inherit; line-height: inherit; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+// ── Göstermelik giriş sayfası (şablonun auth-* düzeni üzerine) ──────────────
+h1.auth-title { margin: 0; }
+p.auth-subtitle { margin-top: 4px; }
+.auth-brand .brand-icon { background: var(--brand, var(--primary)); color: #fff; font-size: 13px; }
+.sifre-alani .form-control { padding-inline-end: 72px; }
+.sifre-goster {
+  position: absolute;
+  inset-inline-end: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg-surface-secondary);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sifre-goster:hover { background: var(--primary-lt); color: var(--primary); }
+.giris-mesaj { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--primary-lt); color: var(--text); font-size: 13px; }
+.demo-hesap {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-surface-secondary);
+}
+.demo-hesap h2 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--text); }
+.demo-hesap dl { margin: 0 0 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.demo-hesap dt { font-size: 11.5px; color: var(--text-muted); }
+.demo-hesap dd { margin: 2px 0 0; }
+.demo-hesap code { font-size: 13px; font-weight: 700; color: var(--text); }
+.giris-not { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-secondary); }
+@media (max-width: 480px) { .tb-cikis span { display: none; } }

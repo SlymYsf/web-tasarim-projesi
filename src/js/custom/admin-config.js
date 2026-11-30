@@ -13,7 +13,17 @@
 export const PANEL = {
   ad: 'Satıcı Paneli',
   kullanici: { ad: 'Elif', rol: 'Mağaza sahibi', bas: 'E' },
-  vitrinHref: '../vitrin/index.html'
+  vitrinHref: '../vitrin/index.html',
+
+  // GÖSTERMELİK GİRİŞ: Sunucu olmadığı için (ister gereği) gerçek bir kimlik
+  // doğrulama yoktur. Bu bilgiler giriş sayfasında AÇIKÇA gösterilir; amaç
+  // panelin bir "kapısı" olduğu akışı sunmaktır, güvenlik sağlamak değil.
+  // Bilgiler bilerek frontend'de (bu dosyada) tutulur. Kullanıcı adı büyük/
+  // küçük harfe duyarsızdır ("admin" de kabul edilir).
+  demoHesap: { kullanici: 'Admin', sifre: '1234' },
+  // Oturum bilgisinin tarayıcıda tutulduğu anahtar (sessionStorage /
+  // "Beni hatırla" işaretliyse localStorage).
+  oturumAnahtari: 'ea-panel-oturum'
 };
 
 export const ADMIN_NAV = [

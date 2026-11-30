@@ -200,6 +200,38 @@
   gap: 4px;
 }
 
+// "Giriş yap" / "Panele git" — satıcı paneline giriş (göstermelik)
+.site-giris {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  margin-inline-end: 4px;
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.site-giris:hover { background: var(--primary); color: #fff; text-decoration: none; }
+[data-theme='dark'] .site-giris:hover { color: #1b120d; }
+// Çok dar ekranda yalnızca ikon; metin ekran okuyucu için kalır
+@media (max-width: 420px) {
+  .site-giris { padding: 0 10px; margin-inline-end: 0; }
+  .site-giris span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 .site-icon-btn {
   width: 40px;
   height: 40px;
@@ -231,6 +263,7 @@
   padding: 0;
 }
 .site-menu__link {
+  white-space: nowrap; // "Misyon-Vizyon" gibi öğeler iki satıra bölünmesin
   color: var(--text-secondary);
   font-weight: 500;
   font-size: 14.5px;

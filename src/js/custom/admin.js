@@ -43,3 +43,17 @@ const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));
 }
+
+// ── Göstermelik giriş / çıkış ──────────────────────────────────────────────
+const girisFormu = document.querySelector('[data-giris-formu]');
+if (girisFormu) {
+  import('./admin/giris.js').then((m) => m.initGiris(girisFormu));
+}
+const cikis = document.querySelector('[data-cikis]');
+if (cikis) {
+  cikis.addEventListener('click', async () => {
+    const { cikisYap } = await import('./admin/oturum.js');
+    cikisYap();
+    window.location.href = 'giris.html?cikis=1';
+  });
+}
