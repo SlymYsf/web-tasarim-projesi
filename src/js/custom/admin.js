@@ -25,13 +25,13 @@ const CEVIRI = {
 };
 const cevir = (el) => {
   const t = el.getAttribute('aria-label');
-  if (t && CEVIRI[t]) el.setAttribute('aria-label', CEVIRI[t]);
+  if (t && CEVIRI[t]) {el.setAttribute('aria-label', CEVIRI[t]);}
 };
 document.querySelectorAll('[aria-label]').forEach(cevir);
 new MutationObserver((kayitlar) => {
   for (const k of kayitlar) {
-    if (k.type === 'attributes') cevir(k.target);
-    else k.addedNodes.forEach((n) => n.nodeType === 1 && [n, ...n.querySelectorAll('[aria-label]')].forEach(cevir));
+    if (k.type === 'attributes') {cevir(k.target);}
+    else {k.addedNodes.forEach((n) => n.nodeType === 1 && [n, ...n.querySelectorAll('[aria-label]')].forEach(cevir));}
   }
 }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-label'] });
 

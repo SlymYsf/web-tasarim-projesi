@@ -38,7 +38,7 @@ export const slug = (s) =>
 function hataYaz(alan, mesaj) {
   const grup = alan.closest('.form-group') || alan.parentElement;
   const id = `${alan.id || alan.name}-hata`;
-  let kutu = grup.querySelector(`#${CSS.escape(id)}`);
+  let kutu = grup.querySelector(`#${window.CSS.escape(id)}`);
   if (!kutu) {
     kutu = document.createElement('div');
     kutu.className = 'form-error';
@@ -62,24 +62,24 @@ function hataYaz(alan, mesaj) {
 const gorunur = (el) => !el.closest('[hidden]') && !el.disabled;
 
 function alanDogrula(alan, dosyaDeposu) {
-  if (!gorunur(alan)) return '';
+  if (!gorunur(alan)) {return '';}
   const etiket = alan.dataset.etiket || alan.closest('.form-group')?.querySelector('.form-label')?.textContent.replace('*', '').trim() || 'Bu alan';
   const v = (alan.value || '').trim();
 
   if (alan.type === 'file') {
     const n = dosyaDeposu.get(alan)?.files.length || 0;
-    if (alan.required && n === 0) return `${etiket}: en az bir dosya seçin.`;
+    if (alan.required && n === 0) {return `${etiket}: en az bir dosya seçin.`;}
     return '';
   }
-  if (alan.type === 'checkbox') return alan.required && !alan.checked ? `${etiket}: onaylamanız gerekiyor.` : '';
-  if (alan.required && !v) return `${etiket} zorunludur.`;
-  if (!v) return '';
-  if (alan.minLength > 0 && v.length < alan.minLength) return `${etiket} en az ${alan.minLength} karakter olmalı (şu an ${v.length}).`;
+  if (alan.type === 'checkbox') {return alan.required && !alan.checked ? `${etiket}: onaylamanız gerekiyor.` : '';}
+  if (alan.required && !v) {return `${etiket} zorunludur.`;}
+  if (!v) {return '';}
+  if (alan.minLength > 0 && v.length < alan.minLength) {return `${etiket} en az ${alan.minLength} karakter olmalı (şu an ${v.length}).`;}
   if (alan.type === 'number') {
     const n = Number(v);
-    if (Number.isNaN(n)) return `${etiket} bir sayı olmalı.`;
-    if (alan.min !== '' && n < Number(alan.min)) return `${etiket} en az ${alan.min} olmalı.`;
-    if (alan.max !== '' && n > Number(alan.max)) return `${etiket} en fazla ${alan.max} olabilir.`;
+    if (Number.isNaN(n)) {return `${etiket} bir sayı olmalı.`;}
+    if (alan.min !== '' && n < Number(alan.min)) {return `${etiket} en az ${alan.min} olmalı.`;}
+    if (alan.max !== '' && n > Number(alan.max)) {return `${etiket} en fazla ${alan.max} olabilir.`;}
   }
   if (alan.dataset.kucuktur) {
     const diger = alan.form.querySelector(`[name="${alan.dataset.kucuktur}"]`);
@@ -96,7 +96,7 @@ function dosyaAlaniKur(input, depo) {
   const maxMb = Number(input.dataset.maxMb || 10);
   const liste = input.form.querySelector(`[data-dosya-liste="${input.id}"]`);
   const dz = input.closest('.dropzone');
-  const dt = new DataTransfer();
+  const dt = new window.DataTransfer();
   depo.set(input, dt);
 
   const listeyiCiz = () => {
@@ -104,8 +104,8 @@ function dosyaAlaniKur(input, depo) {
     liste.innerHTML = [...dt.files].map((f, i) => `
       <li class="dosya">
         ${input.dataset.turler === 'resim'
-          ? `<img class="dosya__onizleme" src="${URL.createObjectURL(f)}" alt="" width="40" height="40">`
-          : `<span class="dosya__tur dosya__tur--${input.dataset.turler}">${tur.ad}</span>`}
+    ? `<img class="dosya__onizleme" src="${URL.createObjectURL(f)}" alt="" width="40" height="40">`
+    : `<span class="dosya__tur dosya__tur--${input.dataset.turler}">${tur.ad}</span>`}
         <span class="dosya__ad">${esc(f.name)}</span>
         <span class="dosya__boyut">${boyut(f.size)}</span>
         <button type="button" class="btn btn-ghost btn-sm" data-sil="${i}" aria-label="${esc(f.name)} dosyasını kaldır">Kaldır</button>
@@ -117,23 +117,23 @@ function dosyaAlaniKur(input, depo) {
     for (const f of dosyalar) {
       if (!tur.uzantilar.includes(uzanti(f.name))) { red.push(`"${f.name}" ${tur.ad} değil (izin verilen: ${tur.uzantilar.map((u) => `.${u}`).join(', ')}).`); continue; }
       if (f.size > maxMb * 1024 * 1024) { red.push(`"${f.name}" çok büyük (en fazla ${maxMb} MB).`); continue; }
-      if ([...dt.files].some((x) => x.name === f.name && x.size === f.size)) continue;
-      if (!input.multiple) dt.items.clear();
+      if ([...dt.files].some((x) => x.name === f.name && x.size === f.size)) {continue;}
+      if (!input.multiple) {dt.items.clear();}
       dt.items.add(f);
     }
     listeyiCiz();
     hataYaz(input, red.join(' '));
-    if (red.length) showToast(`${red.length} dosya eklenemedi`, { variant: 'error' });
+    if (red.length) {showToast(`${red.length} dosya eklenemedi`, { variant: 'error' });}
   };
 
   input.addEventListener('change', () => {
     // Tarayıcı seçimi input.files'ı değiştirir; depoya aktar
     const yeni = [...input.files].filter((f) => ![...dt.files].includes(f));
-    if (yeni.length) ekle(yeni);
+    if (yeni.length) {ekle(yeni);}
   });
   liste.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sil]');
-    if (!b) return;
+    if (!b) {return;}
     dt.items.remove(Number(b.dataset.sil));
     listeyiCiz();
     input.focus();
@@ -208,7 +208,7 @@ const KAYIT = {
     form.querySelectorAll(`[data-sayfa-bolum="${sayfa}"] [name]`).forEach((el) => {
       if (el.type === 'file') {
         const f = depo.get(el)?.files[0];
-        if (f) bolumler[el.name] = `icerik/${f.name}`;
+        if (f) {bolumler[el.name] = `icerik/${f.name}`;}
       } else {
         bolumler[el.name] = el.tagName === 'TEXTAREA' ? paragraflar(el.value) : el.value.trim();
       }
@@ -221,7 +221,7 @@ const KAYIT = {
 function urunFormuHazirla(form) {
   // Kategori listesi vitrin menüsünden (tek kaynak)
   const kat = form.elements.kategori;
-  (MENU.find((m) => m.key === 'urunlerimiz')?.children || []).forEach((c) => kat.add(new Option(c.text, c.key)));
+  (MENU.find((m) => m.key === 'urunlerimiz')?.children || []).forEach((c) => kat.add(new window.Option(c.text, c.key)));
 
   // Özellik satırları (ekle / kaldır)
   const kutu = form.querySelector('[data-ozellikler]');
@@ -239,7 +239,7 @@ function urunFormuHazirla(form) {
   };
   form.querySelector('[data-ozellik-ekle]').addEventListener('click', () => satirEkle().querySelector('input').focus());
   kutu.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-ozellik-sil]')) return;
+    if (!e.target.closest('[data-ozellik-sil]')) {return;}
     e.target.closest('li').remove();
     form.querySelector('[data-ozellik-ekle]').focus();
   });
@@ -256,9 +256,9 @@ function urunFormuHazirla(form) {
   if (u) {
     form.dataset.duzenlenen = u.id;
     const h1 = document.querySelector('.page-title');
-    if (h1) h1.textContent = `Ürünü düzenle: ${u.ad}`;
+    if (h1) {h1.textContent = `Ürünü düzenle: ${u.ad}`;}
     document.querySelector('.breadcrumb .current')?.replaceChildren(document.createTextNode('Ürünü düzenle'));
-    const set = (n, val) => { if (form.elements[n] != null && val != null) form.elements[n].value = val; };
+    const set = (n, val) => { if (form.elements[n] !== undefined && form.elements[n] !== null && val !== undefined && val !== null) {form.elements[n].value = val;} };
     set('ad', u.ad); set('kategori', u.kategori); set('fiyat', u.fiyat); set('eskiFiyat', u.eskiFiyat ?? '');
     set('stok', u.stok); set('kisa', u.kisa); set('aciklama', u.aciklama.join('\n\n'));
     set('gorselAlt', u.gorseller[0]?.alt);
@@ -286,7 +286,7 @@ async function sayfaFormuHazirla(form) {
   const onizle = form.querySelector('[data-onizle]');
   const bolumGoster = () => {
     form.querySelectorAll('[data-sayfa-bolum]').forEach((b) => { b.hidden = b.dataset.sayfaBolum !== sec.value; });
-    if (onizle) onizle.href = `../vitrin/${sec.value}.html`;
+    if (onizle) {onizle.href = `../vitrin/${sec.value}.html`;}
   };
   sec.addEventListener('change', bolumGoster);
   bolumGoster();
@@ -298,7 +298,7 @@ async function sayfaFormuHazirla(form) {
       for (const [ad, secici, tur] of eslesme) {
         const el = form.querySelector(`[data-sayfa-bolum="${sayfa}"] [name="${ad}"]`);
         const kaynak = tur === 'paragraf' ? [...d.querySelectorAll(secici)] : d.querySelector(secici);
-        if (!el || !kaynak) continue;
+        if (!el || !kaynak) {continue;}
         el.value = tur === 'paragraf' ? kaynak.map((p) => p.textContent.trim()).join('\n\n') : kaynak.textContent.trim();
       }
     } catch { /* çevrimdışı vb. — alanlar boş kalır */ }
@@ -317,7 +317,7 @@ async function sayfaFormuHazirla(form) {
 
 // ── Ana bağlayıcı ───────────────────────────────────────────────────────────
 export function initPanelFormu(form) {
-  if (!form || form.dataset.bound) return;
+  if (!form || form.dataset.bound) {return;}
   form.dataset.bound = '1';
   const ad = form.dataset.panelForm;
   const ozet = document.querySelector(`[data-hata-ozeti="${ad}"]`);
@@ -347,15 +347,15 @@ export function initPanelFormu(form) {
         </li>`).join('')}</ul>`;
     }
   }
-  if (ad === 'urun') urunFormuHazirla(form);
-  if (ad === 'sayfa') sayfaFormuHazirla(form);
+  if (ad === 'urun') {urunFormuHazirla(form);}
+  if (ad === 'sayfa') {sayfaFormuHazirla(form);}
 
   const alanlar = () => [...form.querySelectorAll('input:not([type="hidden"]):not([type="button"]), select, textarea')]
     .filter((el) => el.name && !el.closest('[data-ozellik-satir]'));
 
   let denendi = false;
-  form.addEventListener('input', (e) => { if (denendi && e.target.name) hataYaz(e.target, alanDogrula(e.target, depo)); });
-  form.addEventListener('change', (e) => { if (denendi && e.target.name && e.target.type !== 'file') hataYaz(e.target, alanDogrula(e.target, depo)); });
+  form.addEventListener('input', (e) => { if (denendi && e.target.name) {hataYaz(e.target, alanDogrula(e.target, depo));} });
+  form.addEventListener('change', (e) => { if (denendi && e.target.name && e.target.type !== 'file') {hataYaz(e.target, alanDogrula(e.target, depo));} });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -379,13 +379,13 @@ export function initPanelFormu(form) {
     sonuc.querySelector('[data-sonuc-dosya]').textContent = dosya;
     sonuc.querySelector('[data-sonuc-json]').textContent = JSON.stringify(kayit, null, 2);
     sonuc.querySelector('[data-sonuc-baslik]').focus();
-    sonuc.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    sonuc.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     showToast('Kaydedildi (göstermelik — sunucuya gönderilmedi)', { variant: 'success' });
   });
 
   ozet?.addEventListener('click', (e) => {
     const a = e.target.closest('[data-odak]');
-    if (!a) return;
+    if (!a) {return;}
     e.preventDefault();
     document.getElementById(a.dataset.odak)?.focus();
   });

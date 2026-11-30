@@ -20,7 +20,7 @@ const DESKTOP = window.matchMedia('(min-width: 1180px)');
 
 function initSiteHeader() {
   const header = document.querySelector('[data-site-header]');
-  if (!header || header.dataset.bound) return;
+  if (!header || header.dataset.bound) {return;}
   header.dataset.bound = '1';
 
   const navToggle = header.querySelector('[data-site-nav-toggle]');
@@ -44,7 +44,7 @@ function initSiteHeader() {
     });
     // Masaüstünde fare çıkınca tıklamayla açılmış menüyü de kapat.
     item.addEventListener('mouseleave', () => {
-      if (DESKTOP.matches) setSub(item, false);
+      if (DESKTOP.matches) {setSub(item, false);}
     });
   });
 
@@ -54,14 +54,14 @@ function initSiteHeader() {
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
     document.body.classList.toggle('site-nav-locked', open);
-    if (!open) closeAllSubs();
+    if (!open) {closeAllSubs();}
   };
   navToggle.addEventListener('click', () => setNav(!header.classList.contains('is-nav-open')));
   DESKTOP.addEventListener('change', () => setNav(false));
 
   // ── Esc ve dışarı tıklama ─────────────────────────────────────────────────
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape') {return;}
     const openItem = items.find((it) => it.classList.contains('is-open'));
     if (openItem) {
       setSub(openItem, false);
@@ -74,7 +74,7 @@ function initSiteHeader() {
   document.addEventListener('click', (e) => {
     if (!header.contains(e.target)) {
       closeAllSubs();
-      if (header.classList.contains('is-nav-open')) setNav(false);
+      if (header.classList.contains('is-nav-open')) {setNav(false);}
     }
   });
 
@@ -122,15 +122,15 @@ function initTheme(button) {
   button?.addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try {
-      if (next === systemTheme()) localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, next);
+      if (next === systemTheme()) {localStorage.removeItem(THEME_KEY);}
+      else {localStorage.setItem(THEME_KEY, next);}
     } catch { /* gizli sekme vb. — tema yine de bu sayfada değişir */ }
     applyTheme(next, button);
   });
 
   // Sistem modu değişince (Windows/macOS ayarı), kullanıcı elle seçmediyse uy.
   SYSTEM_DARK.addEventListener('change', () => {
-    if (storedTheme() === null) applyTheme(systemTheme(), button);
+    if (storedTheme() === null) {applyTheme(systemTheme(), button);}
   });
 }
 
@@ -141,7 +141,7 @@ initSiteHeader();
 //  noktası varsa yüklenir (sayfa başına gereksiz JS indirilmez).
 
 const slider = document.querySelector('[data-slider]');
-if (slider) import('./components/slider.js').then((m) => m.initSlider(slider));
+if (slider) {import('./components/slider.js').then((m) => m.initSlider(slider));}
 
 const duyuruListeleri = document.querySelectorAll('[data-duyurular]');
 if (duyuruListeleri.length) {
@@ -173,6 +173,6 @@ const urunDetay = document.querySelector('[data-urun-detay]');
 if (urunListeleri.length || urunDetay) {
   import('./components/urunler.js').then((m) => {
     urunListeleri.forEach((el) => m.initUrunListesi(el));
-    if (urunDetay) m.initUrunDetay(urunDetay);
+    if (urunDetay) {m.initUrunDetay(urunDetay);}
   });
 }

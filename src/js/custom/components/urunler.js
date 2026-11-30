@@ -20,8 +20,8 @@ const yildiz = (puan) =>
   `<span class="puan" aria-label="5 üzerinden ${String(puan).replace('.', ',')} puan">${'★'.repeat(Math.round(puan))}<span class="puan__bos">${'★'.repeat(5 - Math.round(puan))}</span></span>`;
 
 function stokDurumu(u) {
-  if (u.stok <= 0) return '<span class="stok stok--yok">Tükendi · siparişle üretilir</span>';
-  if (u.stok <= 5) return `<span class="stok stok--az">Son ${u.stok} adet</span>`;
+  if (u.stok <= 0) {return '<span class="stok stok--yok">Tükendi · siparişle üretilir</span>';}
+  if (u.stok <= 5) {return `<span class="stok stok--az">Son ${u.stok} adet</span>`;}
   return '<span class="stok stok--var">Stokta</span>';
 }
 
@@ -47,7 +47,7 @@ export function kartHtml(u) {
 }
 
 export function initUrunListesi(root) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
   const liste = 'oneCikan' in root.dataset
     ? oneCikanlar()
@@ -63,7 +63,7 @@ export function initUrunListesi(root) {
 
 function bulunamadi(root) {
   const lead = document.querySelector('.page-hero__lead');
-  if (lead) lead.textContent = 'Bu bağlantıya ait bir ürün bulunamadı.';
+  if (lead) {lead.textContent = 'Bu bağlantıya ait bir ürün bulunamadı.';}
   root.innerHTML = `
     <div class="bos-durum">
       <h2>Ürün bulunamadı</h2>
@@ -73,7 +73,7 @@ function bulunamadi(root) {
 }
 
 export function initUrunDetay(root) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
 
   const id = new URLSearchParams(location.search).get('id');
@@ -83,9 +83,9 @@ export function initUrunDetay(root) {
   // Sayfa başlığı, breadcrumb ve sekme adı ürüne göre
   document.title = `${u.ad} | ${SITE.brand}`;
   const h1 = document.querySelector('.page-hero__title');
-  if (h1) h1.textContent = u.ad;
+  if (h1) {h1.textContent = u.ad;}
   const lead = document.querySelector('.page-hero__lead');
-  if (lead) lead.textContent = u.kisa;
+  if (lead) {lead.textContent = u.kisa;}
   const sonCrumb = document.querySelector('.breadcrumb [aria-current="page"]');
   if (sonCrumb) {
     // Ana Sayfa › Ürünlerimiz › <Kategori> › <Ürün>
@@ -171,7 +171,7 @@ export function initUrunDetay(root) {
   const ana = root.querySelector('[data-galeri-ana]');
   root.querySelector('.galeri__kucukler').addEventListener('click', (e) => {
     const b = e.target.closest('[data-gorsel]');
-    if (!b) return;
+    if (!b) {return;}
     const g = u.gorseller[Number(b.dataset.gorsel)];
     ana.classList.add('is-changing');
     setTimeout(() => {
@@ -195,7 +195,7 @@ export function initUrunDetay(root) {
   };
   form.addEventListener('click', (e) => {
     const b = e.target.closest('[data-adet]');
-    if (!b) return;
+    if (!b) {return;}
     adet.value = Number(adet.value) + Number(b.dataset.adet);
     sinirla();
   });

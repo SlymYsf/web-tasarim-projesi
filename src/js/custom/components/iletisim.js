@@ -27,7 +27,7 @@ const esc = (s) =>
 
 // ── Harita ──────────────────────────────────────────────────────────────────
 export function initHarita(root) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
   const { sorgu, zoom } = SITE.harita;
   const q = encodeURIComponent(sorgu);
@@ -51,12 +51,12 @@ const KURALLAR = {
   tur: (_, form) => (form.querySelector('input[name="tur"]:checked') ? '' : 'Lütfen talep türünü seçin.'),
   baslik: (v) => {
     const n = v.trim().length;
-    if (!n) return 'Lütfen bir başlık yazın.';
+    if (!n) {return 'Lütfen bir başlık yazın.';}
     return n < 5 ? 'Başlık en az 5 karakter olmalı.' : '';
   },
   icerik: (v) => {
     const n = v.trim().length;
-    if (!n) return 'Lütfen mesajınızı yazın.';
+    if (!n) {return 'Lütfen mesajınızı yazın.';}
     return n < 20 ? `Mesajınız en az 20 karakter olmalı (şu an ${n}).` : '';
   },
   kvkk: (_, form) => (form.querySelector('#f-kvkk').checked ? '' : 'Devam etmek için aydınlatma metnini onaylamanız gerekiyor.')
@@ -74,7 +74,7 @@ const alanOgesi = (form, ad) =>
 function hataGoster(form, ad, mesaj) {
   const kutu = form.querySelector(`#hata-${ad}`);
   const grup = form.querySelector(`[data-alan="${ad}"]`);
-  if (kutu) kutu.textContent = mesaj;
+  if (kutu) {kutu.textContent = mesaj;}
   grup?.classList.toggle('has-error', !!mesaj);
   const hedefler = ad === 'tur' ? form.querySelectorAll('input[name="tur"]') : [alanOgesi(form, ad)];
   hedefler.forEach((el) => el && (mesaj ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid')));
@@ -154,7 +154,7 @@ function sonucHtml(e) {
 }
 
 export function initIletisimFormu(form) {
-  if (!form || form.dataset.bound) return;
+  if (!form || form.dataset.bound) {return;}
   form.dataset.bound = '1';
 
   // Hata özeti ve sonuç kutusu formun DIŞINDA (kardeş öğe) durur.
@@ -182,12 +182,12 @@ export function initIletisimFormu(form) {
   // (kullanıcı daha yazmaya başlamadan kırmızı hata göstermemek için).
   const canli = (e) => {
     const ad = e.target.name;
-    if (!gonderimDenendi || !KURALLAR[ad]) return;
+    if (!gonderimDenendi || !KURALLAR[ad]) {return;}
     alanDogrula(form, ad);
   };
   form.addEventListener('input', canli);
   form.addEventListener('change', canli);
-  form.addEventListener('focusout', (e) => { if (e.target.value && KURALLAR[e.target.name]) alanDogrula(form, e.target.name); });
+  form.addEventListener('focusout', (e) => { if (e.target.value && KURALLAR[e.target.name]) {alanDogrula(form, e.target.name);} });
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -212,21 +212,21 @@ export function initIletisimFormu(form) {
     sonuc.hidden = false;
     form.hidden = true;
     sonuc.querySelector('.talep-sonuc__baslik').focus();
-    sonuc.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    sonuc.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     showToast(`Talebiniz alındı: ${eposta.no}`, { variant: 'success' });
   });
 
   // Hata özetindeki bağlantı → ilgili alana odak
   ozet.addEventListener('click', (e) => {
     const a = e.target.closest('[data-odakla]');
-    if (!a) return;
+    if (!a) {return;}
     e.preventDefault();
     alanOgesi(form, a.dataset.odakla)?.focus();
   });
 
   // Yeni talep
   sonuc.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-yeni-talep]')) return;
+    if (!e.target.closest('[data-yeni-talep]')) {return;}
     form.reset();
     gonderimDenendi = false;
     Object.keys(KURALLAR).forEach((ad) => hataGoster(form, ad, ''));

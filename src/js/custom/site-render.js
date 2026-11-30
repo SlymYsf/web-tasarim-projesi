@@ -44,9 +44,9 @@ export const ICONS = {
 /** key → { item, parent } araması (menü + menü dışı sayfalar). */
 function findPage(key) {
   for (const item of MENU) {
-    if (item.key === key) return { item, parent: null };
+    if (item.key === key) {return { item, parent: null };}
     for (const child of item.children || []) {
-      if (child.key === key) return { item: child, parent: item };
+      if (child.key === key) {return { item: child, parent: item };}
     }
   }
   const extra = EXTRA_PAGES[key];
@@ -59,8 +59,8 @@ function findPage(key) {
 
 /** Üst menü öğesi, aktif sayfayı (kendisi ya da bir alt sayfası) içeriyor mu? */
 function isActiveBranch(item, activeKey) {
-  if (item.key === activeKey) return true;
-  if ((item.children || []).some((c) => c.key === activeKey)) return true;
+  if (item.key === activeKey) {return true;}
+  if ((item.children || []).some((c) => c.key === activeKey)) {return true;}
   return EXTRA_PAGES[activeKey]?.parent === item.key;
 }
 

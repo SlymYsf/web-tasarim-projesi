@@ -54,9 +54,9 @@ function navOgesi(item, aktif) {
 export function adminSayfaBul(key) {
   for (const g of ADMIN_NAV) {
     for (const it of g.items) {
-      if (it.key === key) return { text: it.text, href: it.href, ust: null };
+      if (it.key === key) {return { text: it.text, href: it.href, ust: null };}
       for (const c of it.children || []) {
-        if (c.key === key) return { text: c.text, href: c.href, ust: { text: it.text, href: it.children[0].href } };
+        if (c.key === key) {return { text: c.text, href: c.href, ust: { text: it.text, href: it.children[0].href } };}
       }
     }
   }
@@ -92,9 +92,9 @@ export function adminKenarMenu(aktif) {
 export function adminUstBar(aktif, sonHalka) {
   const s = adminSayfaBul(aktif);
   const halkalar = [{ text: 'Panel', href: 'index.html' }];
-  if (s?.ust) halkalar.push({ text: s.ust.text, href: s.ust.href });
-  if (s && aktif !== 'panel') halkalar.push({ text: s.text, href: s.href });
-  if (sonHalka) halkalar.push({ text: sonHalka });
+  if (s?.ust) {halkalar.push({ text: s.ust.text, href: s.ust.href });}
+  if (s && aktif !== 'panel') {halkalar.push({ text: s.text, href: s.href });}
+  if (sonHalka) {halkalar.push({ text: sonHalka });}
 
   const yol = halkalar.map((h, i, arr) => {
     const sep = i ? '<span class="sep" aria-hidden="true">›</span>' : '';

@@ -49,11 +49,11 @@ function slaytHtml(u, i, toplam) {
 }
 
 export function initSlider(root) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
 
   const items = sliderUrunleri();
-  if (!items.length) return;
+  if (!items.length) {return;}
 
   root.classList.add('slider');
   root.setAttribute('aria-roledescription', 'slayt gösterisi');
@@ -95,9 +95,9 @@ export function initSlider(root) {
     });
     // İlerleme çubuğu animasyonunu baştan başlat
     root.classList.remove('is-ticking');
-    void root.offsetWidth;
-    if (calisiyor()) root.classList.add('is-ticking');
-    if (odakla) slides[aktif].querySelector('.slide__link').focus({ preventScroll: true });
+    root.getBoundingClientRect(); // yeniden akış: animasyonu baştan başlatır
+    if (calisiyor()) {root.classList.add('is-ticking');}
+    if (odakla) {slides[aktif].querySelector('.slide__link').focus({ preventScroll: true });}
   }
 
   const calisiyor = () => !kullaniciDurdurdu && !geciciDurma;
@@ -106,7 +106,7 @@ export function initSlider(root) {
     clearInterval(zamanlayici);
     root.classList.toggle('is-ticking', calisiyor());
     root.classList.toggle('is-paused', !calisiyor());
-    if (calisiyor()) zamanlayici = setInterval(() => goster(aktif + 1), SURE);
+    if (calisiyor()) {zamanlayici = setInterval(() => goster(aktif + 1), SURE);}
   }
 
   function durdurmaDugmesi() {
@@ -120,7 +120,7 @@ export function initSlider(root) {
   // ── Kontroller ────────────────────────────────────────────────────────────
   root.querySelector('.slider__controls').addEventListener('click', (e) => {
     const btn = e.target.closest('button');
-    if (!btn) return;
+    if (!btn) {return;}
     if (btn.dataset.act === 'pause') {
       kullaniciDurdurdu = !kullaniciDurdurdu;
       durdurmaDugmesi();
@@ -135,7 +135,7 @@ export function initSlider(root) {
   });
 
   root.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {return;}
     e.preventDefault();
     goster(aktif + (e.key === 'ArrowRight' ? 1 : -1), { odakla: !!document.activeElement?.closest('.slide') });
     zamanla();
@@ -146,8 +146,8 @@ export function initSlider(root) {
   const gecici = (v) => { geciciDurma = v; zamanla(); };
   viewport.addEventListener('mouseenter', () => gecici(true));
   viewport.addEventListener('mouseleave', () => gecici(!!document.activeElement?.closest('.slide')));
-  root.addEventListener('focusin', (e) => { if (e.target.closest('.slide')) gecici(true); });
-  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) gecici(false); });
+  root.addEventListener('focusin', (e) => { if (e.target.closest('.slide')) {gecici(true);} });
+  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) {gecici(false);} });
 
   // Sekme arka plandayken boşuna dönmesin
   document.addEventListener('visibilitychange', () => gecici(document.hidden));
@@ -157,7 +157,7 @@ export function initSlider(root) {
   let kaydirildi = false;
   viewport.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { basX = e.clientX; kaydirildi = false; } });
   viewport.addEventListener('pointerup', (e) => {
-    if (basX === null) return;
+    if (basX === null) {return;}
     const dx = e.clientX - basX;
     basX = null;
     if (Math.abs(dx) > 50) {

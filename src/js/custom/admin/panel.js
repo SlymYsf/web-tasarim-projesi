@@ -96,7 +96,7 @@ export function initPanel() {
 async function grafikleriCiz() {
   const ciroEl = document.querySelector('[data-panel-grafik="ciro"]');
   const kanalEl = document.querySelector('[data-panel-grafik="kanal"]');
-  if (!ciroEl && !kanalEl) return;
+  if (!ciroEl && !kanalEl) {return;}
 
   const [echarts, { LineChart, PieChart }, { GridComponent, TooltipComponent, LegendComponent }, { CanvasRenderer }] = await Promise.all([
     import('echarts/core'), import('echarts/charts'), import('echarts/components'), import('echarts/renderers')
@@ -148,6 +148,6 @@ async function grafikleriCiz() {
   };
   ciz();
   let zm;
-  addEventListener('resize', () => { clearTimeout(zm); zm = setTimeout(() => kurulu.forEach((i) => i.resize()), 120); });
+  window.addEventListener('resize', () => { clearTimeout(zm); zm = setTimeout(() => kurulu.forEach((i) => i.resize()), 120); });
   new MutationObserver(ciz).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }

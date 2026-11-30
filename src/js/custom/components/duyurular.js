@@ -46,11 +46,11 @@ function modalGovdesi(d) {
     ? `<section class="duyuru-ekler" aria-label="Ek dosyalar">
         <h3>Ek dosyalar <small>(örnek — göstermelik veri)</small></h3>
         <ul>${d.ekler
-          .map((e) => {
-            const t = EK_IKON[e.tur] || { etiket: e.tur, sinif: '' };
-            return `<li class="ek ${t.sinif}"><span class="ek__tur">${t.etiket}</span><span class="ek__ad">${esc(e.ad)}</span><span class="ek__boyut">${esc(e.boyut)}</span></li>`;
-          })
-          .join('')}</ul>
+    .map((e) => {
+      const t = EK_IKON[e.tur] || { etiket: e.tur, sinif: '' };
+      return `<li class="ek ${t.sinif}"><span class="ek__tur">${t.etiket}</span><span class="ek__ad">${esc(e.ad)}</span><span class="ek__boyut">${esc(e.boyut)}</span></li>`;
+    })
+    .join('')}</ul>
       </section>`
     : '';
 
@@ -70,7 +70,7 @@ let tumDuyurularSayfasi = false;
 
 export function duyuruAc(id, { adresiGuncelle = true } = {}) {
   const d = duyuruBul(id);
-  if (!d) return;
+  if (!d) {return;}
 
   const baslik = esc(d.baslik);
   const { dialog } = showModal({
@@ -80,9 +80,9 @@ export function duyuruAc(id, { adresiGuncelle = true } = {}) {
     actions: tumDuyurularSayfasi
       ? [{ label: 'Kapat', variant: 'primary' }]
       : [
-          { label: 'Tüm duyurular', variant: 'outline', action: () => { location.href = tumDuyurularUrl(); } },
-          { label: 'Kapat', variant: 'primary' }
-        ],
+        { label: 'Tüm duyurular', variant: 'outline', action: () => { location.href = tumDuyurularUrl(); } },
+        { label: 'Kapat', variant: 'primary' }
+      ],
     onClose: () => {
       if (adresiGuncelle && location.hash === `#d-${id}`) {
         history.replaceState(null, '', location.pathname + location.search);
@@ -100,15 +100,15 @@ export function duyuruAc(id, { adresiGuncelle = true } = {}) {
     dialog.removeAttribute('aria-label');
     dialog.setAttribute('aria-labelledby', h.id);
   }
-  if (adresiGuncelle && tumDuyurularSayfasi) history.replaceState(null, '', `#d-${id}`);
+  if (adresiGuncelle && tumDuyurularSayfasi) {history.replaceState(null, '', `#d-${id}`);}
 }
 
 let tumDuyurularUrl = () => 'duyurular.html';
 
 export function initDuyurular(root, { tumuUrl } = {}) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
-  if (tumuUrl) tumDuyurularUrl = () => tumuUrl;
+  if (tumuUrl) {tumDuyurularUrl = () => tumuUrl;}
 
   const limit = Number(root.dataset.limit) || Infinity;
   tumDuyurularSayfasi = !Number.isFinite(limit);
@@ -118,7 +118,7 @@ export function initDuyurular(root, { tumuUrl } = {}) {
 
   root.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-duyuru]');
-    if (btn) duyuruAc(btn.dataset.duyuru);
+    if (btn) {duyuruAc(btn.dataset.duyuru);}
   });
 
   // Tüm duyurular sayfasında #d-<id> ile gelinirse o duyuruyu aç.

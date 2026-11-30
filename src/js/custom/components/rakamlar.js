@@ -27,7 +27,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const sayacMetni = (s, n) => `${s.on || ''}${sayiFmt(n, s.ondalik || 0)}${s.son || ''}`;
 
 export function initSayaclar(root) {
-  if (!root || root.dataset.bound) return;
+  if (!root || root.dataset.bound) {return;}
   root.dataset.bound = '1';
 
   root.innerHTML = veri.gruplar
@@ -36,13 +36,13 @@ export function initSayaclar(root) {
       <h2 class="sayac-grup__baslik" id="sg-${gi}"><span aria-hidden="true">${g.ikon}</span> ${esc(g.baslik)}</h2>
       <ul class="sayac-izgara">
         ${g.sayaclar
-          .map((s) => `
+    .map((s) => `
           <li class="sayac">
             <span class="sayac__deger" data-hedef="${s.deger}" data-ondalik="${s.ondalik || 0}" data-on="${esc(s.on || '')}" data-son="${esc(s.son || '')}">${sayacMetni(s, s.deger)}</span>
             <span class="sayac__etiket">${esc(s.etiket)}</span>
             <span class="sayac__aciklama">${esc(s.aciklama)}</span>
           </li>`)
-          .join('')}
+    .join('')}
       </ul>
     </section>`)
     .join('');
@@ -50,7 +50,7 @@ export function initSayaclar(root) {
   // Değerler HTML'de baştan doğru yazılıdır. Animasyon yalnızca sayaç ekrana
   // girince, "hareketi azalt" kapalıysa ve tarayıcı destekliyorsa oynar;
   // böylece hiçbir koşulda yanlış (0) değer ekranda kalmaz.
-  if (AZ_HAREKET.matches || !('IntersectionObserver' in window)) return;
+  if (AZ_HAREKET.matches || !('IntersectionObserver' in window)) {return;}
 
   const say = (el) => {
     const hedef = Number(el.dataset.hedef);
@@ -62,18 +62,18 @@ export function initSayaclar(root) {
     el.setAttribute('aria-hidden', 'true'); // sayarken ekran okuyucu ara değerleri okumasın
     let bitti = false;
     const bitir = () => {
-      if (bitti) return;
+      if (bitti) {return;}
       bitti = true;
       el.textContent = `${on}${sayiFmt(hedef, ondalik)}${son}`;
       el.removeAttribute('aria-hidden');
     };
     const kare = (t) => {
-      if (bitti) return;
+      if (bitti) {return;}
       const p = Math.min(1, (t - bas) / sure);
       const yumusak = 1 - (1 - p) ** 3;
       el.textContent = `${on}${sayiFmt(hedef * yumusak, ondalik)}${son}`;
-      if (p < 1) requestAnimationFrame(kare);
-      else bitir();
+      if (p < 1) {requestAnimationFrame(kare);}
+      else {bitir();}
     };
     requestAnimationFrame(kare);
     // Yedek: sekme arka plana alınırsa tarayıcı kareleri durdurur ve sayaç
@@ -83,7 +83,7 @@ export function initSayaclar(root) {
 
   const io = new IntersectionObserver((girdiler) => {
     girdiler.forEach((g) => {
-      if (!g.isIntersecting) return;
+      if (!g.isIntersecting) {return;}
       io.unobserve(g.target);
       say(g.target);
     });
@@ -301,7 +301,7 @@ function ozet(g) {
 
 export async function initGrafikler(kaplar) {
   const liste = [...kaplar].filter((k) => !k.dataset.bound && veri.grafikler[k.dataset.grafik]);
-  if (!liste.length) return;
+  if (!liste.length) {return;}
 
   // Başlık, açıklama, tuval ve tablo iskeleti (ECharts yüklenmeden görünür)
   liste.forEach((kap) => {
@@ -349,12 +349,12 @@ export async function initGrafikler(kaplar) {
   window.addEventListener('resize', () => {
     clearTimeout(zm);
     zm = setTimeout(() => {
-      if (kurulu.some((k) => darMi(k.kap) !== k.dar)) ciz();
-      else kurulu.forEach((k) => k.inst.resize());
+      if (kurulu.some((k) => darMi(k.kap) !== k.dar)) {ciz();}
+      else {kurulu.forEach((k) => k.inst.resize());}
     }, 120);
   });
   // Açık/koyu tema değişince yeni renklerle yeniden çiz
   new MutationObserver((m) => {
-    if (m.some((x) => x.attributeName === 'data-theme')) ciz();
+    if (m.some((x) => x.attributeName === 'data-theme')) {ciz();}
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }

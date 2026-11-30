@@ -82,7 +82,7 @@ export function siteShellPlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(source, ctx) {
-        if (!/data-shell\s*=\s*"site"/.test(source)) return source;
+        if (!/data-shell\s*=\s*"site"/.test(source)) {return source;}
         // Sayfa içindeki {{…}} yer tutucuları → site-config.js'teki değerler.
         // Bilinmeyen bir ad derlemeyi durdurur (yazım hatası sessizce kalmasın).
         const html = source.replace(/\{\{(\w+)\}\}/g, (tam, ad) => {
@@ -92,7 +92,7 @@ export function siteShellPlugin() {
           return YER_TUTUCULAR[ad];
         });
         const bodyTag = /<body\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/i.exec(html);
-        if (!bodyTag || attr(bodyTag[1], 'shell') !== 'site') return source;
+        if (!bodyTag || attr(bodyTag[1], 'shell') !== 'site') {return source;}
 
         // Sayfanın vitrin/ köküne uzaklığı → göreli önek ('' / '../').
         // ctx.path dev'de "/vitrin/a/b.html", build'de mutlak dosya yolu olabilir.
@@ -105,11 +105,11 @@ export function siteShellPlugin() {
         const hero = attr(bodyTag[1], 'hero') === 'none'
           ? ''
           : renderPageHero({
-              activeKey,
-              rel,
-              title: attr(bodyTag[1], 'title'),
-              lead: attr(bodyTag[1], 'lead')
-            });
+            activeKey,
+            rel,
+            title: attr(bodyTag[1], 'title'),
+            lead: attr(bodyTag[1], 'lead')
+          });
 
         // Palet: <body data-palette="…"> → site.scss'teki renk takımı seçilir.
         const palette = FONTS[SITE.palette] ? SITE.palette : 'kiremit';
@@ -122,7 +122,7 @@ export function siteShellPlugin() {
         // kullanıcının vitrinde bilerek seçtiği tema varsa o, yoksa işletim
         // sisteminin açık/koyu tercihi. Şablonun ortak 'theme' kaydı vitrinde
         // kullanılmaz; bu betik şablonunkinden sonra çalışıp onu ezer.
-        const themeBoot = `<script>(function(){try{var t=localStorage.getItem('vitrin-tema');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>`;
+        const themeBoot = '<script>(function(){try{var t=localStorage.getItem(\'vitrin-tema\');if(t!==\'light\'&&t!==\'dark\'){t=window.matchMedia(\'(prefers-color-scheme: dark)\').matches?\'dark\':\'light\';}document.documentElement.setAttribute(\'data-theme\',t);}catch(e){}})();</script>';
 
         let out = html.replace(/<\/head>/i, `${fonts}\n${themeBoot}\n</head>`);
         out = out.replace(bodyTag[0], `${body}\n${renderHeader({ activeKey, rel })}`);
@@ -178,7 +178,7 @@ export function adminShellPlugin() {
     transformIndexHtml: {
       order: 'pre',
       handler(source, ctx) {
-        if (!/data-shell\s*=\s*"crm"/.test(source)) return source;
+        if (!/data-shell\s*=\s*"crm"/.test(source)) {return source;}
         const html = source.replace(/\{\{(\w+)\}\}/g, (tam, ad) => {
           if (!(ad in YER_TUTUCULAR)) {
             throw new Error(`Bilinmeyen yer tutucu ${tam} → ${ctx?.path || ''}`);
@@ -186,7 +186,7 @@ export function adminShellPlugin() {
           return YER_TUTUCULAR[ad];
         });
         const bodyTag = /<body\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/i.exec(html);
-        if (!bodyTag) return source;
+        if (!bodyTag) {return source;}
         const aktif = attr(bodyTag[1], 'page');
         const sonHalka = attr(bodyTag[1], 'crumb');
 

@@ -1,10 +1,12 @@
-# Build the Vite multi-page site and deploy to GitHub Pages.
-# The repo serves under /gentelella/ on Pages, so BASE_PATH matches.
+# Vitrin + satıcı panelini derleyip GitHub Pages'te yayınlar.
+# Site https://<kullanıcı>.github.io/web-tasarim-projesi/ altında sunulur,
+# bu yüzden BASE_PATH depo adıyla aynıdır. Depo adı değişirse burası da
+# değişmelidir.
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -36,7 +38,7 @@ jobs:
       - run: npm run lint
 
       - name: Build
-        run: BASE_PATH=/gentelella/ npm run build
+        run: BASE_PATH=/web-tasarim-projesi/ npm run build
 
       - uses: actions/configure-pages@v6
 
