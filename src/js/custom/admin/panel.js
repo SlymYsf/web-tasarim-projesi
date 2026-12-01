@@ -10,7 +10,7 @@
 import ist from '../../../data/istatistikler.json';
 import {
   urunler, siparisler, talepler, BUGUN, DUSUK_STOK, fiyat, tarihSaat, esc,
-  urunBul, durumRozeti, TALEP_TURU, kisaltma, statKart
+  urunBul, durumRozeti, talepTurRozeti, kisaltma, statKart
 } from './veri.js';
 
 export function initPanel() {
@@ -63,8 +63,8 @@ export function initPanel() {
       <li>
         <div class="cell-avatar" aria-hidden="true">${esc(kisaltma(t.ad))}</div>
         <div>
-          <div class="cell-strong">${esc(t.baslik)}</div>
-          <div class="tablo-alt"><span class="status ${t.tur === 'sikayet' ? 'status-red' : t.tur === 'oneri' ? 'status-green' : 'status-blue'}">${TALEP_TURU[t.tur]}</span> ${esc(t.ad)} · ${esc(tarihSaat(t.tarih))}</div>
+          <a class="cell-strong panel-talep" href="mesajlar.html#${encodeURIComponent(t.no)}">${esc(t.baslik)}</a>
+          <div class="tablo-alt">${talepTurRozeti(t.tur)} ${esc(t.ad)} · ${esc(tarihSaat(t.tarih))}</div>
         </div>
       </li>`).join('')}</ul>`;
 

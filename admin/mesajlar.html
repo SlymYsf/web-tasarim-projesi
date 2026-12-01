@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mesajlar & talepler | {{marka}} Satıcı Paneli</title>
+<title>Mesajlar &amp; talepler | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: vitrindeki şikayet/öneri formundan gelen talepler ve yanıtları.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,29 +15,40 @@
 <body data-shell="crm" data-page="mesajlar">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-mesajlar>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Satış</div>
-        <h1 class="page-title">Mesajlar & talepler</h1>
+        <div class="page-pretitle">Satış · göstermelik veri</div>
+        <h1 class="page-title">Mesajlar &amp; talepler</h1>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="../vitrin/iletisim.html#h-form">Vitrindeki formu aç</a>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Vitrindeki şikayet/öneri formundan gelen talepler</li>
-          <li>Talep no, tür, gönderen, durum (açık / kapalı)</li>
-          <li>Temsilciye giden e-postanın görünümü ve yanıt</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+  <!-- Özet kartları -->
+  <div class="row col-4" data-talep-ozet aria-label="Talep özeti"></div>
+
+  <!-- Şablonun gelen kutusu düzeni: klasörler · liste · okuma alanı -->
+  <div class="card">
+    <div class="inbox-layout talep-kok" data-talep-kok>
+      <nav class="inbox-sidebar" aria-label="Talep klasörleri" data-talep-klasorler></nav>
+      <div class="inbox-list-pane">
+        <div class="inbox-list-toolbar">
+          <label class="sr-only" for="talep-ara">Talep ara</label>
+          <input type="search" id="talep-ara" class="inbox-search" data-talep-ara placeholder="Ad, başlık, mesaj veya no ara…">
+        </div>
+        <p class="sr-only" aria-live="polite" data-talep-sayi></p>
+        <ul class="inbox-list talep-liste" data-talep-liste aria-label="Talepler"></ul>
       </div>
+      <section class="inbox-reader" data-talep-okuyucu aria-label="Talep ayrıntısı"></section>
+    </div>
+    <div class="card-footer tablo-alt siparis-dipnot">
+      Talepler vitrindeki <a href="../vitrin/iletisim.html#h-form">İletişim</a> sayfasının şikayet/öneri formundan gelir.
+      Yanıtlar ve durum değişiklikleri bu sayfada canlı uygulanır ama kaydedilmez (sunucu yok); gerçek gönderim için "E-posta ile yanıtla" kullanılır.
     </div>
   </div>
 

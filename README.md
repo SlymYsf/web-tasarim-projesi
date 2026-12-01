@@ -74,8 +74,17 @@ kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağ
   araması, sıralama, CSV dışa aktarma. Müşteri kartında iletişim (e-posta ve
   arama bağlantıları), sipariş geçmişi (Siparişler modülüne bağlı), vitrindeki
   iletişim formundan gelen talepler ve ekip notları bulunur.
-- Kargo, iade, mesajlar, ürün listesi, kampanya, finans ve raporlar modülleri
-  geliştirme aşamasındadır.
+- **Mesajlar & talepler:** vitrindeki şikayet/öneri formundan gelen talepler,
+  şablonun gelen kutusu düzeninde (klasörler · liste · okuma alanı). Durum
+  (Açık / Yanıtlandı / Kapandı) ve tür filtreleri, arama, okunmamış işareti,
+  **yanıt hedefi takibi** (1 iş günü; hafta sonu sayılmaz), yazışma geçmişi,
+  ilgili sipariş ve müşteri kartı bağlantıları. Hazır yanıt şablonları
+  müşteri adı, sipariş no ve kargo takip bilgisiyle dolar; yanıt sayfada
+  kaydedilir ya da `mailto:` ile e-posta programında açılır. Temsilciye giden
+  e-posta, formun ürettiği biçimin aynısıyla gösterilir (tek kaynak:
+  `src/js/custom/talep-eposta.js`).
+- Kargo, iade, ürün listesi, kampanya, finans ve raporlar modülleri geliştirme
+  aşamasındadır.
 
 ### Genel
 

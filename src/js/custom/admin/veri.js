@@ -10,6 +10,7 @@ import urunler from '../../../data/urunler.json';
 import siparislerHam from '../../../data/siparisler.json';
 import talepler from '../../../data/talepler.json';
 import musterilerHam from '../../../data/musteriler.json';
+import { TALEP_TURLERI as TALEP_TURLERI_AD } from '../talep-eposta.js';
 
 export { urunler, talepler };
 
@@ -119,7 +120,16 @@ export const tarihUzun = (iso) =>
 export const sadelestir = (s) => String(s || '').toLocaleLowerCase('tr')
   .replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c]);
 
-export const TALEP_TURU = { sikayet: 'Şikayet', oneri: 'Öneri', soru: 'Soru' };
+// Talep türleri vitrindeki form ile tek kaynaktan gelir.
+export { TALEP_TURLERI as TALEP_TURU } from '../talep-eposta.js';
+export const TALEP_TUR_SINIF = { sikayet: 'status-red', oneri: 'status-green', soru: 'status-blue' };
+export const TALEP_DURUMLARI = {
+  acik: { ad: 'Açık', sinif: 'status-yellow' },
+  yanitlandi: { ad: 'Yanıtlandı', sinif: 'status-blue' },
+  kapali: { ad: 'Kapandı', sinif: 'status-green' }
+};
+export const talepTurRozeti = (t) => `<span class="status ${TALEP_TUR_SINIF[t]}">${esc(TALEP_TURLERI_AD[t] || t)}</span>`;
+export const talepDurumRozeti = (d) => `<span class="status ${TALEP_DURUMLARI[d]?.sinif || ''}">${esc(TALEP_DURUMLARI[d]?.ad || d)}</span>`;
 
 export const kisaltma = (ad) => ad.split(' ').map((p) => p[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
 
@@ -132,6 +142,7 @@ export const ikon = {
   sepet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.5 11a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
   kisi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg>',
   kalp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
+  mesaj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
   stok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'
 };
 

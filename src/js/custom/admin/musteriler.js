@@ -17,7 +17,7 @@ import ist from '../../../data/istatistikler.json';
 import { SITE } from '../site-config.js';
 import {
   musteriler, ETIKETLER, etiketRozeti, BUGUN, fiyat, tarihSaat, esc, kisaltma,
-  sadelestir, durumRozeti, TALEP_TURU, statKart
+  sadelestir, durumRozeti, statKart, talepTurRozeti, talepDurumRozeti
 } from './veri.js';
 import { cekmeceKur, hataGoster, hataTemizle, notlarHtml, csvIndir, csvPara, simdi } from './ortak.js';
 
@@ -33,7 +33,6 @@ const bir = (sec, kok = document) => kok.querySelector(sec);
 const tamSayiTL = (n) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(n);
 const tarihUzunGun = (iso) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 const tarihKisa = (iso) => (iso ? new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' }).format(new Date(iso)) : '—');
-const TALEP_SINIF = { sikayet: 'status-red', oneri: 'status-green', soru: 'status-blue' };
 
 // Rakamlarla sayfasıyla aynı kaynak (tüm müşteri kayıtları)
 const sayac = (etiket) => ist.gruplar.flatMap((g) => g.sayaclar).find((s) => s.etiket === etiket);
@@ -153,9 +152,9 @@ function ayrintiCiz(m) {
       <ul class="musteri-gecmis">
         ${m.talepler.map((t) => `
           <li>
-            <div><a href="mesajlar.html" class="cell-strong musteri-talep">${esc(t.baslik)}</a><div class="tablo-alt">${esc(t.no)} · ${esc(tarihSaat(t.tarih))}</div></div>
-            <span class="status ${TALEP_SINIF[t.tur]}">${TALEP_TURU[t.tur]}</span>
-            <span class="tablo-alt">${t.durum === 'acik' ? 'Açık' : 'Kapandı'}</span>
+            <div><a href="mesajlar.html#${encodeURIComponent(t.no)}" class="cell-strong musteri-talep">${esc(t.baslik)}</a><div class="tablo-alt">${esc(t.no)} · ${esc(tarihSaat(t.tarih))}</div></div>
+            ${talepTurRozeti(t.tur)}
+            ${talepDurumRozeti(t.durum)}
           </li>`).join('')}
       </ul>
     </section>` : ''}

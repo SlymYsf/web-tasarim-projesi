@@ -204,7 +204,7 @@ function iadeKutusu(s) {
       <strong>İade / değişim süreci açık</strong>
       <div class="order-info-row"><span class="label">Sebep</span><span class="value">${esc(s.iade.sebep)}</span></div>
       <div class="order-info-row"><span class="label">Çözüm</span><span class="value">${esc(s.iade.cozum)}</span></div>
-      ${talep ? `<div class="order-info-row"><span class="label">Müşteri talebi</span><a class="value" href="mesajlar.html">${esc(talep.no)} — ${esc(talep.baslik)}</a></div>` : ''}
+      ${talep ? `<div class="order-info-row"><span class="label">Müşteri talebi</span><a class="value" href="mesajlar.html#${encodeURIComponent(talep.no)}">${esc(talep.no)} — ${esc(talep.baslik)}</a></div>` : ''}
     </div>`;
 }
 

@@ -1,6 +1,33 @@
 [
-  { "no": "EA-20261130-3381", "tarih": "2026-11-30T09:12", "tur": "soru", "ad": "Ece Yıldız", "eposta": "ece@ornek.com", "baslik": "Kolyeye iki harf yazılabilir mi?", "siparis": "EA-10493", "durum": "acik" },
-  { "no": "EA-20261129-1663", "tarih": "2026-11-29T16:20", "tur": "sikayet", "ad": "Zeynep Örnek", "eposta": "zeynep@ornek.com", "baslik": "Kupam kırık geldi", "siparis": "EA-10482", "durum": "acik" },
-  { "no": "EA-20261128-7720", "tarih": "2026-11-28T21:45", "tur": "oneri", "ad": "Gizem Koç", "eposta": "gizem@ornek.com", "baslik": "Mumların kokusu seçilebilsin", "siparis": "", "durum": "acik" },
-  { "no": "EA-20261126-5104", "tarih": "2026-11-26T11:03", "tur": "soru", "ad": "Hakan Erdem", "eposta": "hakan@ornek.com", "baslik": "Kurumsal hediye için fiyat", "siparis": "", "durum": "kapali" }
+  { "no": "EA-20261130-3381", "tarih": "2026-11-30T09:12", "tur": "soru", "ad": "Ece Yıldız", "eposta": "ece@ornek.com", "telefon": "0555 010 58 91", "baslik": "Kolyeye iki harf yazılabilir mi?", "siparis": "EA-10493", "durum": "acik",
+    "icerik": "Merhaba, bu sabah kişiye özel harf kolye siparişi verdim. Sipariş notuna \"E\" yazdım ama aslında eşimle ikimizin baş harfini (\"EB\") yazdırmak istiyorum. Bu mümkün mü, fiyat değişir mi?\n\nTeşekkürler.",
+    "yanitlar": [] },
+  { "no": "EA-20261129-1663", "tarih": "2026-11-29T16:20", "tur": "sikayet", "ad": "Zeynep Örnek", "eposta": "zeynep@ornek.com", "telefon": "0555 011 54 72", "baslik": "Kupam kırık geldi", "siparis": "EA-10482", "durum": "acik",
+    "icerik": "İyi günler. 26 Kasım'da teslim aldığım seramik kupayı bugün kutusundan çıkardım, kulpunun dibinde çatlak var ve kenarından küçük bir parça kopmuş. Kutunun bir köşesi de ezikti. Fotoğrafları ekleyebilirim. Hediye olarak alacaktım, çok üzüldüm.",
+    "yanitlar": [] },
+  { "no": "EA-20261129-2047", "tarih": "2026-11-29T20:05", "tur": "soru", "ad": "Merve Yılmaz", "eposta": "merve.yilmaz@ornek.com", "telefon": "0555 011 29 60", "baslik": "Kargom ne zaman çıkar?", "siparis": "EA-10486", "durum": "yanitlandi",
+    "icerik": "Merhaba, cumartesi akşamı verdiğim siparişin hâlâ \"Hazırlanıyor\" göründüğünü fark ettim. Doğum günü hediyesi olduğu için perşembeye kadar elimde olması gerekiyor, yetişir mi?",
+    "yanitlar": [
+      { "kim": "Deniz", "zaman": "2026-11-30T09:45", "metin": "Merhaba Merve Hanım, paketiniz bu sabah Anka Kargo'ya teslim edildi; takip numaranız 640218837215. İstanbul için teslim süresi 1–2 iş günü, perşembeden önce elinizde olur. Hediye notunuzu da ekledik." }
+    ] },
+  { "no": "EA-20261128-7720", "tarih": "2026-11-28T21:45", "tur": "oneri", "ad": "Gizem Koç", "eposta": "gizem@ornek.com", "telefon": "0555 011 02 17", "baslik": "Mumların kokusu seçilebilsin", "siparis": "", "durum": "acik",
+    "icerik": "Lavanta mumlarınızı çok seviyorum ama hediye ettiğim herkes lavanta sevmiyor. Sipariş verirken koku seçebilsek (vanilya, portakal, sandal ağacı gibi) çok güzel olurdu. Belki küçük deneme setleri de yapabilirsiniz?",
+    "yanitlar": [] },
+  { "no": "EA-20261126-5104", "tarih": "2026-11-26T11:03", "tur": "soru", "ad": "Hakan Erdem", "eposta": "hakan@ornek.com", "telefon": "0555 011 48 03", "baslik": "Kurumsal hediye için fiyat", "siparis": "", "durum": "kapali",
+    "icerik": "Merhaba, şirketimizin yılbaşı hediyeleri için 40 adet doğum günü hediye kutusu (kartları şirket adına) almak istiyoruz. Toplu siparişte indirim ve teslim tarihi konusunda bilgi alabilir miyim?",
+    "yanitlar": [
+      { "kim": "Deniz", "zaman": "2026-11-26T14:10", "metin": "Merhaba Hakan Bey, 40 kutuluk kurumsal sipariş için %12 indirimli teklifimizi e-postanıza gönderdik. Kartları şirket logonuzla hazırlayabiliyoruz; üretim ve paketleme 10 iş günü sürüyor." },
+      { "kim": "Hakan Erdem", "zaman": "2026-11-26T16:32", "metin": "Teklif için teşekkürler, satın alma birimimize ilettim. Onay gelince sipariş numarasıyla döneceğim." },
+      { "kim": "Deniz", "zaman": "2026-11-26T16:50", "metin": "Rica ederiz, haberinizi bekliyoruz. Talebi şimdilik kapatıyorum; onay gelince bu adrese yazmanız yeterli." }
+    ] },
+  { "no": "EA-20261124-0918", "tarih": "2026-11-24T13:30", "tur": "oneri", "ad": "Selin Aydın", "eposta": "selin.aydin@ornek.com", "telefon": "0555 010 21 14", "baslik": "Kolye kutusuna hediye kartı", "siparis": "", "durum": "kapali",
+    "icerik": "Kolyeleri çoğunlukla hediye olarak alıyorum. Kutunun içine küçük, el yazısı bir not kartı ekleme seçeneği olsa harika olur.",
+    "yanitlar": [
+      { "kim": "Deniz", "zaman": "2026-11-24T15:10", "metin": "Harika bir öneri, teşekkür ederiz! Aralık ayından itibaren tüm takı siparişlerinde sipariş notuna yazdığınız mesajı el yazısı kartla kutuya ekleyeceğiz." }
+    ] },
+  { "no": "EA-20261122-4410", "tarih": "2026-11-22T18:44", "tur": "soru", "ad": "Kerem Aksoy", "eposta": "kerem.aksoy@ornek.com", "telefon": "", "baslik": "Düğün hediyesi için toplu mum", "siparis": "", "durum": "kapali",
+    "icerik": "Merhaba, Şubat'taki düğünümüz için misafirlere 120 adet küçük soya mumu hediye etmek istiyoruz. Etikette isimlerimiz ve tarih yazabilir mi, ne kadar önceden sipariş vermemiz gerekir?",
+    "yanitlar": [
+      { "kim": "Deniz", "zaman": "2026-11-24T10:05", "metin": "Merhaba Kerem Bey, tebrikler! Mumlarımızı 40'lık partiler hâlinde döktüğümüz için 120 adet üç partide, yaklaşık 2 haftada hazırlanır. Kişiye özel etiket yapabiliyoruz. Ocak ortasına kadar sipariş vermeniz yeterli; ayrıntılı fiyatı e-postayla ilettik." }
+    ] }
 ]

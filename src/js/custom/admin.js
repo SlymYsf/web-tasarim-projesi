@@ -45,6 +45,9 @@ if (document.querySelector('[data-siparisler]')) {
 if (document.querySelector('[data-musteriler]')) {
   import('./admin/musteriler.js').then((m) => m.initMusteriler());
 }
+if (document.querySelector('[data-mesajlar]')) {
+  import('./admin/mesajlar.js').then((m) => m.initMesajlar());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

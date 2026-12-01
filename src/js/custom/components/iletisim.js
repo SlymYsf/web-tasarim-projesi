@@ -21,6 +21,7 @@
 
 import { showToast } from '../../../v4/toast.js';
 import { SITE } from '../site-config.js';
+import { talepEpostasi } from '../talep-eposta.js';
 
 const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,27 +95,7 @@ const talepNo = () => {
 };
 
 function epostaOlustur(v) {
-  const turAd = { sikayet: 'Şikayet', oneri: 'Öneri', soru: 'Soru' }[v.tur] || v.tur;
-  const tarih = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date());
-  const no = talepNo();
-  const konu = `[${turAd}] ${v.baslik.trim()} — ${no}`;
-  const govde = [
-    `Yeni müşteri talebi — ${no}`,
-    '',
-    `Talep türü : ${turAd}`,
-    `Gönderen   : ${v.ad.trim()} <${v.eposta.trim()}>`,
-    `Telefon    : ${v.telefon.trim() || '—'}`,
-    `Sipariş no : ${v.siparis.trim() || '—'}`,
-    `Tarih      : ${tarih}`,
-    '',
-    `Başlık: ${v.baslik.trim()}`,
-    '',
-    'Mesaj:',
-    v.icerik.trim(),
-    '',
-    `— Bu e-posta ${SITE.brand} web sitesindeki iletişim formundan oluşturuldu.`
-  ].join('\n');
-  return { no, turAd, konu, govde, kime: SITE.musteriIliskileri.eposta, yanit: v.eposta.trim() };
+  return talepEpostasi({ ...v, no: talepNo(), tarih: new Date() });
 }
 
 function sonucHtml(e) {
