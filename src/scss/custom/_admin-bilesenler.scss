@@ -371,3 +371,21 @@ html.cekmece-acik { overflow: hidden; }
 .harita-onizleme__kutu { width: 100%; }
 .harita-onizleme__kutu:empty { display: none; }
 .harita-onizleme__kutu iframe { width: 100%; height: 260px; border: 1px solid var(--border-color); border-radius: 10px; }
+
+// ── Rakamlarla verileri ─────────────────────────────────────────────────────
+.rakam-tablo { display: grid; gap: 8px; margin-bottom: 12px; }
+.rakam-tablo__baslik, .rakam-tablo__satir { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 10px; align-items: start; }
+.rakam-tablo__baslik { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rakam-tablo .form-group { margin: 0; }
+.rakam-seri { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.rakam-seri .form-group { margin: 0; }
+.rakam-seri .form-label { font-size: 12px; }
+.rakam-durum { margin: 12px 0 4px; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+.rakam-durum[hidden] { display: none; }
+.rakam-durum.is-tamam { background: var(--green-lt); color: var(--text); }
+.rakam-durum.is-hata { background: var(--red-lt); color: var(--text); border: 1px solid var(--red); }
+@media (max-width: 640px) {
+  .rakam-tablo__baslik { display: none; }
+  .rakam-tablo__satir { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--border-color-light); }
+  .rakam-tablo__satir > :last-child { grid-column: 1 / -1; }
+}

@@ -18,6 +18,7 @@ import { esc, urunler, urunBul } from './veri.js';
 import { MENU, SITE } from '../site-config.js';
 import { duyurular, duyuruBul, turAdi, kisaTarih, esc as vitrinEsc } from '../data.js';
 import { SAYFALAR } from './sayfa-alanlari.js';
+import { rakamAlanlariniCiz, rakamDurumYaz, rakamKaydi } from './rakam-formu.js';
 
 // ── Dosya türleri ───────────────────────────────────────────────────────────
 const TURLER = {
@@ -215,6 +216,8 @@ const KAYIT = {
       }
     };
   },
+
+  rakam: (form) => rakamKaydi(form),
 
   site(form) {
     const v = (n) => form.elements[n]?.value.trim() || '';
@@ -496,6 +499,12 @@ export function initPanelFormu(form) {
   const depo = new Map();
   if (ad === 'sayfa') {sayfaAlanlariniCiz(form);} // alanlar önce üretilir (dosya alanı kurulumu için)
   if (ad === 'site') {siteAlanlariniCiz(form);}
+  if (ad === 'rakam') {
+    rakamAlanlariniCiz(form);
+    rakamDurumYaz(form);
+    form.addEventListener('input', () => rakamDurumYaz(form));
+    form.addEventListener('reset', () => setTimeout(() => rakamDurumYaz(form)));
+  }
   const dosyaAlanlari = [...form.querySelectorAll('input[type="file"][data-turler]')].map((i) => dosyaAlaniKur(i, depo));
 
   // Karakter sayaçları
@@ -542,6 +551,7 @@ export function initPanelFormu(form) {
     // mesajları da gönderimde temizlenir — reddedilen dosya zaten eklenmemişti).
     sonuclar.forEach(([el, m]) => hataYaz(el, m));
     const hatalar = sonuclar.filter(([, m]) => m);
+    if (ad === 'rakam' && !hatalar.length) {hatalar.push(...rakamDurumYaz(form));} // tutarlılık kuralları
 
     if (hatalar.length) {
       ozet.hidden = false;

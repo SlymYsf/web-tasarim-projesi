@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakamlarla verileri | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: Rakamlarla sayfasının sayaç ve grafik verileri.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="rakamlar">
+
+<main class="main">
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">Vitrin içeriği</div>
+        <h1 class="page-title">Rakamlarla verileri</h1>
+      </div>
+      <div class="panel-hizli">
+        <a class="btn btn-outline" href="../vitrin/rakamlarla.html" target="_blank" rel="noopener">Rakamlarla sayfası<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row col-8-4">
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Sayaçlar ve grafikler</h2><div class="card-subtitle">Alanlar yayındaki istatistik verisiyle doldurulur</div></div></div>
+      <div class="card-body">
+        <div class="panel-hata-ozeti" data-hata-ozeti="rakam" role="alert" tabindex="-1" hidden></div>
+        <form data-panel-form="rakam" data-demo-submit="false" novalidate aria-label="Rakamlarla verileri formu">
+          <div data-rakam-alanlar></div>
+          <div class="form-eylemler">
+            <button type="reset" class="btn btn-outline">Değişiklikleri geri al</button>
+            <button type="submit" class="btn btn-primary">Verileri yayınla</button>
+          </div>
+        </form>
+        <section class="form-sonuc" data-form-sonuc="rakam" hidden aria-labelledby="r-sonuc-baslik">
+          <h2 class="form-sonuc__baslik" id="r-sonuc-baslik" data-sonuc-baslik tabindex="-1">✓ İstatistik kaydı oluşturuldu</h2>
+          <p>Göstermelik site — sunucuya gönderilmedi. Gerçek sistemde aşağıdaki kayıt <code data-sonuc-dosya></code> dosyasının yerine geçer; Rakamlarla sayfasındaki sayaçlar ve grafikler, gösterge panelindeki ciro ve kanal grafikleri yeni verilerle çizilir.</p>
+          <pre class="form-sonuc__json" data-sonuc-json tabindex="0" aria-label="Oluşturulan kayıt (JSON)"></pre>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Bu form vitrinde neyi besler?</h2></div></div>
+        <div class="card-body">
+          <ul class="besleme-liste">
+            <li><strong>Sayaçlar</strong> → Rakamlarla sayfasının üç gruptaki 12 sayacı (ekrana girince sayarak yükselir)</li>
+            <li><strong>Grafik verileri</strong> → Rakamlarla sayfasının 5 ECharts grafiği ve "tablo olarak göster" tabloları</li>
+            <li><strong>Aylık ciro ve kanal</strong> → satıcı panelinin gösterge paneli grafikleri de aynı veriyi kullanır</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Tutarlılık kuralları</h2></div></div>
+        <div class="card-body">
+          <ul class="besleme-liste">
+            <li>Kategori ve satış kanalı payları <strong>%100</strong> etmeli.</li>
+            <li>Yıllık siparişlerin toplamı <strong>"Toplam sipariş"</strong> sayacına eşit olmalı.</li>
+            <li><strong>"Ürün"</strong> sayacı katalogdaki ürün sayısıyla aynı olmalı.</li>
+            <li>Kurallar yazarken denetlenir; tutmayan veri yayınlanmaz.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+</body>
+</html>

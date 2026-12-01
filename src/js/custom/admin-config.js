@@ -68,6 +68,7 @@ export const ADMIN_NAV = [
         ]
       },
       { key: 'sayfa-icerikleri', href: 'sayfa-icerikleri.html', text: 'Sayfa içerikleri', icon: 'pages' },
+      { key: 'rakamlar', href: 'rakamlar.html', text: 'Rakamlarla verileri', icon: 'charts' },
       { key: 'site-ayarlari', href: 'site-ayarlari.html', text: 'Site & iletişim ayarları', icon: 'settings' }
     ]
   },

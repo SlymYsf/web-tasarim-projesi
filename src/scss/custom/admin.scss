@@ -43,6 +43,9 @@ body[data-panel='crm'] {
   .status-yellow { color: #a14a05; }
   .status-blue { color: #1d4ed8; }
   .status-red { color: #b91c1c; }
+  // Kırmızı METİN (zorunlu alan yıldızı, form hatası, düşük stok sayısı):
+  // şablonun --red'i koyu temada 3.39 kalıyordu.
+  .form-label .required, .form-error, .stok-ayar__deger.is-dusuk { color: #b91c1c; }
 }
 [data-theme='dark'] body[data-panel='crm'] {
   --text-muted: #9aa3b2;
@@ -50,6 +53,7 @@ body[data-panel='crm'] {
   .status-yellow { color: #fbbf24; }
   .status-blue { color: #8ab4ff; }
   .status-red { color: #ff8a80; }
+  .form-label .required, .form-error, .stok-ayar__deger.is-dusuk { color: #ff8a80; }
 }
 
 // ── Şablon hatası düzeltmesi: 768–769px arası boşluk ───────────────────────
