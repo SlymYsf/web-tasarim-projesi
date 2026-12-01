@@ -12,12 +12,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { showToast } from '../../../v4/toast.js';
-import { PANEL } from '../admin-config.js';
 import {
   siparisler, talepler, DURUMLAR, DURUM_AKISI, ODEME, KARGO_FIRMALARI, IADE_SEBEPLERI,
   BUGUN, UCRETSIZ_KARGO_ESIGI, fiyat, tarihSaat, tarihUzun, esc, urunBul, durumRozeti,
-  kisaltma, sadelestir, teslimSuresi, statKart
+  kisaltma, sadelestir, teslimSuresi, statKart, musteriBul
 } from './veri.js';
+import { cekmeceKur, hataGoster, hataTemizle, notlarHtml, csvIndir, csvPara, simdi } from './ortak.js';
 
 const IADE_SURESI_GUN = 14;
 const COZUMLER = ['Para iadesi', 'Değişim', 'Yenisi gönderilecek'];
@@ -35,14 +35,9 @@ const bul = (no) => liste.find((s) => s.no === no);
 const durum = { durum: '', ara: '', kanal: '', sira: 'yeni' };
 let gorunen = [];
 let acikNo = '';
-let tetikleyen = null;
+let cekmece = null; // cekmeceKur() sonucu — initSiparisler'de kurulur
 
 const bir = (sec, kok = document) => kok.querySelector(sec);
-const simdi = () => {
-  const d = new Date();
-  const iki = (n) => String(n).padStart(2, '0');
-  return `${BUGUN}T${iki(d.getHours())}:${iki(d.getMinutes())}`;
-};
 const gunEkle = (iso, gun) => {
   const d = new Date(iso.slice(0, 10));
   d.setDate(d.getDate() + gun);
@@ -251,7 +246,10 @@ function ayrintiCiz(s) {
         <div><div class="cell-strong">${esc(s.musteri)}</div><div class="tablo-alt">${musteriSip.length} sipariş · toplam ${fiyat(harcama)}</div></div>
       </div>
       <div class="order-info-row"><span class="label">Teslimat</span><span class="value">${esc(s.ilce)}, ${esc(s.il)}</span></div>
-      ${musteriSip.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-musteri-ara="${esc(s.musteri)}">Bu müşterinin tüm siparişleri</button>` : ''}
+      <div class="siparis-dugmeler">
+        ${musteriBul(s.musteri) ? `<a class="btn btn-outline btn-sm" href="musteriler.html#${encodeURIComponent(musteriBul(s.musteri).id)}">Müşteri kartı</a>` : ''}
+        ${musteriSip.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" data-musteri-ara="${esc(s.musteri)}">Bu müşterinin tüm siparişleri</button>` : ''}
+      </div>
     </section>
 
     <section class="siparis-blok" aria-labelledby="sb-odeme">
@@ -264,7 +262,7 @@ function ayrintiCiz(s) {
 
     <section class="siparis-blok" aria-labelledby="sb-notlar">
       <h3 class="siparis-blok__baslik" id="sb-notlar">Ekip notları</h3>
-      <ul class="activity-list siparis-notlar" data-not-liste>${notlarHtml(s)}</ul>
+      <ul class="activity-list siparis-notlar" data-not-liste>${notlarHtml(s.notlar)}</ul>
       <form class="siparis-form" data-not-form novalidate data-demo-submit="false">
         <label class="sr-only" for="siparis-not">Ekibe not</label>
         <textarea class="form-control" id="siparis-not" name="not" rows="2" maxlength="300" placeholder="Ekibe not ekle (ör. 'Hediye paketi yapıldı')"></textarea>
@@ -278,51 +276,21 @@ function ayrintiCiz(s) {
   bir('[data-siparis-sonraki]').disabled = i === -1 || i >= gorunen.length - 1;
 }
 
-function notlarHtml(s) {
-  if (!s.notlar.length) {return '<li class="activity-item tablo-alt">Henüz not yok.</li>';}
-  return s.notlar.map((n) => `
-    <li class="activity-item"><div class="activity-avatar cell-avatar" aria-hidden="true">${esc(PANEL.kullanici.bas)}</div>
-      <div><div class="activity-body"><strong>${esc(PANEL.kullanici.ad)}</strong> ${esc(n.metin)}</div><div class="activity-time">${esc(tarihSaat(n.zaman))}</div></div></li>`).join('');
-}
-
-// ── Çekmeceyi aç / kapat (odak yönetimi, Esc, arka plan inert) ──────────────
-const cekmece = () => bir('[data-siparis-cekmece]');
-const perde = () => bir('[data-siparis-perde]');
-const arkaPlan = () => [...document.body.children].filter((el) => !el.matches('[data-siparis-cekmece], [data-siparis-perde], .toast-host, script'));
-
+// ── Çekmeceyi aç / kapat (davranış: ortak.js → cekmeceKur) ──────────────────
 function ac(no, tetik) {
   const s = bul(no);
   if (!s) {return;}
-  if (!acikNo) {tetikleyen = tetik || document.activeElement;}
   acikNo = no;
   ayrintiCiz(s);
-  const c = cekmece();
-  c.hidden = false;
-  c.getBoundingClientRect(); // geçiş animasyonu için
-  c.classList.add('open');
-  perde().classList.add('open');
-  arkaPlan().forEach((el) => { el.inert = true; });
-  document.documentElement.classList.add('cekmece-acik');
+  cekmece.ac(tetik);
   window.history.replaceState(null, '', `#${no}`);
   document.querySelectorAll('[data-siparis-satirlar] tr').forEach((tr) => tr.classList.toggle('is-acik', tr.dataset.no === no));
-  bir('[data-siparis-kapat]', c).focus();
 }
 
-function kapat() {
-  if (!acikNo) {return;}
-  const no = acikNo;
+function kapandi() {
   acikNo = '';
-  const c = cekmece();
-  c.classList.remove('open');
-  perde().classList.remove('open');
-  arkaPlan().forEach((el) => { el.inert = false; });
-  document.documentElement.classList.remove('cekmece-acik');
-  setTimeout(() => { if (!acikNo) {c.hidden = true;} }, 260);
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
   document.querySelectorAll('[data-siparis-satirlar] tr.is-acik').forEach((tr) => tr.classList.remove('is-acik'));
-  const hedef = tetikleyen?.isConnected ? tetikleyen : document.querySelector(`[data-siparis-ac="${no}"]`);
-  hedef?.focus();
-  tetikleyen = null;
 }
 
 // ── Durum değişikliği ───────────────────────────────────────────────────────
@@ -338,41 +306,16 @@ function durumDegistir(s, yeni, ek = {}) {
   (bir('#siparis-eylem-baslik') || bir('#siparis-cekmece-baslik')).focus?.();
 }
 
-function hataGoster(alan, mesaj) {
-  alan.setAttribute('aria-invalid', 'true');
-  alan.classList.add('is-invalid');
-  let h = alan.parentElement.querySelector('.form-error');
-  if (!h) {
-    h = document.createElement('div');
-    h.className = 'form-error';
-    h.id = `${alan.id}-hata`;
-    alan.parentElement.appendChild(h);
-    alan.setAttribute('aria-describedby', `${alan.getAttribute('aria-describedby') || ''} ${h.id}`.trim());
-  }
-  h.textContent = mesaj;
-  alan.focus();
-}
-
 // ── CSV dışa aktarma (görünen liste; Excel için ; ayraç ve UTF-8 BOM) ───────
-function csvIndir() {
-  const para = (n) => n.toFixed(2).replace('.', ',');
-  const hucre = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const satirlar = [
+function csvDisaAktar() {
+  csvIndir(`siparisler-${BUGUN}.csv`, [
     ['Sipariş no', 'Tarih', 'Müşteri', 'İlçe', 'İl', 'Kanal', 'Ödeme', 'Ürünler', 'Ara toplam', 'Kargo', 'Toplam', 'Durum', 'Kargo firması', 'Takip no'],
     ...gorunen.map((s) => [
       s.no, s.tarih.replace('T', ' '), s.musteri, s.ilce, s.il, s.kanal, ODEME[s.kanal],
       s.kalemler.map((k) => `${k.adet} x ${urunBul(k.urun)?.ad || k.urun}`).join(', '),
-      para(s.ara), para(s.kargo), para(s.toplam), DURUMLAR[s.durum].ad, s.gonderi?.firma, s.gonderi?.takip
+      csvPara(s.ara), csvPara(s.kargo), csvPara(s.toplam), DURUMLAR[s.durum].ad, s.gonderi?.firma, s.gonderi?.takip
     ])
-  ];
-  const metin = String.fromCharCode(0xfeff) + `${satirlar.map((r) => r.map(hucre).join(';')).join('\r\n')}`;
-  const url = URL.createObjectURL(new Blob([metin], { type: 'text/csv;charset=utf-8' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `siparisler-${BUGUN}.csv` });
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(`${gorunen.length} sipariş CSV olarak indirildi`, { variant: 'success' });
+  ], `${gorunen.length} sipariş CSV olarak indirildi`);
 }
 
 // ── Başlat ──────────────────────────────────────────────────────────────────
@@ -409,7 +352,7 @@ export function initSiparisler() {
     tabloCiz();
     araKutusu.focus();
   });
-  bir('[data-siparis-csv]').addEventListener('click', csvIndir);
+  bir('[data-siparis-csv]').addEventListener('click', csvDisaAktar);
 
   // Tablo: düğmeler + satıra fareyle tıklama
   bir('[data-siparis-satirlar]').addEventListener('click', (e) => {
@@ -423,11 +366,13 @@ export function initSiparisler() {
   });
 
   // Çekmece
-  const c = cekmece();
-  c.querySelectorAll('[data-siparis-kapat]').forEach((b) => b.addEventListener('click', kapat));
-  perde().addEventListener('click', kapat);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && acikNo) {kapat();}
+  const c = bir('[data-siparis-cekmece]');
+  cekmece = cekmeceKur({
+    cekmece: c,
+    perde: bir('[data-siparis-perde]'),
+    kapatSecici: '[data-siparis-kapat]',
+    yedekOdak: () => bir(`[data-siparis-ac="${acikNo}"]`),
+    onKapat: kapandi
   });
   const komsu = (fark) => {
     const i = gorunen.findIndex((x) => x.no === acikNo);
@@ -453,8 +398,8 @@ export function initSiparisler() {
       araKutusu.value = durum.ara;
       sekmeCiz();
       tabloCiz();
-      tetikleyen = araKutusu;
-      kapat();
+      cekmece.odakHedefi(araKutusu);
+      cekmece.kapat();
     }
   });
   govde.addEventListener('change', (e) => {
@@ -487,11 +432,9 @@ export function initSiparisler() {
         return;
       }
       s.notlar.push({ metin, zaman: simdi() });
-      bir('[data-not-liste]', govde).innerHTML = notlarHtml(s);
+      bir('[data-not-liste]', govde).innerHTML = notlarHtml(s.notlar);
       alan.value = '';
-      alan.removeAttribute('aria-invalid');
-      alan.classList.remove('is-invalid');
-      f.querySelector('.form-error')?.remove();
+      hataTemizle(alan);
       showToast('Not eklendi', { variant: 'success' });
     }
   });

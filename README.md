@@ -68,8 +68,14 @@ kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağ
   "Hazırlamaya başla", "Kargoya ver", "Teslim edildi" ve "İade kaydı aç"
   adımları sayfada canlı uygulanır (sayaçlar ve menü rozeti güncellenir);
   sunucu olmadığı için kaydedilmez. Doğrudan bağlantı: `siparisler.html#EA-10496`.
-- Müşteriler, kargo, iade, mesajlar, ürün listesi, kampanya, finans ve
-  raporlar modülleri geliştirme aşamasındadır.
+- **Müşteriler:** müşteri kartları; etiketler veriden otomatik hesaplanır
+  (**sadık** = 3+ sipariş, **yeni** = ilk siparişi son 30 günde, **sorunlu** =
+  iade ya da açık şikayet). Etikete göre sekmeler, ad / il / e-posta / telefon
+  araması, sıralama, CSV dışa aktarma. Müşteri kartında iletişim (e-posta ve
+  arama bağlantıları), sipariş geçmişi (Siparişler modülüne bağlı), vitrindeki
+  iletişim formundan gelen talepler ve ekip notları bulunur.
+- Kargo, iade, mesajlar, ürün listesi, kampanya, finans ve raporlar modülleri
+  geliştirme aşamasındadır.
 
 ### Genel
 

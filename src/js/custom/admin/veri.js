@@ -9,6 +9,7 @@
 import urunler from '../../../data/urunler.json';
 import siparislerHam from '../../../data/siparisler.json';
 import talepler from '../../../data/talepler.json';
+import musterilerHam from '../../../data/musteriler.json';
 
 export { urunler, talepler };
 
@@ -46,6 +47,44 @@ export const DURUMLAR = {
   iade: { ad: 'İade / değişim', sinif: 'status-red' }
 };
 export const durumRozeti = (d) => `<span class="status ${DURUMLAR[d]?.sinif || ''}">${esc(DURUMLAR[d]?.ad || d)}</span>`;
+
+// ── Müşteriler ──────────────────────────────────────────────────────────────
+//  musteriler.json yalnızca iletişim bilgisini ve listedeki siparişlerden
+//  ÖNCEKİ geçmişin özetini tutar; sayılar ve etiketler buradan hesaplanır.
+export const YENI_MUSTERI_GUN = 30;
+export const SADIK_SIPARIS = 3;
+export const ETIKETLER = {
+  sadik: { ad: 'Sadık', sinif: 'status-green', aciklama: `${SADIK_SIPARIS} ve üzeri sipariş` },
+  yeni: { ad: 'Yeni', sinif: 'status-blue', aciklama: `ilk siparişi son ${YENI_MUSTERI_GUN} günde` },
+  sorunlu: { ad: 'Sorunlu', sinif: 'status-red', aciklama: 'iade ya da açık şikayet var' }
+};
+export const etiketRozeti = (e) => `<span class="status ${ETIKETLER[e].sinif}">${ETIKETLER[e].ad}</span>`;
+
+export const musteriBul = (ad) => musterilerHam.find((m) => m.ad === ad);
+
+export function musteriOzeti(m) {
+  const sip = siparisler.filter((s) => s.musteri === m.ad);
+  const harcama = m.onceki.harcama + sip.filter((s) => s.durum !== 'iade').reduce((t, s) => t + s.toplam, 0);
+  const siparisSayisi = m.onceki.siparis + sip.length;
+  const sinir = new Date(BUGUN);
+  sinir.setDate(sinir.getDate() - YENI_MUSTERI_GUN);
+  const talep = talepler.filter((t) => t.ad === m.ad);
+  const etiketler = [];
+  if (siparisSayisi >= SADIK_SIPARIS) {etiketler.push('sadik');}
+  if (new Date(m.ilkSiparis) >= sinir) {etiketler.push('yeni');}
+  if (sip.some((s) => s.durum === 'iade') || talep.some((t) => t.tur === 'sikayet' && t.durum === 'acik')) {etiketler.push('sorunlu');}
+  return {
+    ...m,
+    siparisler: sip,
+    siparisSayisi,
+    harcama: Math.round(harcama * 100) / 100,
+    ortSepet: siparisSayisi ? harcama / siparisSayisi : 0,
+    sonSiparis: sip[0]?.tarih || '',
+    talepler: talep,
+    etiketler
+  };
+}
+export const musteriler = musterilerHam.map(musteriOzeti);
 
 /** Normal akış (iade bu akışın dışında, teslimden sonra açılır). */
 export const DURUM_AKISI = ['yeni', 'hazirlaniyor', 'kargoda', 'teslim'];
@@ -91,6 +130,8 @@ export const ikon = {
   kargo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
   acik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   sepet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.5 11a2 2 0 01-2 1.7h-7a2 2 0 01-2-1.7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+  kisi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg>',
+  kalp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/></svg>',
   stok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'
 };
 

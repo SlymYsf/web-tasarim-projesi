@@ -221,7 +221,7 @@ html.cekmece-acik { overflow: hidden; }
 .siparis-not { margin: 0; padding: 10px 12px; border-left: 3px solid var(--brand, var(--primary)); background: var(--bg-surface-secondary); border-radius: 0 8px 8px 0; font-size: 13px; color: var(--text); }
 .siparis-musteri { margin-bottom: 8px; }
 .siparis-musteri .cell-avatar, .siparis-notlar .cell-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.siparis-blok [data-musteri-ara] { margin-top: 8px; }
+.siparis-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .siparis-notlar { margin: 0 0 8px; padding: 0; }
 .siparis-tablo { min-width: 860px; }
 .siparis-no, .siparis-tablo td:nth-child(4) { white-space: nowrap; }
@@ -230,3 +230,43 @@ html.cekmece-acik { overflow: hidden; }
 // yana genişletmesin: kutu konumlandırma kapsayıcısı olur.
 [data-siparisler] .table-responsive { position: relative; }
 .siparis-kalemler tfoot th, .siparis-kalemler tfoot td { background: none; text-transform: none; letter-spacing: normal; font-size: 13px; }
+
+// ── Müşteriler modülü ───────────────────────────────────────────────────────
+// Kart: şablonun .contact-card'ı (av, name, role, stats). Burada ızgara,
+// tıklanabilirlik ve <dl> düzeni var.
+.musteri-izgara { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.musteri-kart { transition: border-color 150ms, box-shadow 150ms, transform 150ms; }
+.musteri-kart:hover { border-color: var(--primary); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); transform: translateY(-2px); }
+.musteri-kart.is-acik { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-lt); }
+@media (prefers-reduced-motion: reduce) { .musteri-kart, .musteri-kart:hover { transition: none; transform: none; } }
+.musteri-kart .av { width: 52px; height: 52px; font-size: 17px; }
+.musteri-kart .name { margin: 0; }
+.musteri-ad { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.musteri-ad:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.musteri-ad:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.musteri-etiketler { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 22px; margin-bottom: 12px; }
+.musteri-kart .stats, .musteri-stats { margin: 0; }
+.musteri-kart .stats > div, .musteri-stats > div { display: flex; flex-direction: column-reverse; align-items: center; }
+.musteri-kart .stats dd, .musteri-stats dd { margin: 0; font-size: 13px; font-weight: 700; color: var(--text); }
+.musteri-kart .stats dt { font-weight: 400; }
+
+.musteri-ust { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.musteri-ust__av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 700; flex-shrink: 0; }
+.musteri-ust__metin { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.musteri-ust .siparis-dugmeler { margin-top: 10px; }
+.musteri-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 4px;
+  padding: 12px; border-radius: 10px; background: var(--bg-surface-secondary); font-size: 11.5px; color: var(--text-muted); text-align: center;
+}
+.musteri-stats dd { font-size: 14px; }
+.musteri-gecmis { list-style: none; margin: 0; padding: 0; }
+.musteri-gecmis li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid var(--border-color-light); font-size: 13px;
+}
+.musteri-gecmis li:last-child { border-bottom: 0; }
+.musteri-gecmis .musteri-gecmis__onceki { display: block; color: var(--text-secondary); }
+.musteri-talep { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-color); text-underline-offset: 2px; }
+.musteri-talep:hover { color: var(--primary); }
+.order-info-row a.value { color: var(--primary); }
+.musteri-stats__not { display: block; font-size: 10.5px; }

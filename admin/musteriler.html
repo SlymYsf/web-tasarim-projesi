@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Müşteriler | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: müşteri kartları, sipariş geçmişi, talepler ve notlar.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,34 +15,82 @@
 <body data-shell="crm" data-page="musteriler">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-musteriler>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Satış</div>
+        <div class="page-pretitle">Satış · göstermelik veri</div>
         <h1 class="page-title">Müşteriler</h1>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-outline" data-musteri-csv>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v10M5 8l3 3 3-3M2 14h12"/></svg>
+          CSV indir
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Müşteri kartları: iletişim, toplam harcama, sipariş sayısı</li>
-          <li>Etiketler: sadık / yeni / sorunlu</li>
-          <li>Sipariş geçmişi ve notlar</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+  <!-- Özet kartları -->
+  <div class="row col-4" data-musteri-ozet aria-label="Müşteri özeti"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Bu ay sipariş veren müşteriler</h2>
+        <div class="card-subtitle" data-musteri-sayi aria-live="polite"></div>
       </div>
     </div>
+
+    <div class="siparis-filtre" role="search" aria-label="Müşterileri filtrele">
+      <fieldset class="siparis-filtre__durum">
+        <legend class="sr-only">Etikete göre</legend>
+        <div class="segmented" data-musteri-etiketler></div>
+      </fieldset>
+      <div class="siparis-filtre__alanlar">
+        <div class="search-box">
+          <svg class="s-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <input type="search" data-musteri-ara placeholder="Ad, il, e-posta veya telefon ara…" aria-label="Müşteri ara: ad, il, e-posta veya telefon">
+        </div>
+        <select class="form-control" data-musteri-sira aria-label="Sıralama">
+          <option value="son">Son sipariş (yeni önce)</option>
+          <option value="harcama">Toplam harcama</option>
+          <option value="siparis">Sipariş sayısı</option>
+          <option value="ad">Ada göre (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <ul class="musteri-izgara" data-musteri-kartlar aria-label="Müşteri kartları"></ul>
+      <div class="empty-state" data-musteri-bos hidden>
+        <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+        <div class="empty-state-title">Bu filtrelere uyan müşteri yok</div>
+        <div class="empty-state-text">Aramayı kısaltmayı ya da başka bir etiket seçmeyi deneyin.</div>
+        <div class="empty-state-actions"><button type="button" class="btn btn-outline btn-sm" data-musteri-temizle>Filtreleri temizle</button></div>
+      </div>
+    </div>
+    <div class="card-footer tablo-alt siparis-dipnot" data-etiket-aciklama></div>
   </div>
 
 </div>
 </main>
+
+<!-- Müşteri kartı ayrıntısı: şablonun "drawer" bileşeni -->
+<div class="drawer-backdrop" data-musteri-perde></div>
+<aside class="drawer siparis-cekmece" data-musteri-cekmece role="dialog" aria-modal="true" aria-labelledby="musteri-cekmece-baslik" hidden>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="musteri-cekmece-baslik">Müşteri</h2>
+    <button type="button" class="drawer-close" data-musteri-kapat aria-label="Müşteri kartını kapat"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  </div>
+  <div class="drawer-body" data-musteri-ayrinti></div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-outline" data-musteri-onceki>← Önceki</button>
+    <button type="button" class="btn btn-outline" data-musteri-sonraki>Sonraki →</button>
+    <button type="button" class="btn btn-primary" data-musteri-kapat>Kapat</button>
+  </div>
+</aside>
 
 </body>
 </html>

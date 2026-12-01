@@ -42,6 +42,9 @@ if (document.querySelector('[data-panel-ozet]')) {
 if (document.querySelector('[data-siparisler]')) {
   import('./admin/siparisler.js').then((m) => m.initSiparisler());
 }
+if (document.querySelector('[data-musteriler]')) {
+  import('./admin/musteriler.js').then((m) => m.initMusteriler());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));
