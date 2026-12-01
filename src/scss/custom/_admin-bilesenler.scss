@@ -410,3 +410,16 @@ html.cekmece-acik { overflow: hidden; }
 .cubuk-liste__iz { height: 8px; border-radius: 4px; background: var(--bg-surface-secondary); overflow: hidden; }
 .cubuk-liste__iz span { display: block; height: 100%; border-radius: 4px; background: var(--brand, var(--primary)); }
 .siparis-cekmece .drawer-title:focus { outline: none; } .siparis-cekmece .drawer-title:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+// ── Kampanya & kupon ────────────────────────────────────────────────────────
+[data-kampanya] .table-responsive { position: relative; }
+.kampanya-tablo { min-width: 860px; }
+.kampanya-tablo td { vertical-align: top; }
+.kampanya-kod { padding: 1px 6px; border-radius: 4px; background: var(--bg-surface-secondary); color: var(--text); font-weight: 600; }
+.kampanya-duyuru { display: inline-block; margin-top: 2px; color: var(--primary); text-decoration: underline; }
+.kampanya-iz { margin-top: 6px; max-width: 120px; }
+.kampanya-tablo tr.is-yeni > td { background: var(--primary-lt); }
+.kupon-form .form-group { margin: 0; }
+.kupon-kod { display: flex; flex-wrap: wrap; gap: 8px; }
+.kupon-kod .form-control { flex: 1 1 140px; text-transform: uppercase; }
+.kupon-kod .form-error { flex-basis: 100%; }

@@ -60,6 +60,9 @@ if (document.querySelector('[data-kargo]')) {
 if (document.querySelector('[data-iade]')) {
   import('./admin/iade.js').then((m) => m.initIade());
 }
+if (document.querySelector('[data-kampanya]')) {
+  import('./admin/kampanya.js').then((m) => m.initKampanya());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

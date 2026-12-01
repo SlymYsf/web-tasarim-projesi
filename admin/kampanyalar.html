@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kampanya & kupon | {{marka}} Satıcı Paneli</title>
+<title>Kampanya &amp; kupon | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: sepet kampanyaları ve indirim kuponları.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,28 +15,108 @@
 <body data-shell="crm" data-page="kampanyalar">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-kampanya>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Katalog</div>
-        <h1 class="page-title">Kampanya & kupon</h1>
+        <div class="page-pretitle">Katalog · göstermelik veri</div>
+        <h1 class="page-title">Kampanya &amp; kupon</h1>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="duyuru-form.html">Kampanya duyurusu yaz</a>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
+  <div class="row col-4" data-kampanya-ozet aria-label="Kampanya özeti"></div>
+
+  <div class="row col-8-4">
     <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>İndirim kodları: oran, geçerlilik tarihi, kullanım sayısı</li>
-          <li>Kategori ya da ürün bazlı kampanyalar</li>
-          <li>Kampanyanın vitrine duyuru olarak eklenmesi</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+      <div class="card-header">
+        <div><h2 class="card-title">Kampanyalar ve kuponlar</h2><div class="card-subtitle" data-kampanya-sayi aria-live="polite"></div></div>
+      </div>
+      <div class="siparis-filtre" role="search" aria-label="Kampanyaları filtrele">
+        <fieldset class="siparis-filtre__durum">
+          <legend class="sr-only">Duruma göre</legend>
+          <div class="segmented" data-kampanya-durumlar></div>
+        </fieldset>
+        <div class="siparis-filtre__alanlar">
+          <select class="form-control" data-kampanya-tur aria-label="Türe göre">
+            <option value="">Tüm türler</option>
+            <option value="otomatik">Sepet kampanyası (kodsuz)</option>
+            <option value="kupon">Kupon kodu</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Kampanya tablosu (yatay kaydırılabilir)">
+          <table class="table kampanya-tablo">
+            <caption class="sr-only">Kampanyalar ve kupon kodları; indirim, koşul, tarih ve kullanım</caption>
+            <thead><tr><th scope="col">Kampanya</th><th scope="col">İndirim</th><th scope="col">Koşul</th><th scope="col">Tarih</th><th scope="col">Kullanım</th><th scope="col">Durum</th><th scope="col"><span class="sr-only">İşlem</span></th></tr></thead>
+            <tbody data-kampanya-satirlar></tbody>
+          </table>
+        </div>
+        <div class="empty-state" data-kampanya-bos hidden><div class="empty-state-title">Bu filtreye uyan kampanya yok</div></div>
+      </div>
+      <div class="card-footer tablo-alt siparis-dipnot">Kodsuz kampanyalar sepette otomatik uygulanır ve vitrinde bir duyuruyla duyurulur. Durdurma, etkinleştirme ve yeni kuponlar sayfada canlı çalışır ama kaydedilmez (sunucu yok).</div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Yeni kupon</h2><div class="card-subtitle">Kod ve koşulları belirleyin</div></div></div>
+        <div class="card-body">
+          <form class="siparis-form kupon-form" data-kupon-form novalidate data-demo-submit="false" aria-label="Yeni kupon formu">
+            <div class="form-group">
+              <label class="form-label" for="k-kod">Kupon kodu <span class="required" aria-hidden="true">*</span></label>
+              <div class="kupon-kod">
+                <input class="form-control cell-mono" id="k-kod" name="kod" maxlength="16" autocomplete="off" aria-describedby="k-kod-yardim" placeholder="ör. BAHAR15">
+                <button type="button" class="btn btn-outline btn-sm" data-kod-uret>Kod üret</button>
+              </div>
+              <div class="form-help" id="k-kod-yardim">4–16 karakter; büyük harf ve rakam.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="k-ad">Açıklama <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="k-ad" name="ad" maxlength="60" placeholder="ör. Bahar indirimi">
+            </div>
+            <div class="form-row siparis-form__satir">
+              <div class="form-group">
+                <label class="form-label" for="k-indirim">İndirim türü</label>
+                <select class="form-control" id="k-indirim" name="indirim">
+                  <option value="yuzde">Yüzde (%)</option>
+                  <option value="tutar">Tutar (TL)</option>
+                  <option value="kargo">Ücretsiz kargo</option>
+                </select>
+              </div>
+              <div class="form-group" data-deger-grup>
+                <label class="form-label" for="k-deger">Değer <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="k-deger" name="deger" type="number" inputmode="decimal" min="1" step="1">
+              </div>
+            </div>
+            <div class="form-row siparis-form__satir">
+              <div class="form-group">
+                <label class="form-label" for="k-alt">En az sepet (TL)</label>
+                <input class="form-control" id="k-alt" name="altLimit" type="number" inputmode="decimal" min="0" step="1" value="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="k-limit">Kullanım limiti</label>
+                <input class="form-control" id="k-limit" name="limit" type="number" inputmode="numeric" min="0" step="1" value="0" aria-describedby="k-limit-yardim">
+                <div class="form-help" id="k-limit-yardim">0 = sınırsız</div>
+              </div>
+            </div>
+            <div class="form-row siparis-form__satir">
+              <div class="form-group">
+                <label class="form-label" for="k-bas">Başlangıç <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="k-bas" name="baslangic" type="date">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="k-bit">Bitiş <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="k-bit" name="bitis" type="date">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Kuponu oluştur</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
