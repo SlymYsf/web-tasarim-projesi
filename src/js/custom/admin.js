@@ -51,6 +51,9 @@ if (document.querySelector('[data-mesajlar]')) {
 if (document.querySelector('[data-urun-listesi]')) {
   import('./admin/urun-listesi.js').then((m) => m.initUrunListesi());
 }
+if (document.querySelector('[data-duyuru-listesi]')) {
+  import('./admin/duyuru-listesi.js').then((m) => m.initDuyuruListesi());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

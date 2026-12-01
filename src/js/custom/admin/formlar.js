@@ -16,7 +16,7 @@
 import { showToast } from '../../../v4/toast.js';
 import { esc, urunler, urunBul } from './veri.js';
 import { MENU } from '../site-config.js';
-import { duyurular, turAdi, kisaTarih, esc as vitrinEsc } from '../data.js';
+import { duyurular, duyuruBul, turAdi, kisaTarih, esc as vitrinEsc } from '../data.js';
 import { SAYFALAR } from './sayfa-alanlari.js';
 
 // ── Dosya türleri ───────────────────────────────────────────────────────────
@@ -155,17 +155,20 @@ const KAYIT = {
   duyuru(form, depo) {
     const v = (n) => form.elements[n]?.value.trim() || '';
     const kapak = depo.get(form.elements.kapak)?.files[0];
+    const mevcut = duyuruBul(form.dataset.duzenlenen || '');
+    const kalanEkler = mevcut ? mevcut.ekler.filter((_, i) => form.querySelector(`[data-mevcut-ek="${i}"]`)?.checked) : [];
     return {
       dosya: 'src/data/duyurular.json',
       kayit: {
-        id: slug(v('baslik')),
+        id: mevcut?.id || slug(v('baslik')),
         tarih: v('tarih'),
         tur: v('tur'),
         baslik: v('baslik'),
         ozet: v('ozet'),
         icerik: paragraflar(v('icerik')),
-        gorsel: kapak ? { src: `duyurular/${kapak.name}`, alt: v('kapakAlt') } : null,
+        gorsel: kapak ? { src: `duyurular/${kapak.name}`, alt: v('kapakAlt') } : mevcut?.gorsel ? { ...mevcut.gorsel, alt: v('kapakAlt') || mevcut.gorsel.alt } : null,
         ekler: [
+          ...kalanEkler,
           ...dosyaMeta(depo, form.elements.pdf, 'pdf'),
           ...dosyaMeta(depo, form.elements.word, 'word'),
           ...dosyaMeta(depo, form.elements.resim, 'resim')
@@ -230,6 +233,32 @@ const KAYIT = {
 };
 
 // ── Özel davranışlar ────────────────────────────────────────────────────────
+function duyuruFormuHazirla(form) {
+  // Düzenleme modu: duyuru-form.html?id=<duyuru id> → mevcut duyuruyla doldur
+  const d = duyuruBul(new URLSearchParams(window.location.search).get('id') || '');
+  if (!d) {return;}
+  form.dataset.duzenlenen = d.id;
+  form.setAttribute('aria-label', 'Duyuru düzenleme formu');
+  const h1 = document.querySelector('.page-title');
+  if (h1) {h1.textContent = `Duyuruyu düzenle: ${d.baslik}`;}
+  document.title = document.title.replace(/^[^|]*/, 'Duyuruyu düzenle ');
+  const set = (n, val) => { if (form.elements[n]) {form.elements[n].value = val ?? '';} };
+  set('baslik', d.baslik); set('tur', d.tur); set('tarih', d.tarih); set('ozet', d.ozet);
+  set('icerik', d.icerik.join('\n\n')); set('kapakAlt', d.gorsel?.alt || '');
+  const kutu = form.querySelector('[data-mevcut-dosyalar]');
+  if (kutu && (d.gorsel || d.ekler.length)) {
+    kutu.hidden = false;
+    kutu.querySelector('[data-mevcut-kapak]').innerHTML = d.gorsel
+      ? `<img src="${import.meta.env.BASE_URL}images/${esc(d.gorsel.src)}" alt="${esc(d.gorsel.alt)}" width="96" height="72"><span class="tablo-alt">Mevcut kapak — yeni görsel seçerseniz değişir.</span>`
+      : '<span class="tablo-alt">Kapak görseli yok.</span>';
+    kutu.querySelector('[data-mevcut-ekler]').innerHTML = d.ekler.length
+      ? d.ekler.map((e, i) => `<li><label class="form-check"><input type="checkbox" data-mevcut-ek="${i}" checked> <span class="dosya__tur dosya__tur--${esc(e.tur)}">${esc(TURLER[e.tur]?.ad || e.tur)}</span> <span>${esc(e.ad)}</span> <span class="tablo-alt">${esc(e.boyut || '')}</span></label></li>`).join('')
+      : '<li class="tablo-alt">Ek dosya yok.</li>';
+  }
+  const vitrin = document.querySelector('[data-vitrin-link]');
+  if (vitrin) { vitrin.href = `../vitrin/duyurular.html#d-${encodeURIComponent(d.id)}`; vitrin.hidden = false; }
+}
+
 function urunFormuHazirla(form) {
   // Kategori listesi vitrin menüsünden (tek kaynak)
   const kat = form.elements.kategori;
@@ -424,8 +453,11 @@ export function initPanelFormu(form) {
         </li>`).join('')}</ul>`;
     }
   }
+  if (ad === 'duyuru') {duyuruFormuHazirla(form);}
   if (ad === 'urun') {urunFormuHazirla(form);}
   if (ad === 'sayfa') {sayfaFormuHazirla(form);}
+  // Düzenleme modunda alanlar sonradan doldu → karakter sayaçlarını güncelle
+  form.querySelectorAll('[data-sayac]').forEach((el) => el.dispatchEvent(new Event('input')));
 
   const alanlar = () => [...form.querySelectorAll('input:not([type="hidden"]):not([type="button"]), select, textarea')]
     .filter((el) => el.name && !el.closest('[data-ozellik-satir]'));

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duyurular | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: vitrindeki duyurular, kampanyalar ve fırsatlar.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="duyurular">
+
+<main class="main">
+<div class="page-wrapper" data-duyuru-listesi>
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">Vitrin içeriği · göstermelik veri</div>
+        <h1 class="page-title">Duyurular</h1>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="../vitrin/duyurular.html" target="_blank" rel="noopener">Vitrinde gör<span class="sr-only"> (yeni sekmede açılır)</span></a>
+        <a class="btn btn-primary" href="duyuru-form.html">+ Duyuru ekle</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row col-4" data-duyuru-ozet aria-label="Duyuru özeti"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Yayındaki duyurular</h2>
+        <div class="card-subtitle" data-duyuru-sayi aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="siparis-filtre" role="search" aria-label="Duyuruları filtrele">
+      <fieldset class="siparis-filtre__durum">
+        <legend class="sr-only">Türe göre</legend>
+        <div class="segmented" data-duyuru-turler></div>
+      </fieldset>
+      <div class="siparis-filtre__alanlar">
+        <div class="search-box">
+          <svg class="s-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <input type="search" data-duyuru-ara placeholder="Başlık veya içerik ara…" aria-label="Duyuru ara">
+        </div>
+      </div>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Duyuru tablosu (yatay kaydırılabilir)">
+        <table class="table duyuru-tablo">
+          <caption class="sr-only">Duyurular, en yeniden en eskiye (vitrindeki sırayla aynı)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tarih</th>
+              <th scope="col">Duyuru</th>
+              <th scope="col">Tür</th>
+              <th scope="col">Ekler</th>
+              <th scope="col">Vitrinde</th>
+              <th scope="col"><span class="sr-only">İşlem</span></th>
+            </tr>
+          </thead>
+          <tbody data-duyuru-satirlar></tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-duyuru-bos hidden>
+        <div class="empty-state-title">Bu filtrelere uyan duyuru yok</div>
+      </div>
+    </div>
+    <div class="card-footer tablo-alt siparis-dipnot">
+      Sıra vitrindekiyle aynıdır (en yeniden en eskiye). Ana sayfada en yeni 5 duyuru gösterilir; tümü "Duyurular" sayfasında listelenir.
+    </div>
+  </div>
+
+</div>
+</main>
+
+</body>
+</html>

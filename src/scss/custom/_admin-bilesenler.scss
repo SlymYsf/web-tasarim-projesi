@@ -351,3 +351,17 @@ html.cekmece-acik { overflow: hidden; }
 .urun-yer, .urun-islem { display: flex; flex-wrap: wrap; gap: 6px; }
 .urun-islem { justify-content: flex-end; }
 .urun-dusuk-filtre { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; white-space: nowrap; }
+
+// ── Duyurular ───────────────────────────────────────────────────────────────
+[data-duyuru-listesi] .table-responsive { position: relative; }
+.duyuru-tablo { min-width: 900px; }
+.duyuru-tablo td { vertical-align: middle; }
+.duyuru-tablo__tarih { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duyuru-tablo__bos { width: 56px; height: 42px; flex-shrink: 0; border-radius: 8px; background: var(--bg-surface-secondary); border: 1px dashed var(--border-color); }
+.duyuru-tablo td:nth-child(2) .tablo-alt { max-width: 380px; }
+.mevcut-dosyalar { margin-bottom: 14px; padding: 12px; border-radius: 10px; background: var(--bg-surface-secondary); }
+.mevcut-dosyalar .form-label { margin-bottom: 8px; }
+.mevcut-dosyalar__kapak { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.mevcut-dosyalar__kapak img { border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color); }
+.mevcut-dosyalar__ekler { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; }
+.mevcut-dosyalar__ekler .form-check { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }

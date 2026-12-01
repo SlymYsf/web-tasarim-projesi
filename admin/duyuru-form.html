@@ -23,7 +23,10 @@
         <div class="page-pretitle">Vitrin içeriği</div>
         <h1 class="page-title">Yeni duyuru</h1>
       </div>
-      <a class="btn btn-outline" href="../vitrin/duyurular.html" target="_blank" rel="noopener">Vitrindeki duyurular<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      <div class="panel-hizli">
+        <a class="btn btn-outline" href="duyurular.html">← Duyuru listesi</a>
+        <a class="btn btn-outline" href="../vitrin/duyurular.html" target="_blank" rel="noopener" data-vitrin-link>Vitrinde gör<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      </div>
     </div>
   </div>
 
@@ -75,6 +78,13 @@
 
           <fieldset class="panel-fieldset">
             <legend>Görsel ve ekler</legend>
+            <div class="mevcut-dosyalar" data-mevcut-dosyalar hidden>
+              <p class="form-label">Bu duyurudaki mevcut dosyalar</p>
+              <div class="mevcut-dosyalar__kapak" data-mevcut-kapak></div>
+              <ul class="mevcut-dosyalar__ekler" data-mevcut-ekler aria-label="Mevcut ekler (işareti kaldırılan ek silinir)"></ul>
+              <p class="form-help">İşaretini kaldırdığınız ek kayıttan çıkarılır; yeni dosyaları aşağıdan ekleyebilirsiniz.</p>
+            </div>
+            
 
             <div class="form-row">
               <div class="form-group">

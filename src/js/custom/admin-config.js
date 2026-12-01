@@ -60,7 +60,13 @@ export const ADMIN_NAV = [
   {
     label: 'Vitrin içeriği',
     items: [
-      { key: 'duyuru-form', href: 'duyuru-form.html', text: 'Duyuru ekle', icon: 'bell' },
+      {
+        text: 'Duyurular', icon: 'bell',
+        children: [
+          { key: 'duyurular', href: 'duyurular.html', text: 'Duyuru listesi' },
+          { key: 'duyuru-form', href: 'duyuru-form.html', text: 'Duyuru ekle / düzenle' }
+        ]
+      },
       { key: 'sayfa-icerikleri', href: 'sayfa-icerikleri.html', text: 'Sayfa içerikleri', icon: 'pages' }
     ]
   },
