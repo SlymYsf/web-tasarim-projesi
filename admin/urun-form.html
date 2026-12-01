@@ -64,6 +64,17 @@
                 <div class="form-help" id="u-eski-yardim">Doluysa vitrinde üstü çizili gösterilir ve indirim yüzdesi hesaplanır.</div>
               </div>
             </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="u-maliyet">Birim maliyet (TL) <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="u-maliyet" name="maliyet" type="number" inputmode="decimal" min="0" max="100000" step="0.01" required aria-required="true" data-kucuktur="fiyat" data-kucuktur-mesaj="Birim maliyet, satış fiyatından küçük olmalı." aria-describedby="u-maliyet-yardim">
+                <div class="form-help" id="u-maliyet-yardim">Malzeme + ambalaj. Vitrinde görünmez; kâr marjı ve finans raporu için.</div>
+              </div>
+              <div class="form-group">
+                <span class="form-label" id="u-marj-etiket">Kâr marjı</span>
+                <output class="marj-gosterge" data-marj for="u-fiyat u-maliyet" aria-labelledby="u-marj-etiket" aria-live="polite">—</output>
+              </div>
+            </div>
             <div class="form-group">
               <label class="form-label" for="u-kisa">Kısa açıklama <span class="required" aria-hidden="true">*</span></label>
               <textarea class="form-control" id="u-kisa" name="kisa" rows="2" required aria-required="true" minlength="20" maxlength="200" data-sayac="u-kisa-sayac" aria-describedby="u-kisa-yardim u-kisa-sayac"></textarea>

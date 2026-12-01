@@ -17,6 +17,7 @@ import { showToast } from '../../../v4/toast.js';
 import { esc, urunler, urunBul } from './veri.js';
 import { MENU } from '../site-config.js';
 import { duyurular, turAdi, kisaTarih, esc as vitrinEsc } from '../data.js';
+import { SAYFALAR } from './sayfa-alanlari.js';
 
 // ── Dosya türleri ───────────────────────────────────────────────────────────
 const TURLER = {
@@ -84,7 +85,7 @@ function alanDogrula(alan, dosyaDeposu) {
   if (alan.dataset.kucuktur) {
     const diger = alan.form.querySelector(`[name="${alan.dataset.kucuktur}"]`);
     if (diger?.value && Number(v) >= Number(diger.value)) {
-      return `${etiket}, ${diger.dataset.etiket || 'eski fiyattan'} küçük olmalı.`;
+      return alan.dataset.kucukturMesaj || `${etiket}, ${diger.dataset.etiket || 'eski fiyattan'} küçük olmalı.`;
     }
   }
   return '';
@@ -189,6 +190,7 @@ const KAYIT = {
         kategori: v('kategori'),
         fiyat: Number(v('fiyat')),
         eskiFiyat: v('eskiFiyat') ? Number(v('eskiFiyat')) : null,
+        maliyet: Number(v('maliyet')),
         stok: Number(v('stok')),
         puan: mevcut?.puan ?? 0,
         yorumSayisi: mevcut?.yorumSayisi ?? 0,
@@ -203,17 +205,27 @@ const KAYIT = {
   },
 
   sayfa(form, depo) {
-    const sayfa = form.elements.sayfa.value;
+    const key = form.elements.sayfa.value;
+    const tanim = SAYFALAR.find((x) => x.key === key);
     const bolumler = {};
-    form.querySelectorAll(`[data-sayfa-bolum="${sayfa}"] [name]`).forEach((el) => {
+    form.querySelectorAll(`[data-sayfa-bolum="${key}"] [name]`).forEach((el) => {
+      const tur = el.dataset.alanTuru;
       if (el.type === 'file') {
         const f = depo.get(el)?.files[0];
         if (f) {bolumler[el.name] = `icerik/${f.name}`;}
+      } else if (tur === 'metin') {
+        bolumler[el.name] = paragraflar(el.value);
+      } else if (tur === 'kunye') {
+        bolumler[el.name] = el.value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+          const i = l.indexOf(':');
+          return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : [l, ''];
+        });
       } else {
-        bolumler[el.name] = el.tagName === 'TEXTAREA' ? paragraflar(el.value) : el.value.trim();
+        bolumler[el.name] = el.value.trim();
       }
     });
-    return { dosya: `vitrin/${sayfa}.html`, kayit: { sayfa, guncelleme: new Date().toISOString().slice(0, 10), bolumler } };
+    const dosyalar = [...new Set(tanim.bolumler.flatMap((b) => b.alanlar.map((a) => `vitrin/${a.kaynak || tanim.kaynak}`)))];
+    return { dosya: dosyalar.join(', '), kayit: { sayfa: key, guncelleme: new Date().toISOString().slice(0, 10), bolumler } };
   }
 };
 
@@ -244,6 +256,22 @@ function urunFormuHazirla(form) {
     form.querySelector('[data-ozellik-ekle]').focus();
   });
 
+  // Kâr marjı: (fiyat − maliyet) / fiyat — yazdıkça güncellenir
+  const marj = form.querySelector('[data-marj]');
+  const marjYaz = () => {
+    const f = Number(form.elements.fiyat.value);
+    const m = Number(form.elements.maliyet.value);
+    if (!marj) {return;}
+    if (!f || form.elements.maliyet.value === '' || m >= f) {
+      marj.textContent = '—';
+      return;
+    }
+    const kar = f - m;
+    marj.textContent = `%${Math.round((kar / f) * 100)} · adet başı ${new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(kar)} kâr`;
+  };
+  form.elements.fiyat.addEventListener('input', marjYaz);
+  form.elements.maliyet?.addEventListener('input', marjYaz);
+
   // Slider alanları yalnızca "slider'da göster" işaretliyken görünür ve zorunlu
   const sl = form.elements.slider;
   const slAlan = form.querySelector('[data-slider-alanlari]');
@@ -259,7 +287,7 @@ function urunFormuHazirla(form) {
     if (h1) {h1.textContent = `Ürünü düzenle: ${u.ad}`;}
     document.querySelector('.breadcrumb .current')?.replaceChildren(document.createTextNode('Ürünü düzenle'));
     const set = (n, val) => { if (form.elements[n] !== undefined && form.elements[n] !== null && val !== undefined && val !== null) {form.elements[n].value = val;} };
-    set('ad', u.ad); set('kategori', u.kategori); set('fiyat', u.fiyat); set('eskiFiyat', u.eskiFiyat ?? '');
+    set('ad', u.ad); set('kategori', u.kategori); set('fiyat', u.fiyat); set('eskiFiyat', u.eskiFiyat ?? ''); set('maliyet', u.maliyet ?? '');
     set('stok', u.stok); set('kisa', u.kisa); set('aciklama', u.aciklama.join('\n\n'));
     set('gorselAlt', u.gorseller[0]?.alt);
     u.ozellikler.forEach(([a, b]) => satirEkle(a, b));
@@ -277,6 +305,45 @@ function urunFormuHazirla(form) {
     satirEkle(); satirEkle();
   }
   slGuncelle();
+  marjYaz();
+}
+
+/** Sayfa formunun seçeneklerini ve alanlarını sayfa-alanlari.js'ten üretir. */
+function sayfaAlanlariniCiz(form) {
+  const sec = form.elements.sayfa;
+  sec.innerHTML = SAYFALAR.map((x) => `<option value="${x.key}">${esc(x.ad)}</option>`).join('');
+  const alanHtml = (sayfa, a) => {
+    const id = `s-${sayfa.key}-${a.ad}`;
+    if (a.tur === 'gorsel') {
+      return `<div class="form-group">
+        <span class="form-label" id="${id}-etiket">${esc(a.etiket)}</span>
+        <label class="dropzone dropzone--kucuk" for="${id}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>
+          <span class="hint">Görsel seçin ya da sürükleyin</span>
+          <span class="sub">JPG, PNG, WEBP, SVG · en fazla 5 MB</span>
+          <input class="sr-only" type="file" id="${id}" name="${a.ad}" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,image/*" data-turler="resim" data-max-mb="5" aria-labelledby="${id}-etiket">
+        </label>
+        <ul class="dosya-liste" data-dosya-liste="${id}" aria-live="polite"></ul>
+      </div>`;
+    }
+    const yardimMetni = a.yardim || (a.tur === 'metin' && (a.satir || 0) > 3 ? 'Paragrafları boş bir satırla ayırın.' : '');
+    const yardim = yardimMetni ? `<div class="form-help" id="${id}-yardim">${esc(yardimMetni)}</div>` : '';
+    const ortak = `class="form-control" id="${id}" name="${a.ad}" data-alan-turu="${a.tur}" required aria-required="true" minlength="${a.min}" maxlength="${a.max}"${yardimMetni ? ` aria-describedby="${id}-yardim"` : ''}`;
+    const giris = a.tur === 'satir'
+      ? `<input ${ortak}>`
+      : `<textarea ${ortak} rows="${a.satir || (a.tur === 'lead' ? 2 : 4)}"></textarea>`;
+    return `<div class="form-group">
+      <label class="form-label" for="${id}">${esc(a.etiket)} <span class="required" aria-hidden="true">*</span></label>
+      ${giris}${yardim}
+    </div>`;
+  };
+  form.querySelector('[data-sayfa-alanlari]').innerHTML = SAYFALAR.map((x) => `
+    ${x.not ? `<p class="form-not" data-sayfa-bolum="${x.key}" hidden>${esc(x.not)}</p>` : ''}
+    ${x.bolumler.map((b) => `
+      <fieldset class="panel-fieldset" data-sayfa-bolum="${x.key}" hidden>
+        <legend>${esc(b.baslik)}</legend>
+        ${b.alanlar.map((a) => alanHtml(x, a)).join('')}
+      </fieldset>`).join('')}`).join('');
 }
 
 async function sayfaFormuHazirla(form) {
@@ -284,35 +351,44 @@ async function sayfaFormuHazirla(form) {
   // (panel ve vitrin aynı içeriği gösterir — "şu an yayındaki metin").
   const sec = form.elements.sayfa;
   const onizle = form.querySelector('[data-onizle]');
+  const besler = document.querySelector('[data-sayfa-besler]');
   const bolumGoster = () => {
+    const tanim = SAYFALAR.find((x) => x.key === sec.value);
     form.querySelectorAll('[data-sayfa-bolum]').forEach((b) => { b.hidden = b.dataset.sayfaBolum !== sec.value; });
-    if (onizle) {onizle.href = `../vitrin/${sec.value}.html`;}
+    if (onizle) {onizle.href = `../vitrin/${tanim.kaynak}`;}
+    if (besler) {besler.innerHTML = tanim.besler.map((m) => `<li>${m}</li>`).join('') + (tanim.not ? `<li>${esc(tanim.not)}</li>` : '');}
   };
   sec.addEventListener('change', bolumGoster);
+  const ilk = new URLSearchParams(window.location.search).get('sayfa');
+  if (SAYFALAR.some((x) => x.key === ilk)) {sec.value = ilk;}
   bolumGoster();
 
-  const doldur = async (sayfa, eslesme) => {
-    try {
-      const html = await (await fetch(`../vitrin/${sayfa}.html`)).text();
-      const d = new DOMParser().parseFromString(html, 'text/html');
-      for (const [ad, secici, tur] of eslesme) {
-        const el = form.querySelector(`[data-sayfa-bolum="${sayfa}"] [name="${ad}"]`);
-        const kaynak = tur === 'paragraf' ? [...d.querySelectorAll(secici)] : d.querySelector(secici);
-        if (!el || !kaynak) {continue;}
-        el.value = tur === 'paragraf' ? kaynak.map((p) => p.textContent.trim()).join('\n\n') : kaynak.textContent.trim();
-      }
-    } catch { /* çevrimdışı vb. — alanlar boş kalır */ }
+  const belgeler = new Map();
+  const belge = (yol) => {
+    if (!belgeler.has(yol)) {
+      belgeler.set(yol, fetch(`../vitrin/${yol}`).then((r) => r.text()).then((h) => new DOMParser().parseFromString(h, 'text/html')).catch(() => null));
+    }
+    return belgeler.get(yol);
   };
-  await doldur('hakkimizda', [
-    ['hikayeBaslik', '#h-hikaye'],
-    ['hikayeMetin', '#h-hikaye ~ p', 'paragraf']
-  ]);
-  await doldur('misyon-vizyon', [
-    ['misyonBaslik', '#h-misyon'],
-    ['misyonMetin', '#h-misyon ~ p', 'paragraf'],
-    ['vizyonBaslik', '#h-vizyon'],
-    ['vizyonMetin', '#h-vizyon ~ p', 'paragraf']
-  ]);
+  const ddMetni = (dd) => [...dd.childNodes].map((n) => (n.nodeName === 'BR' ? ', ' : n.textContent)).join('').trim();
+  for (const x of SAYFALAR) {
+    for (const a of x.bolumler.flatMap((b) => b.alanlar)) {
+      if (a.tur === 'gorsel') {continue;}
+      const d = await belge(a.kaynak || x.kaynak);
+      const el = form.querySelector(`#s-${x.key}-${a.ad}`);
+      if (!d || !el) {continue;}
+      if (a.tur === 'lead') {
+        el.value = d.body.dataset.lead || '';
+      } else if (a.tur === 'metin') {
+        el.value = [...d.querySelectorAll(a.secici)].map((p) => p.textContent.trim()).join('\n\n');
+      } else if (a.tur === 'kunye') {
+        el.value = [...d.querySelectorAll(a.secici)].map((k) => `${k.querySelector('dt')?.textContent.trim()}: ${ddMetni(k.querySelector('dd'))}`).join('\n');
+      } else {
+        el.value = d.querySelector(a.secici)?.textContent.trim() || '';
+      }
+    }
+  }
+  form.querySelectorAll('[data-sayac]').forEach((el) => el.dispatchEvent(new Event('input')));
 }
 
 // ── Ana bağlayıcı ───────────────────────────────────────────────────────────
@@ -323,6 +399,7 @@ export function initPanelFormu(form) {
   const ozet = document.querySelector(`[data-hata-ozeti="${ad}"]`);
   const sonuc = document.querySelector(`[data-form-sonuc="${ad}"]`);
   const depo = new Map();
+  if (ad === 'sayfa') {sayfaAlanlariniCiz(form);} // alanlar önce üretilir (dosya alanı kurulumu için)
   const dosyaAlanlari = [...form.querySelectorAll('input[type="file"][data-turler]')].map((i) => dosyaAlaniKur(i, depo));
 
   // Karakter sayaçları

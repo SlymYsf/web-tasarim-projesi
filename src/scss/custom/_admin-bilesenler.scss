@@ -333,3 +333,21 @@ html.cekmece-acik { overflow: hidden; }
   .talep-kok.reader-open .inbox-reader { display: flex; }
   .talep-geri { display: inline-flex; }
 }
+.form-not { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--bg-surface-secondary); font-size: 13px; color: var(--text-secondary); }
+.marj-gosterge { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: var(--radius, 8px); background: var(--bg-surface-secondary); font-weight: 600; color: var(--text); font-size: 13.5px; }
+
+// ── Ürün & stok listesi ─────────────────────────────────────────────────────
+[data-urun-listesi] .table-responsive { position: relative; }
+.urun-tablo { min-width: 980px; }
+.urun-tablo td { vertical-align: middle; }
+.urun-tablo__gorsel { border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0; }
+.urun-tablo__ad { color: var(--text); text-decoration: none; }
+.urun-tablo__ad:hover { color: var(--primary); text-decoration: underline; }
+.urun-tablo td:first-child .tablo-alt { max-width: 280px; }
+.stok-ayar { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.stok-ayar .btn { min-width: 30px; justify-content: center; padding-inline: 0; }
+.stok-ayar__deger { min-width: 28px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.stok-ayar__deger.is-dusuk { color: var(--red); }
+.urun-yer, .urun-islem { display: flex; flex-wrap: wrap; gap: 6px; }
+.urun-islem { justify-content: flex-end; }
+.urun-dusuk-filtre { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; white-space: nowrap; }

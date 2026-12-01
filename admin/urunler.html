@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ürün & stok listesi | {{marka}} Satıcı Paneli</title>
+<title>Ürün &amp; stok listesi | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: ürün kataloğu, stok, fiyat ve kâr marjı.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,29 +15,79 @@
 <body data-shell="crm" data-page="urunler">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-urun-listesi>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Katalog</div>
-        <h1 class="page-title">Ürün & stok listesi</h1>
+        <div class="page-pretitle">Katalog · göstermelik veri</div>
+        <h1 class="page-title">Ürün &amp; stok listesi</h1>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-outline" data-urun-csv>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v10M5 8l3 3 3-3M2 14h12"/></svg>
+          CSV indir
+        </button>
+        <a class="btn btn-primary" href="urun-form.html">+ Ürün ekle</a>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Tüm ürünler: fiyat, stok, kâr marjı</li>
-          <li>Düşük stok uyarı eşiği</li>
-          <li>"Düzenle" ile ürün formuna geçiş</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+  <div class="row col-4" data-urun-ozet aria-label="Katalog özeti"></div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Katalog</h2>
+        <div class="card-subtitle" data-urun-sayi aria-live="polite"></div>
       </div>
+    </div>
+
+    <div class="siparis-filtre" role="search" aria-label="Ürünleri filtrele">
+      <fieldset class="siparis-filtre__durum">
+        <legend class="sr-only">Kategoriye göre</legend>
+        <div class="segmented" data-urun-kategoriler></div>
+      </fieldset>
+      <div class="siparis-filtre__alanlar">
+        <div class="search-box">
+          <svg class="s-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+          <input type="search" data-urun-ara placeholder="Ürün adı ara…" aria-label="Ürün ara">
+        </div>
+        <label class="form-check urun-dusuk-filtre"><input type="checkbox" data-urun-dusuk> <span>Yalnız düşük stok</span></label>
+        <select class="form-control" data-urun-sira aria-label="Sıralama">
+          <option value="ad">Ada göre (A–Z)</option>
+          <option value="stok">Stok (azdan çoğa)</option>
+          <option value="fiyat">Fiyat (yüksekten)</option>
+          <option value="marj">Kâr marjı (yüksekten)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Ürün tablosu (yatay kaydırılabilir)">
+        <table class="table urun-tablo">
+          <caption class="sr-only">Ürünler: fiyat, maliyet, kâr marjı, stok ve vitrindeki yeri</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ürün</th>
+              <th scope="col">Kategori</th>
+              <th scope="col" class="sag">Fiyat</th>
+              <th scope="col" class="sag">Maliyet · marj</th>
+              <th scope="col">Stok</th>
+              <th scope="col">Vitrinde</th>
+              <th scope="col"><span class="sr-only">İşlem</span></th>
+            </tr>
+          </thead>
+          <tbody data-urun-satirlar></tbody>
+        </table>
+      </div>
+      <div class="empty-state" data-urun-bos hidden>
+        <div class="empty-state-title">Bu filtrelere uyan ürün yok</div>
+        <div class="empty-state-actions"><button type="button" class="btn btn-outline btn-sm" data-urun-temizle>Filtreleri temizle</button></div>
+      </div>
+    </div>
+    <div class="card-footer tablo-alt siparis-dipnot">
+      Stok düğmeleri sayfada canlı çalışır ama kaydedilmez (sunucu yok). Ürünün bütün bilgileri (vitrindeki slider ve detay sayfası dahil) "Düzenle" ile açılan formdan yönetilir.
     </div>
   </div>
 
