@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raporlar | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: en çok satan ürünler, ciro trendi, satış kanalları ve müşteri kazanımı.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,31 +15,31 @@
 <body data-shell="crm" data-page="raporlar">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-raporlar>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Finans & rapor</div>
-        <h1 class="page-title">Raporlar</h1>
+        <div class="page-pretitle">Finans &amp; rapor · göstermelik veri</div>
+        <h1 class="page-title">Raporlar — 2026</h1>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-outline" data-rapor-yazdir>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4z"/></svg>
+          Yazdır / PDF
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>En çok satan ürünler</li>
-          <li>Aylık ciro trendi ve satış kanalı dağılımı</li>
-          <li>Müşteri kazanım grafiği (ECharts)</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
-      </div>
-    </div>
+  <div class="row col-4" data-rapor-ozet aria-label="Rapor özeti"></div>
+
+  <div class="card rapor-icgoru">
+    <div class="card-header"><div><h2 class="card-title">Öne çıkanlar</h2><div class="card-subtitle">Verilerden otomatik çıkarılır</div></div></div>
+    <div class="card-body"><ul class="besleme-liste" data-rapor-icgoru></ul></div>
   </div>
+
+  <div class="row col-2 rapor-izgara" data-rapor-grafikler></div>
 
 </div>
 </main>

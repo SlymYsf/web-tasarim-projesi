@@ -1,0 +1,14 @@
+{
+  "yil": 2026,
+  "not": "Aylık ciro ve kanal payları istatistikler.json'dan okunur. Aylık sipariş toplamı (580) Rakamlarla sayfasındaki 2026 sipariş sayısıyla, ürün adetlerinin kategori payları (%41 / %37 / %22) kategori grafiğiyle aynıdır.",
+  "urunSatis": {
+    "seramik-kupa-toprak": 190,
+    "orgu-bere-hardal": 146,
+    "soya-mumu-lavanta": 262,
+    "makrome-duvar-susu": 42,
+    "hediye-kutusu-dogum-gunu": 84,
+    "isim-kolye-gumus": 96
+  },
+  "aylikSiparis": [48, 58, 51, 43, 60, 39, 30, 33, 47, 69, 102],
+  "yeniMusteri": [22, 28, 24, 19, 31, 17, 12, 14, 23, 48, 74]
+}

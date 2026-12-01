@@ -433,3 +433,29 @@ html.cekmece-acik { overflow: hidden; }
 .finans-tablo tr.is-zarar > * { background: var(--red-lt); }
 .finans-tablo tr.is-zarar td:nth-last-child(2) { color: #b91c1c; }
 [data-theme='dark'] .finans-tablo tr.is-zarar td:nth-last-child(2) { color: #ff8a80; }
+
+// ── Raporlar ────────────────────────────────────────────────────────────────
+.rapor-icgoru { margin-bottom: var(--space-4, 16px); }
+.rapor-icgoru .besleme-liste { gap: 10px; }
+.rapor-grafik { height: 300px; }
+.rapor-tablo { margin-top: 10px; font-size: 13px; }
+.rapor-tablo summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+.rapor-tablo .tablo-kutu { margin-top: 8px; overflow-x: auto; }
+.rapor-tablo table { margin: 0; }
+.rapor-tablo tbody th { text-align: left; font-weight: 500; color: var(--text); }
+
+// Yazdırma görünümü (Raporlar "Yazdır / PDF"): yalnızca içerik
+@media print {
+  body[data-panel='crm'] .sidebar,
+  body[data-panel='crm'] .topbar,
+  body[data-panel='crm'] .footer,
+  body[data-panel='crm'] .skip-link,
+  body[data-panel='crm'] .page-actions,
+  body[data-panel='crm'] .toast-host { display: none !important; }
+  body[data-panel='crm'] .main { margin: 0 !important; padding: 0 !important; }
+  body[data-panel='crm'] .card { break-inside: avoid; box-shadow: none; }
+  .rapor-tablo { display: none; }
+}
+// Izgara içindeki kartlar geniş tablodan dolayı yana taşmasın (min-width: auto tuzağı)
+.panel-yan > * { min-width: 0; }
+[data-kargo] .card-header { flex-wrap: wrap; gap: 8px; }

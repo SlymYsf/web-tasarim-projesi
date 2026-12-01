@@ -66,6 +66,9 @@ if (document.querySelector('[data-kampanya]')) {
 if (document.querySelector('[data-finans]')) {
   import('./admin/finans.js').then((m) => m.initFinans());
 }
+if (document.querySelector('[data-raporlar]')) {
+  import('./admin/raporlar.js').then((m) => m.initRaporlar());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

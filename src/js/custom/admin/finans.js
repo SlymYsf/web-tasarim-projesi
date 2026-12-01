@@ -82,7 +82,7 @@ function grafikleriCiz() {
     const d = echarts.init(dagEl);
     d.setOption({
       textStyle: t.textStyle,
-      color: [r.birincil, r.vurgu, r.mavi, r.sari, r.yesil, r.gri, r.marka],
+      color: [r.birincil, r.vurgu, r.mavi, r.sari, r.yesil, r.gri, '#0891b2'],
       tooltip: { ...t.tooltip, trigger: 'item', formatter: ({ name, value, percent }) => `${esc(name)}: ${fiyat(value)} (%${percent})` },
       legend: { bottom: 0, type: 'scroll', textStyle: { color: r.metin } },
       series: [{ type: 'pie', radius: ['48%', '72%'], center: ['50%', '42%'], label: { show: false }, itemStyle: { borderColor: r.zemin, borderWidth: 2, borderRadius: 4 }, data: dagilim }]
