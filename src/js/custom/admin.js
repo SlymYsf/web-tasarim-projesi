@@ -57,6 +57,9 @@ if (document.querySelector('[data-duyuru-listesi]')) {
 if (document.querySelector('[data-kargo]')) {
   import('./admin/kargo.js').then((m) => m.initKargo());
 }
+if (document.querySelector('[data-iade]')) {
+  import('./admin/iade.js').then((m) => m.initIade());
+}
 const formlar = document.querySelectorAll('[data-panel-form]');
 if (formlar.length) {
   import('./admin/formlar.js').then((m) => formlar.forEach((f) => m.initPanelFormu(f)));

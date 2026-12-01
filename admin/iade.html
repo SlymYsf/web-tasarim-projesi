@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İade & değişim | {{marka}} Satıcı Paneli</title>
+<title>İade &amp; değişim | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: iade ve değişim talepleri, sebepleri ve çözümleri.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,34 +15,75 @@
 <body data-shell="crm" data-page="iade">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-iade>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Satış</div>
-        <h1 class="page-title">İade & değişim</h1>
+        <div class="page-pretitle">Satış · göstermelik veri</div>
+        <h1 class="page-title">İade &amp; değişim</h1>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="../vitrin/birimlerimiz/kargo-lojistik.html" target="_blank" rel="noopener">Vitrindeki iade kuralları<span class="sr-only"> (yeni sekmede açılır)</span></a>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
+  <div class="row col-4" data-iade-ozet aria-label="İade özeti"></div>
+
+  <div class="row col-8-4">
     <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>İade talepleri: sebep, ürün, fotoğraf</li>
-          <li>Çözüm durumu: değişim / ücret iadesi / onarım</li>
-          <li>14 günlük iade süresi takibi</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+      <div class="card-header">
+        <div><h2 class="card-title">İade ve değişim kayıtları</h2><div class="card-subtitle" data-iade-sayi aria-live="polite"></div></div>
+      </div>
+      <div class="siparis-filtre" role="search" aria-label="İade kayıtlarını filtrele">
+        <fieldset class="siparis-filtre__durum">
+          <legend class="sr-only">Duruma göre</legend>
+          <div class="segmented" data-iade-durumlar></div>
+        </fieldset>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="İade tablosu (yatay kaydırılabilir)">
+          <table class="table siparis-tablo iade-tablo">
+            <caption class="sr-only">İade ve değişim kayıtları; ayrıntı için kayıt numarasına tıklayın</caption>
+            <thead><tr><th scope="col">Kayıt</th><th scope="col">Müşteri · sipariş</th><th scope="col">Ürün</th><th scope="col">Sebep</th><th scope="col">Çözüm</th><th scope="col">Durum</th></tr></thead>
+            <tbody data-iade-satirlar></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer tablo-alt siparis-dipnot">İade süresi teslimden itibaren 14 gündür. Durum değişiklikleri sayfada canlı uygulanır ama kaydedilmez (sunucu yok).</div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Sebeplere göre</h2><div class="card-subtitle">2026 · tüm kayıtlar</div></div></div>
+        <div class="card-body" data-iade-sebepler></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Çözümlere göre</h2></div></div>
+        <div class="card-body" data-iade-cozumler></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">İadelerden öğrendiklerimiz</h2></div></div>
+        <div class="card-body" data-iade-dersler></div>
       </div>
     </div>
   </div>
 
 </div>
 </main>
+
+<div class="drawer-backdrop" data-iade-perde></div>
+<aside class="drawer siparis-cekmece" data-iade-cekmece role="dialog" aria-modal="true" aria-labelledby="iade-cekmece-baslik" hidden>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="iade-cekmece-baslik" tabindex="-1">İade kaydı</h2>
+    <button type="button" class="drawer-close" data-iade-kapat aria-label="İade kaydını kapat"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  </div>
+  <div class="drawer-body" data-iade-ayrinti></div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-primary" data-iade-kapat>Kapat</button>
+  </div>
+</aside>
 
 </body>
 </html>

@@ -10,6 +10,7 @@ import urunler from '../../../data/urunler.json';
 import siparislerHam from '../../../data/siparisler.json';
 import talepler from '../../../data/talepler.json';
 import musterilerHam from '../../../data/musteriler.json';
+import iadeler from '../../../data/iadeler.json';
 import { TALEP_TURLERI as TALEP_TURLERI_AD } from '../talep-eposta.js';
 
 export { urunler, talepler };
@@ -175,3 +176,6 @@ export function statKart({ etiket, deger, alt, ikonAd, renk, uyari }) {
       </div>
     </div>`;
 }
+
+/** Bir siparişin iade/değişim kaydı (iadeler.json). */
+export const iadeKaydi = (siparisNo) => iadeler.find((x) => x.siparis === siparisNo) || null;

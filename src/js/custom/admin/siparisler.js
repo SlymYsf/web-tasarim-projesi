@@ -15,7 +15,7 @@ import { showToast } from '../../../v4/toast.js';
 import {
   siparisler, talepler, DURUMLAR, DURUM_AKISI, ODEME, KARGO_FIRMALARI, IADE_SEBEPLERI,
   BUGUN, UCRETSIZ_KARGO_ESIGI, fiyat, tarihSaat, tarihUzun, esc, urunBul, durumRozeti,
-  kisaltma, sadelestir, teslimSuresi, statKart, musteriBul
+  kisaltma, sadelestir, teslimSuresi, statKart, musteriBul, iadeKaydi
 } from './veri.js';
 import { cekmeceKur, hataGoster, hataTemizle, notlarHtml, csvIndir, csvPara, simdi } from './ortak.js';
 
@@ -204,6 +204,7 @@ function iadeKutusu(s) {
       <strong>İade / değişim süreci açık</strong>
       <div class="order-info-row"><span class="label">Sebep</span><span class="value">${esc(s.iade.sebep)}</span></div>
       <div class="order-info-row"><span class="label">Çözüm</span><span class="value">${esc(s.iade.cozum)}</span></div>
+      ${iadeKaydi(s.no) ? `<div class="order-info-row"><span class="label">İade kaydı</span><a class="value" href="iade.html#${encodeURIComponent(iadeKaydi(s.no).no)}">${esc(iadeKaydi(s.no).no)}</a></div>` : ''}
       ${talep ? `<div class="order-info-row"><span class="label">Müşteri talebi</span><a class="value" href="mesajlar.html#${encodeURIComponent(talep.no)}">${esc(talep.no)} — ${esc(talep.baslik)}</a></div>` : ''}
     </div>`;
 }

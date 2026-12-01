@@ -400,3 +400,13 @@ html.cekmece-acik { overflow: hidden; }
 .kargo-firma th, .kargo-firma td { padding-inline: 0 !important; }
 .kargo-firma td + td, .kargo-firma th + th { padding-left: 10px !important; }
 .kargo-firma tbody th { text-align: left; font-weight: 500; color: var(--text); }
+
+// ── İade & değişim ──────────────────────────────────────────────────────────
+[data-iade] .table-responsive { position: relative; }
+.iade-tablo { min-width: 820px; }
+.iade-akis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cubuk-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cubuk-liste__ust { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text); margin-bottom: 4px; }
+.cubuk-liste__iz { height: 8px; border-radius: 4px; background: var(--bg-surface-secondary); overflow: hidden; }
+.cubuk-liste__iz span { display: block; height: 100%; border-radius: 4px; background: var(--brand, var(--primary)); }
+.siparis-cekmece .drawer-title:focus { outline: none; } .siparis-cekmece .drawer-title:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
