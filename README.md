@@ -52,12 +52,25 @@ kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağ
 - **Gösterge paneli:** günün siparişleri ve cirosu, kargoya hazırlanacaklar,
   düşük stok uyarısı, aylık ciro ve satış kanalı grafikleri, son siparişler,
   vitrinden gelen talepler. Tüm sayılar veriden hesaplanır.
-- **Duyuru ekleme formu:** başlık, tür, tarih, özet, içerik ve **PDF, Word,
-  resim** yükleme alanları (sürükle-bırak, dosya türü ve boyut denetimi).
-- **Ürün ekle / düzenle formu:** slider ve ürün detay sayfasını besleyen tüm
-  alanlar; mevcut bir ürün `?id=` ile düzenleme modunda açılır.
-- **Sayfa içerikleri:** Hakkımızda ve Misyon-Vizyon metinleri; alanlar
-  yayındaki vitrin sayfasından okunur.
+**Vitrin içeriğinin yönetimi** — vitrindeki her sayfanın içeriği panelden girilir:
+
+- **Duyurular:** vitrinle aynı sırada (yeniden eskiye) liste, ana sayfadaki ilk
+  beşin işareti. **Duyuru formu:** başlık, tür, tarih, özet, içerik ve **PDF,
+  Word, resim** yükleme alanları (sürükle-bırak, dosya türü ve boyut denetimi);
+  mevcut duyuru `?id=` ile düzenlenir, ekleri tek tek çıkarılabilir.
+- **Ürün & stok listesi:** kategori, fiyat, maliyet, **kâr marjı**, stok
+  (düşük stok uyarısı, +/− düğmeleri), slider / öne çıkan işaretleri, CSV.
+  **Ürün formu:** slider ve ürün detay sayfasını besleyen tüm alanlar, birim
+  maliyet ve canlı kâr marjı; mevcut ürün `?id=` ile düzenlenir.
+- **Sayfa içerikleri:** ana sayfa, Hakkımızda, Misyon-Vizyon, Ürünlerimiz ve üç
+  kategori sayfası, Birimlerimiz ve üç birim sayfası (başlık, metin, birim
+  künyesi, görsel). Alanlar yayındaki vitrin sayfasından okunur.
+- **Site & iletişim ayarları:** marka, kısa tanıtım, adres, telefon, e-posta,
+  çalışma saatleri, **Google Harita konumu** (önizlemeli), müşteri ilişkileri
+  temsilcisi, sosyal medya ve tasarımcı bilgileri (header, footer, İletişim).
+- **Rakamlarla verileri:** 12 sayaç ve 5 grafiğin verisi; kategori/kanal
+  paylarının %100 etmesi, yıllık sipariş toplamının sayaçla aynı olması gibi
+  **tutarlılık kuralları** yazarken denetlenir.
 - Formlar sunucuya istek göndermez; vitrinin veri dosyalarıyla **aynı yapıda**
   bir kayıt üretip gösterir ("bu alan vitrinde şurayı besler").
 - **Siparişler:** duruma göre sekmeler (sayılarıyla), Türkçe karaktere duyarsız
@@ -83,8 +96,25 @@ kullanıcı adı **`Süleyman`**, şifre **`1234`** (göstermelik giriş, aşağ
   kaydedilir ya da `mailto:` ile e-posta programında açılır. Temsilciye giden
   e-posta, formun ürettiği biçimin aynısıyla gösterilir (tek kaynak:
   `src/js/custom/talep-eposta.js`).
-- Kargo, iade, ürün listesi, kampanya, finans ve raporlar modülleri geliştirme
-  aşamasındadır.
+- **Kargo & gönderi:** kargoya hazırlanacaklar (bölge, teslim süresi, kargo
+  ücreti), gönderi takibi (takip numarası kopyalama, bölgeye göre tahmini teslim,
+  "bugün bekleniyor" / "gecikti" uyarısı), firmalara göre kargo maliyeti.
+- **İade & değişim:** 2026 iade kayıtları, iade oranı, geri ödenen tutar,
+  ortalama çözüm süresi, sebep ve çözüm dağılımı, **14 günlük süre kontrolü**,
+  iadelerden çıkarılan süreç iyileştirmeleri; sipariş, talep ve müşteri kartıyla
+  bağlantılı.
+- **Kampanya & kupon:** kodsuz sepet kampanyaları (vitrindeki duyurularıyla
+  bağlantılı) ve kupon kodları; tarihten hesaplanan durum (planlı / aktif /
+  limit doldu / bitti), kullanım çubuğu, durdurma, yeni kupon formu (kod biçimi,
+  benzersizlik, tarih sırası denetimi).
+- **Finans:** 2026 aylık ciro, yedi gider kalemi ve **net kâr** (gelir-gider
+  grafiği, gider dağılımı, zarar eden ayları işaretleyen tablo, ürünlere göre
+  brüt marj, CSV).
+- **Raporlar:** en çok satan ürünler, aylık ciro trendi, satış kanalı dağılımı,
+  müşteri kazanımı (ECharts); her grafiğin verisi tablo olarak açılır, verilerden
+  otomatik "öne çıkanlar" çıkarılır, yazdırma / PDF görünümü vardır.
+- Panel sayfaları birbirine bağlıdır: bir sipariş müşteri kartına, talebe, iade
+  kaydına ve kargo takibine; bir talep siparişe ve müşteriye götürür.
 
 ### Genel
 
@@ -125,7 +155,7 @@ HTML5 · SCSS · JavaScript (framework kullanılmadan) · [Vite 8](https://vite.
 
 ```
 vitrin/                 Mağaza vitrini (15 sayfa)
-admin/                  Satıcı paneli (13 sayfa)
+admin/                  Satıcı paneli (17 sayfa)
 src/js/custom/          Vitrin ve panelin JavaScript kodu
   components/           Slider, duyurular, ürünler, iletişim, istatistikler
   admin/                Panel gösterge paneli ve form motoru
@@ -133,7 +163,8 @@ src/scss/custom/        Vitrin ve panelin stilleri
 src/data/               Göstermelik veriler (ürünler, duyurular, siparişler…)
 public/images/urunler/  Ürün illüstrasyonları (SVG)
 vite.site.config.js     Şablonun Vite yapılandırmasını genişleten proje ayarı
-production/             Şablonun orijinal demo sayfaları
+production/             Şablonun orijinal demo sayfaları (yayına girmez;
+                        gerekirse SABLON_DEMO=1 npm run build)
 ```
 
 ## Yerelde çalıştırma

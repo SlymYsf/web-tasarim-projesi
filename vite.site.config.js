@@ -42,7 +42,15 @@ export default defineConfig((env) => {
       ...base.build,
       rollupOptions: {
         ...base.build.rollupOptions,
-        input: { ...base.build.rollupOptions.input, ...discoverSiteEntries() }
+        // Teslim edilen site yalnızca vitrin/ ve admin/ sayfalarından oluşur.
+        // Şablonun 58 İngilizce demo sayfası (production/) depoda dokunulmadan
+        // durur ama yayına girmez; gerekirse: SABLON_DEMO=1 npm run build
+        input: {
+          ...(process.env.SABLON_DEMO === '1' ? base.build.rollupOptions.input : {}),
+          ...discoverSiteEntries()
+        },
+        // Şablonun bundle analiz raporu (dist/stats.html) yayına çıkmasın.
+        plugins: (base.build.rollupOptions.plugins || []).filter((p) => p?.name !== 'visualizer')
       }
     },
     server: { ...base.server, open: '/vitrin/index.html' },
