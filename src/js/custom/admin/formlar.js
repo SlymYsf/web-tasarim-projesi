@@ -15,7 +15,7 @@
 
 import { showToast } from '../../../v4/toast.js';
 import { esc, urunler, urunBul } from './veri.js';
-import { MENU } from '../site-config.js';
+import { MENU, SITE } from '../site-config.js';
 import { duyurular, duyuruBul, turAdi, kisaTarih, esc as vitrinEsc } from '../data.js';
 import { SAYFALAR } from './sayfa-alanlari.js';
 
@@ -76,6 +76,15 @@ function alanDogrula(alan, dosyaDeposu) {
   if (alan.required && !v) {return `${etiket} zorunludur.`;}
   if (!v) {return '';}
   if (alan.minLength > 0 && v.length < alan.minLength) {return `${etiket} en az ${alan.minLength} karakter olmalı (şu an ${v.length}).`;}
+  if (alan.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {return `${etiket}: geçerli bir e-posta adresi yazın (ör. ad@alanadi.com).`;}
+  if (alan.type === 'url') {
+    try {
+      if (!/^https?:$/.test(new URL(v).protocol)) {throw new Error('protokol');}
+    } catch {
+      return `${etiket}: "https://" ile başlayan geçerli bir adres yazın.`;
+    }
+  }
+  if (alan.pattern && !new RegExp(`^(?:${alan.pattern})$`).test(v)) {return alan.dataset.desenMesaj || `${etiket} biçimi geçersiz.`;}
   if (alan.type === 'number') {
     const n = Number(v);
     if (Number.isNaN(n)) {return `${etiket} bir sayı olmalı.`;}
@@ -207,6 +216,25 @@ const KAYIT = {
     };
   },
 
+  site(form) {
+    const v = (n) => form.elements[n]?.value.trim() || '';
+    const rakam = v('phone').replace(/[^0-9+]/g, '');
+    return {
+      dosya: 'src/js/custom/site-config.js → SITE',
+      kayit: {
+        brand: v('brand'),
+        brandShort: v('brandShort'),
+        tagline: v('tagline'),
+        intro: v('intro'),
+        contact: { address: v('address'), phone: v('phone'), phoneHref: `tel:${rakam}`, email: v('email'), hours: v('hours') },
+        harita: { sorgu: v('haritaSorgu'), zoom: Number(v('haritaZoom')) },
+        musteriIliskileri: { unvan: v('miUnvan'), eposta: v('miEposta'), yanitSuresi: v('miYanitSuresi') },
+        social: SITE.social.map((x) => ({ key: x.key, label: x.label, handle: v(`sosyal-${x.key}-handle`), href: v(`sosyal-${x.key}-href`) })),
+        designer: { name: v('tAd'), studentNo: v('tNo'), school: v('tOkul'), course: v('tDers') }
+      }
+    };
+  },
+
   sayfa(form, depo) {
     const key = form.elements.sayfa.value;
     const tanim = SAYFALAR.find((x) => x.key === key);
@@ -233,6 +261,44 @@ const KAYIT = {
 };
 
 // ── Özel davranışlar ────────────────────────────────────────────────────────
+/** Site ayarları: sosyal medya satırları üretilir, alanlar yayındaki SITE ile dolar. */
+function siteAlanlariniCiz(form) {
+  form.querySelector('[data-sosyal-alanlar]').innerHTML = SITE.social.map((x) => `
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="st-s-${x.key}-h">${esc(x.label)} — kullanıcı adı <span class="required" aria-hidden="true">*</span></label>
+        <input class="form-control" id="st-s-${x.key}-h" name="sosyal-${x.key}-handle" required aria-required="true" minlength="2" maxlength="40">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="st-s-${x.key}-u">${esc(x.label)} — adres <span class="required" aria-hidden="true">*</span></label>
+        <input class="form-control" id="st-s-${x.key}-u" name="sosyal-${x.key}-href" type="url" required aria-required="true" maxlength="120">
+      </div>
+    </div>`).join('');
+}
+function siteFormuHazirla(form) {
+  const doldur = () => {
+    const set = (n, val) => { if (form.elements[n]) {form.elements[n].value = val ?? '';} };
+    set('brand', SITE.brand); set('brandShort', SITE.brandShort); set('tagline', SITE.tagline); set('intro', SITE.intro);
+    set('address', SITE.contact.address); set('phone', SITE.contact.phone); set('email', SITE.contact.email); set('hours', SITE.contact.hours);
+    set('haritaSorgu', SITE.harita.sorgu); set('haritaZoom', SITE.harita.zoom);
+    set('miUnvan', SITE.musteriIliskileri.unvan); set('miEposta', SITE.musteriIliskileri.eposta); set('miYanitSuresi', SITE.musteriIliskileri.yanitSuresi);
+    SITE.social.forEach((x) => { set(`sosyal-${x.key}-handle`, x.handle); set(`sosyal-${x.key}-href`, x.href); });
+    set('tAd', SITE.designer.name); set('tNo', SITE.designer.studentNo); set('tOkul', SITE.designer.school); set('tDers', SITE.designer.course);
+    form.querySelectorAll('[data-sayac]').forEach((el) => el.dispatchEvent(new Event('input')));
+  };
+  doldur();
+  // "Geri al" (reset) → alanlar boşalmasın, yayındaki ayarlara dönsün
+  form.addEventListener('reset', () => setTimeout(doldur));
+
+  // Harita önizlemesi — vitrindeki İletişim sayfasıyla aynı embed adresi
+  const kutu = form.querySelector('[data-harita-kutu]');
+  form.querySelector('[data-harita-onizle]').addEventListener('click', () => {
+    const q = encodeURIComponent(form.elements.haritaSorgu.value.trim() || SITE.harita.sorgu);
+    const z = Math.min(20, Math.max(3, Number(form.elements.haritaZoom.value) || SITE.harita.zoom));
+    kutu.innerHTML = `<iframe title="Harita önizlemesi" src="https://maps.google.com/maps?q=${q}&z=${z}&hl=tr&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  });
+}
+
 function duyuruFormuHazirla(form) {
   // Düzenleme modu: duyuru-form.html?id=<duyuru id> → mevcut duyuruyla doldur
   const d = duyuruBul(new URLSearchParams(window.location.search).get('id') || '');
@@ -429,6 +495,7 @@ export function initPanelFormu(form) {
   const sonuc = document.querySelector(`[data-form-sonuc="${ad}"]`);
   const depo = new Map();
   if (ad === 'sayfa') {sayfaAlanlariniCiz(form);} // alanlar önce üretilir (dosya alanı kurulumu için)
+  if (ad === 'site') {siteAlanlariniCiz(form);}
   const dosyaAlanlari = [...form.querySelectorAll('input[type="file"][data-turler]')].map((i) => dosyaAlaniKur(i, depo));
 
   // Karakter sayaçları
@@ -456,6 +523,7 @@ export function initPanelFormu(form) {
   if (ad === 'duyuru') {duyuruFormuHazirla(form);}
   if (ad === 'urun') {urunFormuHazirla(form);}
   if (ad === 'sayfa') {sayfaFormuHazirla(form);}
+  if (ad === 'site') {siteFormuHazirla(form);}
   // Düzenleme modunda alanlar sonradan doldu → karakter sayaçlarını güncelle
   form.querySelectorAll('[data-sayac]').forEach((el) => el.dispatchEvent(new Event('input')));
 

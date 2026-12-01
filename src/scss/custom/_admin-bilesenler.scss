@@ -365,3 +365,9 @@ html.cekmece-acik { overflow: hidden; }
 .mevcut-dosyalar__kapak img { border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color); }
 .mevcut-dosyalar__ekler { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; }
 .mevcut-dosyalar__ekler .form-check { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+
+// ── Site ayarları ───────────────────────────────────────────────────────────
+.harita-onizleme { display: grid; gap: 10px; justify-items: start; margin-bottom: 14px; }
+.harita-onizleme__kutu { width: 100%; }
+.harita-onizleme__kutu:empty { display: none; }
+.harita-onizleme__kutu iframe { width: 100%; height: 260px; border: 1px solid var(--border-color); border-radius: 10px; }

@@ -67,7 +67,8 @@ export const ADMIN_NAV = [
           { key: 'duyuru-form', href: 'duyuru-form.html', text: 'Duyuru ekle / düzenle' }
         ]
       },
-      { key: 'sayfa-icerikleri', href: 'sayfa-icerikleri.html', text: 'Sayfa içerikleri', icon: 'pages' }
+      { key: 'sayfa-icerikleri', href: 'sayfa-icerikleri.html', text: 'Sayfa içerikleri', icon: 'pages' },
+      { key: 'site-ayarlari', href: 'site-ayarlari.html', text: 'Site & iletişim ayarları', icon: 'settings' }
     ]
   },
   {

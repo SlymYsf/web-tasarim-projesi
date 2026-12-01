@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site &amp; iletişim ayarları | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: marka, iletişim, harita, sosyal medya ve footer bilgileri.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="/src/js/custom/admin.js"></script>
+</head>
+<body data-shell="crm" data-page="site-ayarlari">
+
+<main class="main">
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="page-header-row">
+      <div>
+        <div class="page-pretitle">Vitrin içeriği</div>
+        <h1 class="page-title">Site &amp; iletişim ayarları</h1>
+      </div>
+      <div class="panel-hizli">
+        <a class="btn btn-outline" href="../vitrin/iletisim.html" target="_blank" rel="noopener">İletişim sayfası<span class="sr-only"> (yeni sekmede açılır)</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row col-8-4">
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Ayarları düzenle</h2><div class="card-subtitle">Alanlar sitenin şu an yayındaki ayarlarıyla doldurulur</div></div></div>
+      <div class="card-body">
+        <div class="panel-hata-ozeti" data-hata-ozeti="site" role="alert" tabindex="-1" hidden></div>
+
+        <form data-panel-form="site" data-demo-submit="false" novalidate aria-label="Site ve iletişim ayarları formu">
+
+          <fieldset class="panel-fieldset">
+            <legend>Marka</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-marka">Marka adı <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-marka" name="brand" required aria-required="true" minlength="2" maxlength="40" aria-describedby="st-marka-yardim">
+                <div class="form-help" id="st-marka-yardim">Header'daki logo yazısı, sayfa başlıkları ve footer.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-kisa">Logo kısaltması <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-kisa" name="brandShort" required aria-required="true" minlength="1" maxlength="3" aria-describedby="st-kisa-yardim">
+                <div class="form-help" id="st-kisa-yardim">Logo işaretindeki 1–3 harf (ör. EA).</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-slogan">Slogan <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="st-slogan" name="tagline" required aria-required="true" minlength="5" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-tanitim">Kısa tanıtım (footer) <span class="required" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="st-tanitim" name="intro" rows="3" required aria-required="true" minlength="30" maxlength="300" data-sayac="st-tanitim-sayac" aria-describedby="st-tanitim-sayac"></textarea>
+              <div class="form-yardim-satir"><span class="form-help">Her sayfanın altındaki tanıtım cümlesi.</span><span class="form-help" id="st-tanitim-sayac" aria-live="polite"></span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel-fieldset">
+            <legend>İletişim bilgileri (footer ve İletişim sayfası)</legend>
+            <div class="form-group">
+              <label class="form-label" for="st-adres">Açık adres <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="st-adres" name="address" required aria-required="true" minlength="15" maxlength="160">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-telefon">Telefon <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-telefon" name="phone" type="tel" required aria-required="true" pattern="[+0-9 ()\-]{10,20}" data-desen-mesaj="Telefon yalnızca rakam, boşluk, + ( ) - içerebilir ve en az 10 karakter olmalı." aria-describedby="st-telefon-yardim">
+                <div class="form-help" id="st-telefon-yardim">Tıklanabilir "tel:" bağlantısı bundan otomatik üretilir.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-eposta">E-posta <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-eposta" name="email" type="email" required aria-required="true" maxlength="80">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-saat">Çalışma saatleri <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="st-saat" name="hours" required aria-required="true" minlength="5" maxlength="60">
+            </div>
+          </fieldset>
+
+          <fieldset class="panel-fieldset">
+            <legend>Google Harita (İletişim sayfası)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-harita">Konum <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-harita" name="haritaSorgu" required aria-required="true" minlength="3" maxlength="160" aria-describedby="st-harita-yardim">
+                <div class="form-help" id="st-harita-yardim">Adres, yer adı ya da "enlem,boylam" (ör. 40.7656,29.9408). İşaret bu konuma konur.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-zoom">Yakınlık <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-zoom" name="haritaZoom" type="number" min="3" max="20" step="1" required aria-required="true" aria-describedby="st-zoom-yardim">
+                <div class="form-help" id="st-zoom-yardim">3 (ülke) – 20 (bina).</div>
+              </div>
+            </div>
+            <div class="harita-onizleme">
+              <button type="button" class="btn btn-outline btn-sm" data-harita-onizle>Haritayı önizle</button>
+              <div class="harita-onizleme__kutu" data-harita-kutu></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel-fieldset">
+            <legend>Müşteri ilişkileri (şikayet/öneri formunun alıcısı)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-mi-unvan">Temsilci unvanı <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-mi-unvan" name="miUnvan" required aria-required="true" minlength="5" maxlength="60">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-mi-eposta">Temsilci e-postası <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-mi-eposta" name="miEposta" type="email" required aria-required="true" maxlength="80" aria-describedby="st-mi-eposta-yardim">
+                <div class="form-help" id="st-mi-eposta-yardim">İletişim formundaki talepler bu adrese gider.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-mi-sure">Yanıt süresi sözü <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="st-mi-sure" name="miYanitSuresi" required aria-required="true" pattern="[0-9]+ iş günü" data-desen-mesaj='Yanıt süresi "1 iş günü" biçiminde yazılmalı (panel bu sayıdan yanıt hedefi hesaplar).' aria-describedby="st-mi-sure-yardim">
+              <div class="form-help" id="st-mi-sure-yardim">Ör. "1 iş günü". Mesajlar sayfasındaki yanıt hedefi bundan hesaplanır.</div>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel-fieldset">
+            <legend>Sosyal medya (footer)</legend>
+            <div data-sosyal-alanlar></div>
+          </fieldset>
+
+          <fieldset class="panel-fieldset">
+            <legend>Web sitesi tasarımcısı (footer)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-t-ad">Ad soyad <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-t-ad" name="tAd" required aria-required="true" minlength="5" maxlength="60">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-t-no">Öğrenci no <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-t-no" name="tNo" required aria-required="true" pattern="[0-9]{9}" data-desen-mesaj="Öğrenci numarası 9 rakam olmalı." inputmode="numeric">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="st-t-okul">Okul · bölüm <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-t-okul" name="tOkul" required aria-required="true" minlength="5" maxlength="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-t-ders">Ders · dönem <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" id="st-t-ders" name="tDers" required aria-required="true" minlength="5" maxlength="80">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-eylemler">
+            <button type="reset" class="btn btn-outline">Değişiklikleri geri al</button>
+            <button type="submit" class="btn btn-primary">Ayarları kaydet</button>
+          </div>
+        </form>
+
+        <section class="form-sonuc" data-form-sonuc="site" hidden aria-labelledby="st-sonuc-baslik">
+          <h2 class="form-sonuc__baslik" id="st-sonuc-baslik" data-sonuc-baslik tabindex="-1">✓ Site ayarları kaydı oluşturuldu</h2>
+          <p>Göstermelik site — sunucuya gönderilmedi. Gerçek sistemde aşağıdaki kayıt <code data-sonuc-dosya></code> ayarlarını günceller; header, footer, İletişim sayfası ve harita her sayfada yeni bilgilerle oluşur.</p>
+          <pre class="form-sonuc__json" data-sonuc-json tabindex="0" aria-label="Oluşturulan kayıt (JSON)"></pre>
+        </section>
+      </div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Bu form vitrinde neyi besler?</h2></div></div>
+        <div class="card-body">
+          <ul class="besleme-liste">
+            <li><strong>Marka, kısaltma</strong> → her sayfanın header'ı, sekme başlıkları, panel</li>
+            <li><strong>Kısa tanıtım, iletişim, sosyal medya, tasarımcı</strong> → her sayfanın footer'ı</li>
+            <li><strong>Adres, telefon, e-posta, saatler</strong> → İletişim sayfası ve birim künyeleri</li>
+            <li><strong>Konum</strong> → İletişim sayfasındaki Google Harita işareti ve "Yol tarifi al"</li>
+            <li><strong>Temsilci e-postası</strong> → şikayet/öneri formunun gönderildiği adres</li>
+          </ul>
+          <p class="tablo-alt" style="margin:10px 0 0">Tüm sayfalar bu ayarları <strong>tek kaynaktan</strong> okur; bir kez değiştirmek yeterlidir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+</body>
+</html>
