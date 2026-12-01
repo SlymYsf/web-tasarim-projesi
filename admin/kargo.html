@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kargo & gönderi | {{marka}} Satıcı Paneli</title>
+<title>Kargo &amp; gönderi | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: kargoya hazırlanacaklar, gönderi takibi ve kargo maliyeti.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,28 +15,68 @@
 <body data-shell="crm" data-page="kargo">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-kargo>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Satış</div>
-        <h1 class="page-title">Kargo & gönderi</h1>
+        <div class="page-pretitle">Satış · göstermelik veri</div>
+        <h1 class="page-title">Kargo &amp; gönderi</h1>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="../vitrin/birimlerimiz/kargo-lojistik.html" target="_blank" rel="noopener">Vitrindeki kargo kuralları<span class="sr-only"> (yeni sekmede açılır)</span></a>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
-    <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Kargodaki gönderiler: takip no, firma, ücret</li>
-          <li>Kargoya verilecekler listesi (16:00 son teslim)</li>
-          <li>Teslim durumu takibi</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+  <div class="row col-4" data-kargo-ozet aria-label="Kargo özeti"></div>
+
+  <div class="row col-8-4">
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header">
+          <div><h2 class="card-title">Kargoya hazırlanacaklar</h2><div class="card-subtitle" data-kargo-hazir-alt></div></div>
+          <a class="btn btn-outline btn-sm" href="siparisler.html?durum=hazirlaniyor">Siparişlerde aç</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive" tabindex="0" role="region" aria-label="Kargoya hazırlanacak siparişler (yatay kaydırılabilir)">
+            <table class="table kargo-tablo">
+              <caption class="sr-only">Kargoya verilmeyi bekleyen siparişler; önce hazırlananlar</caption>
+              <thead><tr><th scope="col">Sipariş</th><th scope="col">Alıcı</th><th scope="col">Bölge · süre</th><th scope="col" class="sag">Paket</th><th scope="col" class="sag">Kargo ücreti</th><th scope="col">Durum</th></tr></thead>
+              <tbody data-kargo-hazir></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><h2 class="card-title">Gönderi takibi</h2><div class="card-subtitle" data-kargo-takip-alt aria-live="polite"></div></div>
+          <fieldset class="kargo-filtre">
+            <legend class="sr-only">Gönderi durumu</legend>
+            <div class="segmented" data-kargo-filtre></div>
+          </fieldset>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive" tabindex="0" role="region" aria-label="Gönderi takibi (yatay kaydırılabilir)">
+            <table class="table kargo-tablo">
+              <caption class="sr-only">Kargoya verilmiş siparişler, takip numaraları ve teslim durumları</caption>
+              <thead><tr><th scope="col">Sipariş</th><th scope="col">Alıcı</th><th scope="col">Firma · takip no</th><th scope="col">Kargoya verildi</th><th scope="col">Teslim</th><th scope="col">Durum</th></tr></thead>
+              <tbody data-kargo-takip></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Kargo firmaları</h2><div class="card-subtitle">Bu listedeki gönderiler · anlaşmalı paket ücreti</div></div></div>
+        <div class="card-body" data-kargo-firmalar></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Teslim kuralları</h2><div class="card-subtitle">Vitrindeki "Kargo &amp; Lojistik" sayfasıyla aynı</div></div></div>
+        <div class="card-body" data-kargo-kurallar></div>
       </div>
     </div>
   </div>

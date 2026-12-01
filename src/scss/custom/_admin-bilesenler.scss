@@ -389,3 +389,14 @@ html.cekmece-acik { overflow: hidden; }
   .rakam-tablo__satir { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--border-color-light); }
   .rakam-tablo__satir > :last-child { grid-column: 1 / -1; }
 }
+
+// ── Kargo & gönderi ─────────────────────────────────────────────────────────
+[data-kargo] .table-responsive { position: relative; }
+.kargo-tablo { min-width: 720px; }
+.kargo-tablo td { vertical-align: top; }
+.kargo-takip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.kargo-filtre { border: 0; margin: 0; padding: 0; min-width: 0; }
+.kargo-firma { margin: 0; }
+.kargo-firma th, .kargo-firma td { padding-inline: 0 !important; }
+.kargo-firma td + td, .kargo-firma th + th { padding-left: 10px !important; }
+.kargo-firma tbody th { text-align: left; font-weight: 500; color: var(--text); }

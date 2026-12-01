@@ -112,6 +112,22 @@ export const IADE_SEBEPLERI = [
 const MARMARA = ['İstanbul', 'Bursa', 'Sakarya', 'Yalova', 'Tekirdağ', 'Edirne', 'Kırklareli', 'Çanakkale', 'Balıkesir', 'Bilecik'];
 export const teslimSuresi = (il) =>
   il === 'Kocaeli' ? 'ertesi iş günü' : MARMARA.includes(il) ? '1–2 iş günü' : '2–3 iş günü';
+/** Tahmini teslim için üst sınır (iş günü). */
+export const teslimIsGunu = (il) => (il === 'Kocaeli' ? 1 : MARMARA.includes(il) ? 2 : 3);
+export const bolge = (il) => (il === 'Kocaeli' ? 'Kocaeli içi' : MARMARA.includes(il) ? 'Marmara' : 'Diğer iller');
+
+/** Kargo firmalarıyla anlaşmalı paket ücreti (bize maliyeti, TL). Kurgusal. */
+export const KARGO_MALIYETI = { 'Anka Kargo': 52.5, 'Marmara Kargo': 46 };
+
+/** Tarihe iş günü ekler (hafta sonu atlanır). */
+export function isGunuEkle(iso, gun) {
+  const d = new Date(iso.slice(0, 10));
+  for (let i = 0; i < gun; i++) {
+    d.setDate(d.getDate() + 1);
+    while (d.getDay() === 0 || d.getDay() === 6) {d.setDate(d.getDate() + 1);}
+  }
+  return d;
+}
 
 export const tarihUzun = (iso) =>
   new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
