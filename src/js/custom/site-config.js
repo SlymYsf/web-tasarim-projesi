@@ -25,10 +25,10 @@ export const SITE = {
     'Ev Atölyesi; el yapımı, hediyelik ve ev-yaşam ürünlerini küçük partiler ' +
     'hâlinde üretip doğrudan kapınıza gönderen bir ev işletmesidir.',
 
-  // GEÇİCİ: Kurgusal iletişim bilgileri. Gerçek/kurgusal kesin adres
-  // belirlenince güncellenecek (Google Harita işareti de buna göre).
+  // Firma adresi (ister: footer'da açık adres + İletişim'de haritada işaretli
+  // konum). Telefon ve e-posta kurgusaldır.
   contact: {
-    address: 'Yenidoğan Mah. Atölye Sok. No: 12/3, 41040 İzmit / Kocaeli',
+    address: 'Kabaoğlu, Baki Komsuoğlu Bulvarı No: 515, Umuttepe, 41001 İzmit / Kocaeli',
     phone: '+90 (262) 555 01 23',
     phoneHref: 'tel:+902625550123',
     email: 'merhaba@evatolyesi.example',
@@ -36,11 +36,9 @@ export const SITE = {
   },
 
   // İletişim sayfasındaki Google Harita. Embed adresi API anahtarı gerektirmez.
-  // GEÇİCİ: Yukarıdaki adres kurgusal olduğu için haritada gerçek bir konut
-  // işaretlenmesin diye İzmit merkezde herkese açık bir nokta kullanılıyor.
-  // Kesin adres belirlenince `sorgu` değiştirilir (adres ya da "enlem,boylam").
+  // `sorgu` haritada işaretlenecek konumdur (adres ya da "enlem,boylam").
   harita: {
-    sorgu: 'İzmit Saat Kulesi, Kocaeli',
+    sorgu: 'Baki Komsuoğlu Bulvarı No:515, Umuttepe, 41001 İzmit/Kocaeli',
     zoom: 16
   },
 
