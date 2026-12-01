@@ -1,0 +1,42 @@
+{
+  "yil": 2026,
+  "not": "Ciro istatistikler.json → aylikCiro dosyasından okunur (Rakamlarla ile aynı); burada yalnızca giderler tutulur.",
+  "aylar": ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas"],
+  "giderler": {
+    "malzeme": {
+      "ad": "Malzeme",
+      "aciklama": "Kil, sır, soya mumu, yün, gümüş, makrome ipi",
+      "veri": [5340, 6350, 5680, 4700, 6610, 4320, 3280, 3650, 5160, 7660, 11280]
+    },
+    "ambalaj": {
+      "ad": "Ambalaj",
+      "aciklama": "Plastiksiz kutu, kâğıt dolgu, kart",
+      "veri": [920, 1100, 980, 810, 1140, 740, 560, 630, 890, 1320, 1940]
+    },
+    "kargo": {
+      "ad": "Kargo",
+      "aciklama": "Ücretsiz kargolu siparişlerde bize kalan bedel",
+      "veri": [1010, 1200, 1080, 890, 1250, 820, 620, 690, 980, 1450, 2140]
+    },
+    "komisyon": {
+      "ad": "Komisyon",
+      "aciklama": "Pazaryeri %18 + kartla ödeme %2,5",
+      "veri": [1320, 1580, 1410, 1170, 1640, 1070, 810, 910, 1280, 1900, 2800]
+    },
+    "reklam": {
+      "ad": "Reklam",
+      "aciklama": "Instagram tanıtımları (Ekim: site açılışı)",
+      "veri": [900, 900, 1100, 900, 1400, 800, 600, 700, 1200, 2600, 2400]
+    },
+    "sabit": {
+      "ad": "Sabit giderler",
+      "aciklama": "Fırın elektriği, internet, muhasebe",
+      "veri": [1850, 1850, 1850, 1850, 1850, 1850, 1850, 1850, 1850, 1850, 1850]
+    },
+    "ekip": {
+      "ad": "Ekip ödemeleri",
+      "aciklama": "Yarı zamanlı ekip ve parça başı örgü",
+      "veri": [4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 5000, 5500]
+    }
+  }
+}

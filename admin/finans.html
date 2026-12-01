@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Finans | {{marka}} Satıcı Paneli</title>
+<meta name="description" content="{{marka}} satıcı paneli: aylık gelir, gider kalemleri ve net kâr.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,28 +15,58 @@
 <body data-shell="crm" data-page="finans">
 
 <main class="main">
-<div class="page-wrapper">
+<div class="page-wrapper" data-finans>
 
   <div class="page-header">
     <div class="page-header-row">
       <div>
-        <div class="page-pretitle">Finans & rapor</div>
-        <h1 class="page-title">Finans</h1>
+        <div class="page-pretitle">Finans &amp; rapor · göstermelik veri</div>
+        <h1 class="page-title">Finans — 2026</h1>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-outline" data-finans-csv>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v10M5 8l3 3 3-3M2 14h12"/></svg>
+          CSV indir
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="row col-1">
+  <div class="row col-4" data-finans-ozet aria-label="Finans özeti"></div>
+
+  <div class="row col-8-4">
     <div class="card">
-      <div class="card-header"><div><h2 class="card-title">Bu modül hazırlanıyor</h2><div class="card-subtitle">CRM katmanı — sunumda "yenilikçi ek özellik" olarak anlatılacak</div></div><span class="status status-yellow">Taslak</span></div>
-      <div class="card-body">
-        <p class="tablo-alt" style="margin-top:0">Buraya gelecekler:</p>
-        <ul class="besleme-liste">
-          <li>Gelir-gider özeti</li>
-          <li>Platform komisyonu ve kargo maliyeti</li>
-          <li>Net kâr ve aylık karşılaştırma</li>
-        </ul>
-        <p style="margin-bottom:0"><a class="btn btn-outline btn-sm" href="index.html">Gösterge paneline dön</a></p>
+      <div class="card-header"><div><h2 class="card-title">Gelir, gider ve net kâr</h2><div class="card-subtitle">Ocak–Kasım 2026 · ciro "Rakamlarla" sayfasıyla aynı veri</div></div></div>
+      <div class="card-body"><div class="panel-grafik finans-grafik" data-finans-grafik="aylik" role="img"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Gider dağılımı</h2><div class="card-subtitle">Yıl toplamı</div></div></div>
+      <div class="card-body"><div class="panel-grafik" data-finans-grafik="dagilim" role="img"></div></div>
+    </div>
+  </div>
+
+  <div class="row col-8-4">
+    <div class="card">
+      <div class="card-header"><div><h2 class="card-title">Aylık tablo</h2><div class="card-subtitle">Grafiklerin verisi · zarar eden aylar işaretli</div></div></div>
+      <div class="card-body p-0">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Aylık finans tablosu (yatay kaydırılabilir)">
+          <table class="table finans-tablo">
+            <caption class="sr-only">2026 aylara göre ciro, gider kalemleri, net kâr ve kâr marjı</caption>
+            <thead data-finans-baslik></thead>
+            <tbody data-finans-satirlar></tbody>
+            <tfoot data-finans-toplam></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="panel-yan">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Gider kalemleri</h2></div></div>
+        <div class="card-body" data-finans-kalemler></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">Ürünlere göre brüt marj</h2><div class="card-subtitle">(fiyat − maliyet) / fiyat</div></div></div>
+        <div class="card-body" data-finans-urunler></div>
       </div>
     </div>
   </div>

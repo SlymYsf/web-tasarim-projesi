@@ -423,3 +423,13 @@ html.cekmece-acik { overflow: hidden; }
 .kupon-kod { display: flex; flex-wrap: wrap; gap: 8px; }
 .kupon-kod .form-control { flex: 1 1 140px; text-transform: uppercase; }
 .kupon-kod .form-error { flex-basis: 100%; }
+
+// ── Finans ──────────────────────────────────────────────────────────────────
+[data-finans] .table-responsive { position: relative; }
+.finans-grafik { height: 320px; }
+.finans-tablo { min-width: 1080px; font-variant-numeric: tabular-nums; }
+.finans-tablo tbody th, .finans-tablo tfoot th { text-align: left; font-weight: 600; color: var(--text); }
+.finans-tablo tfoot td, .finans-tablo tfoot th { font-weight: 700; color: var(--text); border-top: 2px solid var(--border-color); }
+.finans-tablo tr.is-zarar > * { background: var(--red-lt); }
+.finans-tablo tr.is-zarar td:nth-last-child(2) { color: #b91c1c; }
+[data-theme='dark'] .finans-tablo tr.is-zarar td:nth-last-child(2) { color: #ff8a80; }
