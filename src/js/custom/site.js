@@ -15,7 +15,7 @@
 import '../../main-v4.js';
 import '../../scss/custom/site.scss';
 import { sayfaUrl } from './data.js';
-import { PANEL } from './admin-config.js';
+import { oturum } from './admin/oturum.js';
 
 const DESKTOP = window.matchMedia('(min-width: 1180px)');
 
@@ -143,11 +143,7 @@ initSiteHeader();
 (function girisDugmesi() {
   const a = document.querySelector('[data-site-giris]');
   if (!a) {return;}
-  let acik = false;
-  try {
-    acik = !!(window.sessionStorage.getItem(PANEL.oturumAnahtari) || window.localStorage.getItem(PANEL.oturumAnahtari));
-  } catch { /* depolama kapalı — "Giriş yap" kalır */ }
-  if (acik) {
+  if (oturum()) {
     a.href = a.dataset.panelHref;
     a.querySelector('[data-site-giris-metin]').textContent = 'Panele git';
   }

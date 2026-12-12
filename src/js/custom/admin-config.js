@@ -22,8 +22,9 @@ export const PANEL = {
   // küçük harfe ve Türkçe karaktere duyarsızdır ("SÜLEYMAN", "suleyman" da
   // kabul edilir).
   demoHesap: { kullanici: 'Süleyman', sifre: '1234' },
-  // Oturum bilgisinin tarayıcıda tutulduğu anahtar (sessionStorage /
-  // "Beni hatırla" işaretliyse localStorage).
+  // Oturum bilgisinin tutulduğu çerezin adı (bkz. admin/oturum.js). Çerez
+  // tüm sekmelerde ortaktır; panelden vitrine hangi yoldan geçilirse geçilsin
+  // oturum görünür.
   oturumAnahtari: 'ea-panel-oturum'
 };
 

@@ -199,7 +199,7 @@ export function adminShellPlugin() {
 
         // GÖSTERMELİK KAPI: oturum yoksa sayfa çizilmeden giriş sayfasına git
         // (dönüş adresiyle). Güvenlik sağlamaz — bkz. admin/oturum.js.
-        const kapi = `<script>(function(){try{var k=${JSON.stringify(PANEL.oturumAnahtari)};if(!(sessionStorage.getItem(k)||localStorage.getItem(k))){document.documentElement.style.visibility='hidden';var s=location.pathname.split('/').pop()||'index.html';location.replace('giris.html?donus='+encodeURIComponent(s+location.search+location.hash));}}catch(e){}})();</script>`;
+        const kapi = `<script>(function(){try{var k=${JSON.stringify(PANEL.oturumAnahtari)};if(!document.cookie.split('; ').some(function(c){return c.indexOf(k+'=')===0;})){document.documentElement.style.visibility='hidden';var s=location.pathname.split('/').pop()||'index.html';location.replace('giris.html?donus='+encodeURIComponent(s+location.search+location.hash));}}catch(e){}})();</script>`;
         const htmlKapili = html.replace(/<head>/i, `<head>\n${kapi}`);
         const bodyTag2 = /<body\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/i.exec(htmlKapili);
         const aktif = attr(bodyTag[1], 'page');

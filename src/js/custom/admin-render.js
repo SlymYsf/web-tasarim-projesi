@@ -113,9 +113,9 @@ export function adminUstBar(aktif, sonHalka) {
         <nav class="breadcrumb" aria-label="Sayfa yolu">${yol}</nav>
       </div>
       <div class="topbar-right">
-        <a class="tb-btn tb-docs" href="${PANEL.vitrinHref}" target="_blank" rel="noopener" title="Vitrini yeni sekmede aç">
+        <a class="tb-btn tb-docs" href="${PANEL.vitrinHref}" title="Vitrine geç (oturum açık kalır)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>
-          <span>Vitrini görüntüle</span><span class="sr-only">(yeni sekmede açılır)</span>
+          <span>Vitrini görüntüle</span>
         </a>
         <button class="tb-btn theme-toggle" type="button" title="Açık / koyu tema" aria-label="Açık / koyu tema" aria-pressed="false">
           <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>

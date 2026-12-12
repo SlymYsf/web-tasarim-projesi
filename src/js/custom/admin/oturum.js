@@ -15,17 +15,31 @@ import { PANEL } from '../admin-config.js';
 
 const ANAHTAR = PANEL.oturumAnahtari;
 
-const oku = (depo) => {
-  try {
-    const v = window[depo].getItem(ANAHTAR);
-    return v ? JSON.parse(v) : null;
-  } catch {
-    return null;
-  }
+// Oturum işareti bir ÇEREZDE tutulur. sessionStorage sekmeye özel olduğu
+// için panelden vitrine (ya da elle açılan yeni bir sekmeye) geçince oturum
+// kayboluyor, vitrin yeniden "Giriş yap" diyordu. Çerez aynı tarayıcıdaki
+// tüm sekmelerde ortaktır:
+//   - "Beni hatırla" işaretsiz → süresiz çerez: tarayıcı kapanınca silinir.
+//   - işaretli → 30 gün kalır.
+// Yol, sitenin kök klasörüdür (vitrin/ ve admin/ ikisi de görsün);
+// GitHub Pages alt yolunda "/web-tasarim-projesi/", yerelde "/".
+const HATIRLA_SANIYE = 30 * 24 * 60 * 60;
+const kokYol = () => window.location.pathname.replace(/[^/]*\/[^/]*$/, '') || '/';
+
+const cerezYaz = (deger, ekler) => {
+  document.cookie = `${ANAHTAR}=${deger}; path=${kokYol()}; SameSite=Lax${ekler}`;
 };
 
 /** Açık oturum varsa { kullanici, ad, zaman } döner. */
-export const oturum = () => oku('sessionStorage') || oku('localStorage');
+export function oturum() {
+  const satir = document.cookie.split('; ').find((c) => c.startsWith(`${ANAHTAR}=`));
+  if (!satir) {return null;}
+  try {
+    return JSON.parse(decodeURIComponent(satir.slice(ANAHTAR.length + 1)));
+  } catch {
+    return null;
+  }
+}
 
 /** Demo hesapla eşleşirse oturum açar ve true döner. */
 export function girisYap(kullanici, sifre, hatirla) {
@@ -39,15 +53,13 @@ export function girisYap(kullanici, sifre, hatirla) {
     return false;
   }
   const kayit = JSON.stringify({ kullanici: k, ad: PANEL.kullanici.ad, zaman: new Date().toISOString() });
-  try {
-    (hatirla ? window.localStorage : window.sessionStorage).setItem(ANAHTAR, kayit);
-  } catch {
-    /* gizli sekme vb. — oturum tutulamazsa yine de bu sefer panele geçilir */
-  }
+  cerezYaz(encodeURIComponent(kayit), hatirla ? `; max-age=${HATIRLA_SANIYE}` : '');
   return true;
 }
 
 export function cikisYap() {
+  cerezYaz('', '; max-age=0');
+  // Eski sürümün (sessionStorage / localStorage) bıraktığı kayıtları da temizle.
   try { window.sessionStorage.removeItem(ANAHTAR); } catch { /* yok say */ }
   try { window.localStorage.removeItem(ANAHTAR); } catch { /* yok say */ }
 }
